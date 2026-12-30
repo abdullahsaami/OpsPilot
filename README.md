@@ -168,6 +168,19 @@ Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **eviden
 
 ---
 
+## <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> Use it in your browser — no Python needed
+
+The redesigned web console is built for non-technical managers:
+
+1. Open the app and choose **Upload my file** in the sidebar.
+2. Drop a CSV or Excel export from Google Sheets, Asana, Jira or Trello.
+3. Columns are mapped automatically (adjust in the expander if needed); an employee roster is inferred from the owner column when you don't upload one.
+4. Explore the card-based dashboard, SLA queue, workload, bottlenecks and what-if simulations, then download the report.
+
+A ready-to-fill **CSV template** is available from the sidebar. To publish your own free public URL, follow the click-by-click guide in [`docs/Production Deployment.md`](docs/Production%20Deployment.md) (Streamlit Community Cloud, about 5 minutes). The cloud entry point is [`streamlit_app.py`](streamlit_app.py).
+
+---
+
 ## <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> Quick Start — Step by Step
 
 You need **Python 3.10 or newer** (the project is tested on Python 3.14). Check it first:
@@ -511,7 +524,8 @@ Tests cover: validation rules, exact KPI formulas on hand-built datasets, escala
 - <img src="docs/icons/ruler.svg" width="18" height="18" align="absmiddle" alt=""/> [Metrics Dictionary](docs/Metrics%20Dictionary.md) — the exact formula behind every number
 - <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> [Architecture](docs/Architecture.md) — modules, data contract, deployment stages
 - <img src="docs/icons/compass.svg" width="18" height="18" align="absmiddle" alt=""/> [User Guide](docs/User%20Guide.md) — CLI, Colab, Sheets and Apps Script setup
-- <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> [Deployment](docs/Deployment.md) — Stage 3 production architecture (Cloud Run + PostgreSQL + RBAC)
+- <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> [Deployment](docs/Deployment.md) — Stage 3 production architecture
+- <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> [Production Deployment & Go-Live](docs/Production%20Deployment.md) — publish a free public URL, office workflow, and demo-video script (Cloud Run + PostgreSQL + RBAC)
 - <img src="docs/icons/mic.svg" width="18" height="18" align="absmiddle" alt=""/> [Interview Guide](docs/Interview%20Guide.md) — how to defend every decision in an operations interview
 
 ---
