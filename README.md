@@ -27,6 +27,57 @@
 
 ---
 
+## Start here — choose your path
+
+<img src="docs/icons/guide-nontechnical.svg" width="440" alt="For Non-Technical Users"/>
+
+**No installation, no Python — this path is for managers and operations teams.**
+
+1. Open the live app: **[https://opsveyor.streamlit.app/](https://opsveyor.streamlit.app/)**
+2. In the left sidebar keep **Demo company** selected to explore the sample **SADA** dataset, or choose **Upload my file**.
+3. Upload your task export from Google Sheets, Excel, Asana, Jira or Trello (CSV or XLSX). Columns are mapped automatically — adjust them in the mapping expander only if a column is not recognised. Starting from scratch? Download the **CSV template** from the sidebar.
+4. Upload an employee roster if you have one; otherwise OpsVeyor builds a roster from the owner column (department, inferred skills, 40 h/week capacity).
+5. Read the **Dashboard** cards and the management observations, then open **04 SLA & Deadlines**, **03 Workforce** and **05 Bottlenecks**.
+6. Open **07 Simulation** before reassigning work or moving a deadline, then download the report from **06 Reports**.
+
+<img src="docs/images/Dashboard Hero.jpeg" width="900" alt="OpsVeyor dashboard with KPI cards and management observations"/>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/Workforce Tab.jpeg" width="440" alt="Workforce capacity and redistribution"/></td>
+    <td width="50%"><img src="docs/images/Simulation Tab.jpeg" width="440" alt="What-if simulation panel"/></td>
+  </tr>
+</table>
+
+> Uploaded files are processed inside your own session and are not stored by the app.
+
+<img src="docs/icons/guide-technical.svg" width="440" alt="For Technical Users"/>
+
+**This path is for developers, data analysts and contributors.**
+
+1. Install **Python 3.10+** and **Git**.
+2. Clone and enter the repository:
+   ```bash
+   git clone https://github.com/abdullahsaami/OpsVeyor.git
+   cd OpsVeyor
+   ```
+3. Create and activate a virtual environment:
+   - Windows PowerShell: `python -m venv .venv` then `.venv\Scripts\Activate.ps1`
+   - macOS / Linux: `python3 -m venv .venv` then `source .venv/bin/activate`
+4. Install dependencies: `pip install -r requirements.txt`
+5. Verify and run:
+   ```bash
+   python -m src.cli validate
+   python -m pytest
+   python -m src.cli run --as-of 2026-12-30
+   python -m src.cli dashboard
+   ```
+6. Explore the five notebooks in [`notebooks/`](notebooks/), connect Google Sheets via [`docs/User Guide.md`](docs/User%20Guide.md), and deploy your own URL with [`docs/Production Deployment.md`](docs/Production%20Deployment.md).
+
+**Further technical reading:** [Full OS install guide](#-quick-start--step-by-step) · [Metrics dictionary](docs/Metrics%20Dictionary.md) · [Architecture](docs/Architecture.md) · [Production deployment](docs/Production%20Deployment.md) · [Interview guide](docs/Interview%20Guide.md)
+
+---
+
 ## <img src="docs/icons/report.svg" width="18" height="18" align="absmiddle" alt=""/> Table of Contents
 
 - [<img src="docs/icons/star.svg" width="18" height="18" align="absmiddle" alt=""/> What is OpsVeyor?](#what-is-opsveyor)
@@ -169,6 +220,8 @@ Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **eviden
 ---
 
 ## <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> Use it in your browser — no Python needed
+
+**Live app:** [https://opsveyor.streamlit.app/](https://opsveyor.streamlit.app/)
 
 The redesigned web console is built for non-technical managers:
 
@@ -404,7 +457,7 @@ python -m src.cli dashboard
 
 ## <img src="docs/icons/folder.svg" width="18" height="18" align="absmiddle" alt=""/> Sample Dataset
 
-The generator builds **Northstar Services**, a fictional 20-person / 5-department company with deliberately designed operational problems so every rule is demonstrable. Regenerate it any time:
+The generator builds **SADA**, a fictional 20-person / 5-department company with deliberately designed operational problems so every rule is demonstrable. Regenerate it any time:
 
 ```bash
 python "data/Generate Sample Data.py"

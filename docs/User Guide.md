@@ -79,7 +79,7 @@ python -m src.cli run --sheets
 ## Reading the demo data
 
 `data/Generate Sample Data.py` builds a fictional 20-person company
-("Northstar Services") with deliberate pathologies:
+("SADA") with deliberate pathologies:
 
 * 189 tasks: 110 completed, 79 active, 14 overdue, 9 due soon, 4 blocked.
 * Support is the primary bottleneck (avg cycle ~9.3 days vs 5-day target).
