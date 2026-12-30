@@ -1,0 +1,13 @@
+task_type,total_tasks,completed_tasks,active_tasks,overdue_tasks,delay_rate_pct,sla_breach_rate_pct,avg_cycle_time_days,top_department
+Escalation Handling,9,3,6,3,33.3,55.6,11.0,Support
+Process Improvement,8,5,3,2,25.0,25.0,3.8,Operations
+Customer Onboarding,22,9,13,4,18.2,45.5,5.8,Support
+Reporting,14,7,7,1,7.1,28.6,2.7,Operations
+Invoice Processing,15,9,6,1,6.7,33.3,4.0,Finance
+Vendor Follow-up,20,14,6,1,5.0,25.0,3.4,Operations
+Ticket Resolution,44,26,18,2,4.5,52.3,8.4,Support
+Quality Review,3,1,2,0,0.0,33.3,8.0,Support
+Client Proposal,21,15,6,0,0.0,33.3,3.7,Sales
+Deployment,12,7,5,0,0.0,25.0,3.7,Engineering
+Bug Fix,15,10,5,0,0.0,26.7,3.4,Engineering
+Technical Investigation,6,4,2,0,0.0,16.7,2.5,Engineering

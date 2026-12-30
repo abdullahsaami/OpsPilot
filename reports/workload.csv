@@ -1,0 +1,21 @@
+employee_id,name,department,role,capacity_hours_per_week,active_tasks,active_hours,overdue_tasks,due_soon_tasks,blocked_tasks,utilization_pct,headroom_hours,load_status
+E-01,Ayesha Khan,Support,Support Lead,40.0,15,50.4,6,0,0,126.0,-10.4,Overloaded
+E-15,Alex Morgan,Sales,Account Executive,36.0,3,33.9,2,0,0,94.2,2.1,Balanced
+E-05,Hira Nadeem,Support,Quality Reviewer,32.0,3,27.5,0,2,0,85.9,4.5,Balanced
+E-04,Bilal Ahmed,Support,Support Specialist,36.0,3,30.9,0,1,0,85.8,5.1,Balanced
+E-20,Khalid Othman,Finance,Payments Specialist,36.0,3,30.6,0,1,1,85.0,5.4,Balanced
+E-13,Yusuf Hassan,Engineering,DevOps Engineer,40.0,3,32.9,0,0,0,82.2,7.1,Balanced
+E-07,Hamza Tariq,Operations,Operations Analyst,40.0,4,32.3,2,1,1,80.7,7.7,Balanced
+E-14,Nadia Karim,Sales,Account Executive,40.0,3,31.8,0,0,0,79.5,8.2,Balanced
+E-12,Priya Patel,Engineering,Frontend Engineer,36.0,3,28.6,0,0,1,79.4,7.4,Balanced
+E-06,Zainab Ali,Operations,Operations Manager,40.0,4,30.4,1,1,0,76.0,9.6,Balanced
+E-03,Sana Malik,Support,Support Specialist,36.0,4,26.4,0,1,0,73.3,9.6,Balanced
+E-16,Sara Al-Mansoori,Sales,Sales Coordinator,32.0,2,23.2,0,0,0,72.5,8.8,Balanced
+E-10,Mariam Siddiqui,Engineering,Engineering Lead,40.0,4,28.9,0,1,0,72.2,11.1,Balanced
+E-19,Aisha Rahman,Finance,Finance Analyst,36.0,3,25.7,1,0,0,71.4,10.3,Balanced
+E-11,Daniel Chen,Engineering,Backend Engineer,40.0,4,28.1,2,0,0,70.2,11.9,Balanced
+E-02,Omar Farooq,Support,Support Specialist,40.0,4,28.1,0,0,0,70.2,11.9,Balanced
+E-17,Imran Sheikh,Sales,Account Manager,40.0,4,27.9,0,0,0,69.8,12.1,Balanced
+E-09,Usman Raza,Operations,Coordinator,36.0,3,24.1,0,0,0,66.9,11.9,Balanced
+E-08,Fatima Noor,Operations,Coordinator,36.0,3,24.0,0,1,0,66.7,12.0,Balanced
+E-18,Liam Carter,Finance,Finance Lead,40.0,4,12.1,0,0,1,30.2,27.9,Underutilized

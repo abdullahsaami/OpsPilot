@@ -1,0 +1,2 @@
+as_of,total_tasks,completed_tasks,active_tasks,overdue_tasks,due_soon_tasks,blocked_tasks,completion_rate_pct,sla_compliance_rate_pct,on_time_delivery_rate_pct,avg_cycle_time_days,throughput_last_7_days,avg_wip_age_days,overdue_rate_of_active_pct,capacity_health_score,operational_efficiency_index,active_projects,departments
+2026-12-30,189,110,79,14,9,4,58.2,63.0,76.4,5.1,12,2.7,17.7,86.7,67.5,5,5

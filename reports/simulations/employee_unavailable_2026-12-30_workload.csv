@@ -1,0 +1,21 @@
+name,department,baseline_active_tasks,baseline_active_hours,baseline_utilization_pct,baseline_status,simulated_active_tasks,simulated_active_hours,simulated_utilization_pct,simulated_status,utilization_delta_pp
+Omar Farooq,Support,4,28.1,70.2,Balanced,7,37.4,93.5,Balanced,23.3
+Imran Sheikh,Sales,4,27.9,69.8,Balanced,6,36.0,90.0,Balanced,20.2
+Sana Malik,Support,4,26.4,73.3,Balanced,6,33.2,92.2,Balanced,18.9
+Nadia Karim,Sales,3,31.8,79.5,Balanced,4,35.5,88.8,Balanced,9.3
+Hamza Tariq,Operations,4,32.3,80.7,Balanced,5,35.9,89.8,Balanced,9.1
+Hira Nadeem,Support,3,27.5,85.9,Balanced,4,30.4,95.0,Balanced,9.1
+Priya Patel,Engineering,3,28.6,79.4,Balanced,4,31.299999999999997,86.9,Balanced,7.5
+Bilal Ahmed,Support,3,30.9,85.8,Balanced,4,33.5,93.1,Balanced,7.3
+Mariam Siddiqui,Engineering,4,28.9,72.2,Balanced,4,28.9,72.2,Balanced,0.0
+Alex Morgan,Sales,3,33.9,94.2,Balanced,3,33.9,94.2,Balanced,0.0
+Aisha Rahman,Finance,3,25.7,71.4,Balanced,3,25.7,71.4,Balanced,0.0
+Fatima Noor,Operations,3,24.0,66.7,Balanced,3,24.0,66.7,Balanced,0.0
+Sara Al-Mansoori,Sales,2,23.2,72.5,Balanced,2,23.2,72.5,Balanced,0.0
+Liam Carter,Finance,4,12.1,30.2,Underutilized,4,12.1,30.2,Underutilized,0.0
+Khalid Othman,Finance,3,30.6,85.0,Balanced,3,30.6,85.0,Balanced,0.0
+Daniel Chen,Engineering,4,28.1,70.2,Balanced,4,28.1,70.2,Balanced,0.0
+Yusuf Hassan,Engineering,3,32.9,82.2,Balanced,3,32.9,82.2,Balanced,0.0
+Usman Raza,Operations,3,24.1,66.9,Balanced,3,24.1,66.9,Balanced,0.0
+Zainab Ali,Operations,4,30.4,76.0,Balanced,4,30.4,76.0,Balanced,0.0
+Ayesha Khan,Support,15,50.4,126.0,Overloaded,0,0.0,0.0,Underutilized,-126.0

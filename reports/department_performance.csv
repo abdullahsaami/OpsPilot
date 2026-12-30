@@ -1,0 +1,6 @@
+department,total_tasks,completed_tasks,active_tasks,overdue_tasks,overdue_rate_pct,sla_breach_rate_pct,completion_rate_pct,avg_cycle_time_days,avg_queue_days,active_hours,cycle_component,overdue_component,sla_component,bottleneck_score,is_bottleneck,suggested_improvement
+Support,57,28,29,6,20.7,56.1,49.1,9.3,1.0,163.3,100.0,20.7,56.1,59.1,True,Review handoffs: cycle time 9.3d vs 5d target; Apply a WIP limit and expedite the oldest overdue items; Re-check SLA targets against actual capacity and priority mix
+Operations,37,23,14,3,21.4,32.4,62.2,3.9,0.8,110.8,78.0,21.4,32.4,44.5,True,Apply a WIP limit and expedite the oldest overdue items; Re-check SLA targets against actual capacity and priority mix
+Sales,32,20,12,2,16.7,34.4,62.5,3.9,0.7,116.8,78.0,16.7,34.4,43.5,True,Re-check SLA targets against actual capacity and priority mix
+Engineering,36,22,14,2,14.3,25.0,61.1,3.5,0.8,118.5,70.0,14.3,25.0,37.0,True,Re-check SLA targets against actual capacity and priority mix
+Finance,27,17,10,1,10.0,22.2,63.0,3.2,0.8,68.4,64.0,10.0,22.2,32.6,False,Re-check SLA targets against actual capacity and priority mix
