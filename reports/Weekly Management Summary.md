@@ -1,7 +1,7 @@
 # OpsVeyor — Weekly Management Summary
 
 **Operations reference date:** 2026-12-30  
-*Illustrative demo data (Northstar Services) — not actual company performance.*
+*Illustrative demo data (SADA) — not actual company performance.*
 
 **Reporting window:** 2026-12-24 to 2026-12-30
 

@@ -12,15 +12,15 @@ import html as html_lib
 
 import streamlit as st
 
-ACCENT = "#0969da"
-INK = "#1f2328"
-MUTED = "#59636e"
-BORDER = "#d8dee6"
-SURFACE = "#ffffff"
-SURFACE_MUTED = "#f6f8fa"
-SUCCESS = "#1a7f37"
-WARNING = "#9a6700"
-DANGER = "#cf222e"
+ACCENT = "#B23A24"   # signal vermilion - the single operational accent
+INK = "#2A251D"      # warm near-black ink
+MUTED = "#756C5D"    # warm stone gray
+BORDER = "#E5DECF"   # warm hairline
+SURFACE = "#FFFFFF"
+SURFACE_MUTED = "#F1ECE2"  # warm paper / stone
+SUCCESS = "#8A8172"  # neutral stone (no green status)
+WARNING = "#A9822F"  # muted ochre, used only in tiny marks
+DANGER = "#B23A24"
 
 SEVERITY_COLOR = {
     "Critical": DANGER,
@@ -31,15 +31,25 @@ SEVERITY_COLOR = {
     "Info": ACCENT,
 }
 
+# Soft tinted pill backgrounds with darker text (Linear/Stripe-style status).
+SEVERITY_TINT = {
+    "Critical": ("#ffebe9", "#cf222e"),
+    "High": ("#ffebe9", "#cf222e"),
+    "Action": ("#ddf4ff", "#0969da"),
+    "Medium": ("#fff8c5", "#9a6700"),
+    "Low": ("#eef1f4", "#59636e"),
+    "Info": ("#ddf4ff", "#0969da"),
+}
+
 CSS = """
 <style>
 :root {
-  --ov-accent: #0969da;
-  --ov-ink: #1f2328;
-  --ov-muted: #59636e;
-  --ov-border: #d8dee6;
+  --ov-accent: #B23A24;
+  --ov-ink: #2A251D;
+  --ov-muted: #756C5D;
+  --ov-border: #E5DECF;
   --ov-surface: #ffffff;
-  --ov-muted-bg: #f6f8fa;
+  --ov-muted-bg: #F1ECE2;
   --ov-radius: 14px;
 }
 html, body, [class*="css"] {
@@ -136,18 +146,17 @@ h1, h2, h3 { letter-spacing: -0.02em; color: var(--ov-ink); }
 .ov-kpi-value { font-size: 1.72rem; font-weight: 650; letter-spacing: -0.03em; color: var(--ov-ink);
   font-variant-numeric: tabular-nums; line-height: 1.05; }
 .ov-kpi-sub { font-size: .78rem; color: var(--ov-muted); margin-top: 7px; }
-.ov-kpi-value.is-good { color: var(--ov-success, #1a7f37); }
-.ov-kpi-value.is-bad { color: #cf222e; }
-.ov-kpi-value.is-warn { color: #9a6700; }
+/* Values stay neutral and premium; status is carried by labels and charts. */
+.ov-kpi-value.is-good, .ov-kpi-value.is-bad, .ov-kpi-value.is-warn { color: var(--ov-ink); }
 
 /* Observation cards */
-.ov-obs { border:1px solid var(--ov-border); border-left-width: 4px; border-radius: 12px;
+.ov-obs { border:1px solid var(--ov-border); border-radius: 12px;
   padding: 14px 16px; margin: 10px 0; background: var(--ov-surface);
   box-shadow: 0 1px 2px rgba(16,24,40,.04); }
 .ov-obs-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:7px; }
 .ov-obs-title { font-weight: 650; font-size: .97rem; color: var(--ov-ink); }
 .ov-badge { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  padding: 3px 9px; border-radius: 999px; color:#fff; }
+  padding: 3px 9px; border-radius: 999px; }
 .ov-rule { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem;
   color: var(--ov-muted); background: var(--ov-muted-bg); border:1px solid var(--ov-border);
   padding: 2px 7px; border-radius: 6px; }
@@ -197,7 +206,7 @@ section[data-testid="stSidebar"] .stRadio label { font-weight: 600; }
 
 /* Welcome panel */
 .ov-hero { border:1px solid var(--ov-border); border-radius: 18px; padding: 30px 32px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); margin: 8px 0 18px; }
+  background: linear-gradient(180deg, #ffffff 0%, #F7F3EA 100%); margin: 8px 0 18px; }
 .ov-hero h2 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -0.025em; }
 .ov-hero p { color: var(--ov-muted); font-size: .95rem; line-height: 1.6; margin: 6px 0; }
 .ov-steps { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-top:18px; }
@@ -251,11 +260,11 @@ def observation_cards(observations) -> None:
         st.info("No thresholds breached under the current configuration.")
         return
     for _, row in observations.iterrows():
-        color = SEVERITY_COLOR.get(str(row["severity"]), MUTED)
+        bg, fg = SEVERITY_TINT.get(str(row["severity"]), ("#eef1f4", MUTED))
         st.markdown(
-            f'<div class="ov-obs" style="border-left-color:{color}">'
+            '<div class="ov-obs">'
             '<div class="ov-obs-head">'
-            f'<span class="ov-badge" style="background:{color}">{html_lib.escape(str(row["severity"]))}</span>'
+            f'<span class="ov-badge" style="background:{bg};color:{fg}">{html_lib.escape(str(row["severity"]))}</span>'
             f'<span class="ov-obs-title">{html_lib.escape(str(row["title"]))}</span>'
             f'<span class="ov-rule">{html_lib.escape(str(row["rule_id"]))}</span>'
             "</div>"

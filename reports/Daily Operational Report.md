@@ -1,7 +1,7 @@
 # OpsVeyor — Daily Operational Report
 
 **Operations reference date:** 2026-12-30  
-*Illustrative demo data (Northstar Services) — not actual company performance.*
+*Illustrative demo data (SADA) — not actual company performance.*
 
 ## Operations Overview
 

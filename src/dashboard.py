@@ -57,7 +57,7 @@ def _demo_data(as_of: date):
     config = Config(as_of=as_of)
     tasks = load_tasks(ROOT / "data" / "Sample Data.csv")
     employees = load_employees(ROOT / "data" / "Employees.csv")
-    return config, tasks, employees, "Demo company · Northstar Services"
+    return config, tasks, employees, "Demo company · SADA"
 
 
 def _upload_data(uploaded, employees_file, mapping_overrides: dict, as_of: date):

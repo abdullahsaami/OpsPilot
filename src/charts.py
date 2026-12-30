@@ -11,12 +11,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ACCENT = "#0969da"
-DANGER = "#cf222e"
-WARN = "#bf8700"
-GRID = "#eaeef2"
-INK = "#1f2328"
-MUTED = "#59636e"
+ACCENT = "#8A8172"   # warm stone for ordinary series
+DANGER = "#B23A24"   # signal vermilion for what needs action
+WARN = "#A9822F"
+GRID = "#ECE6D8"
+INK = "#2A251D"
+MUTED = "#756C5D"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -54,12 +54,12 @@ def bottleneck_figure(dept_df, threshold: float = 35.0):
 
 def workload_figure(workload_df):
     df = workload_df.sort_values("utilization_pct")
-    palette = {"Overloaded": DANGER, "Underutilized": WARN, "Balanced": "#1a7f37"}
+    palette = {"Overloaded": DANGER, "Underutilized": "#C9BFA9", "Balanced": ACCENT}
     colors = [palette.get(s, ACCENT) for s in df["load_status"]]
     fig, ax = plt.subplots(figsize=(7.4, 4.6))
     ax.barh(df["name"], df["utilization_pct"], color=colors, height=0.62, zorder=3)
     ax.axvline(100, color=DANGER, linestyle="--", linewidth=1.1, zorder=2)
-    ax.axvline(85, color="#1a7f37", linestyle=":", linewidth=1.2, zorder=2)
+    ax.axvline(85, color="#B7AE9E", linestyle=":", linewidth=1.2, zorder=2)
     ax.set_xlabel("Planned utilization (%)")
     return _finish(fig, ax)
 
@@ -72,7 +72,7 @@ def escalation_figure(alerts_df):
         return fig
     order = ["Watch", "Owner Reminder", "Manager Escalation", "Executive Escalation"]
     counts = alerts_df["escalation_label"].value_counts().reindex(order).fillna(0)
-    colors = ["#9ec5fe", "#f0a020", "#e16f24", DANGER]
+    colors = ["#E7E0CF", "#C9BFA9", "#8F846C", DANGER]
     fig, ax = plt.subplots(figsize=(7.4, 2.7))
     ax.bar(counts.index, counts.values, color=colors, width=0.6, zorder=3)
     ax.set_ylabel("Tasks")

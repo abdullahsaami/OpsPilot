@@ -1,6 +1,6 @@
 """Generate the deterministic OpsVeyor demo company dataset.
 
-The demo company ("Northstar Services") has 20 employees across 5 departments,
+The demo company ("SADA") has 20 employees across 5 departments,
 110 completed tasks and 79 active tasks. The data is intentionally designed with
 realistic operational pathologies so every detection rule can be demonstrated:
 

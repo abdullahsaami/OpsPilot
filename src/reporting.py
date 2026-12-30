@@ -29,7 +29,7 @@ def _header(title: str, config: Config) -> list[str]:
         f"# {title}",
         "",
         f"**Operations reference date:** {config.as_of.isoformat()}  ",
-        "*Illustrative demo data (Northstar Services) — not actual company performance.*",
+        "*Illustrative demo data (SADA) — not actual company performance.*",
         "",
     ]
 
@@ -220,7 +220,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     workload = compute_workload(tasks, employees, config).sort_values("utilization_pct", ascending=False)
 
     fig, ax = plt.subplots(figsize=(8, 4))
-    colors_bar = ["#C0392B" if s >= config.bottleneck_alert_score else "#2E86C1" for s in depts["bottleneck_score"]]
+    colors_bar = ["#B23A24" if s >= config.bottleneck_alert_score else "#A89E8C" for s in depts["bottleneck_score"]]
     ax.barh(depts["department"][::-1], depts["bottleneck_score"][::-1], color=colors_bar[::-1])
     ax.axvline(config.bottleneck_alert_score, color="#555", linestyle="--", linewidth=1,
                label=f"Alert threshold ({config.bottleneck_alert_score:g})")
@@ -235,11 +235,11 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     paths.append(p)
 
     fig, ax = plt.subplots(figsize=(9, 5))
-    bar_colors = ["#C0392B" if s == "Overloaded" else "#E67E22" if s == "Underutilized" else "#27AE60"
+    bar_colors = ["#B23A24" if s == "Overloaded" else "#C9C0B2" if s == "Underutilized" else "#8A8172"
                   for s in workload["load_status"]]
     ax.barh(workload["name"][::-1], workload["utilization_pct"][::-1], color=bar_colors[::-1])
     ax.axvline(100, color="#C0392B", linestyle="--", linewidth=1, label="100% capacity")
-    ax.axvline(config.target_utilization_pct, color="#27AE60", linestyle=":", linewidth=1,
+    ax.axvline(config.target_utilization_pct, color="#B7AE9E", linestyle=":", linewidth=1,
                label=f"{config.target_utilization_pct:g}% target")
     ax.set_xlabel("Planned utilization (%)")
     ax.set_title("Employee Workload & Capacity")
@@ -254,7 +254,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     fig, ax = plt.subplots(figsize=(8, 4))
     alerts = generate_alerts(tasks, config)
     counts = alerts["escalation_label"].value_counts() if not alerts.empty else pd.Series(dtype=int)
-    ax.bar(counts.index, counts.values, color=["#7B241C", "#C0392B", "#E67E22", "#F1C40F"][:len(counts)])
+    ax.bar(counts.index, counts.values, color=["#E7E0CF", "#C9BFA9", "#8F846C", "#B23A24"][:len(counts)])
     ax.set_ylabel("Tasks")
     ax.set_title("Escalation Queue by Level")
     fig.tight_layout()
