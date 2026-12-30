@@ -13,8 +13,8 @@ operational outcomes before a decision is made.
 
 > **Reporting vs. decision support:** A normal dashboard says *"14 tasks are
 > overdue."* OpsPilot says *"14 tasks are overdue; Support is the primary
-> bottleneck (59.1/100, 9.3-day average cycle against a 5-day target), Ayesha
-> Khan is at 126% utilization while Taha is at 30%, and here are 4
+> bottleneck (59.1/100, 9.3-day average cycle against a 5-day target), Saami
+> is at 126% utilization while Taha is at 30%, and here are 4
 > skill-compatible task reassignments you can make today."*
 
 ---
