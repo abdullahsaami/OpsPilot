@@ -1,11 +1,12 @@
-"""Streamlit dashboard (Stage 2) for OpsVeyor.
+"""OpsVeyor operations console (Streamlit).
 
-Launch with::
+A presentation layer over the tested OpsVeyor engine. It supports the bundled
+demo company and arbitrary CSV/Excel task exports with automatic column
+mapping, so a manager can use it without touching Python.
+
+Launch locally with::
 
     python -m src.cli dashboard
-
-Uses the exact same calculation modules as the CLI and notebooks — the UI is a
-presentation layer only, never a second source of business logic.
 """
 
 from __future__ import annotations
@@ -17,101 +18,236 @@ import pandas as pd
 import streamlit as st
 
 from src.bottlenecks import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
+from src.charts import bottleneck_figure, escalation_figure, workload_figure
 from src.config import Config
-from src.data import enrich_tasks, load_employees, load_tasks
+from src.data import load_employees, load_tasks
+from src.ingest import (
+    build_canonical_tasks,
+    employees_from_tasks,
+    read_employees_upload,
+    read_upload,
+    suggest_mapping,
+    template_csv,
+)
 from src.intelligence import generate_observations
 from src.kpis import compute_kpis
 from src.reporting import build_artifacts, generate_daily_report, generate_weekly_summary
 from src.simulation import run_scenario
 from src.sla import generate_alerts, sla_summary
-from src.tasks import TaskManager, delayed_workflows, recommend_assignee
+from src.tasks import TaskManager, delayed_workflows, recommend_assignee  # noqa: F401
+from src.ui_theme import (
+    inject_theme,
+    kpi_row,
+    observation_cards,
+    page_header,
+    section_title,
+    welcome_panel,
+)
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 
 ROOT = Path(__file__).resolve().parent.parent
-st.set_page_config(page_title="OpsVeyor", page_icon="◈", layout="wide")
+st.set_page_config(page_title="OpsVeyor — Operations Console", page_icon="◈", layout="wide")
+inject_theme()
+
+DEMO_DATE = date(2026, 12, 30)
 
 
-@st.cache_data(show_spinner=False)
-def load_data(as_of: str, due_soon_days: int):
-    config = Config(as_of=date.fromisoformat(as_of), due_soon_days=due_soon_days)
-    raw_tasks = load_tasks(ROOT / "data" / "Sample Data.csv")
+# --------------------------------------------------------------------------- data
+def _demo_data(as_of: date):
+    config = Config(as_of=as_of)
+    tasks = load_tasks(ROOT / "data" / "Sample Data.csv")
     employees = load_employees(ROOT / "data" / "Employees.csv")
-    tasks = enrich_tasks(raw_tasks, employees, config)
-    return config, tasks, employees
+    return config, tasks, employees, "Demo company · Northstar Services"
 
 
-def render_observations(observations: pd.DataFrame) -> None:
-    st.subheader("Automated Management Observations")
-    if observations.empty:
-        st.info("No thresholds breached under the current configuration.")
-        return
-    for _, row in observations.iterrows():
-        with st.expander(f"[{row['severity']}] {row['title']}  ·  `{row['rule_id']}`", expanded=True):
-            st.write(f"**Evidence:** {row['evidence']}")
-            st.write(f"**Recommended action:** {row['recommendation']}")
-            st.caption(f"Impacted: {row['impacted_entities']} · Source: {row['source_module']}")
+def _upload_data(uploaded, employees_file, mapping_overrides: dict, as_of: date):
+    raw = read_upload(uploaded.name, uploaded.getvalue())
+    suggested = suggest_mapping(list(raw.columns))
+    mapping = {**suggested, **{k: v for k, v in mapping_overrides.items() if v != "— auto —"}}
+    canonical = build_canonical_tasks(raw, mapping, pd.Timestamp(as_of))
+
+    derived = employees_from_tasks(canonical)
+    if employees_file is not None:
+        uploaded_roster = read_employees_upload(employees_file.name, employees_file.getvalue())
+        known = set(uploaded_roster["name"])
+        extra = derived[~derived["name"].isin(known)]
+        employees = pd.concat([uploaded_roster, extra], ignore_index=True)
+    else:
+        employees = derived
+
+    config = Config(as_of=as_of)
+    label = f"{uploaded.name} · {len(canonical)} tasks"
+    return config, canonical, employees, label
 
 
+def _mapping_editor(columns: list[str]) -> dict[str, str | None]:
+    suggested = suggest_mapping(columns)
+    fields = [
+        ("title", "Task title"), ("assignee", "Owner / assignee"), ("status", "Status"),
+        ("due_date", "Due date"), ("priority", "Priority"), ("department", "Department"),
+        ("task_type", "Task type"), ("created_date", "Created date"),
+        ("sla_hours", "SLA hours"), ("estimated_hours", "Estimated hours"),
+        ("task_id", "Task ID"), ("completed_date", "Completed date"), ("blocker", "Blocker / notes"),
+    ]
+    options = [None] + list(columns)
+    overrides: dict[str, str | None] = {}
+    left, right = st.columns(2)
+    for i, (field, label) in enumerate(fields):
+        suggested_col = suggested.get(field)
+        index = columns.index(suggested_col) + 1 if suggested_col in columns else 0
+        with left if i % 2 == 0 else right:
+            chosen = st.selectbox(
+                label, options, index=index,
+                format_func=lambda x: "Auto-detect / leave default" if x is None else x,
+                key=f"map_{field}",
+            )
+        overrides[field] = chosen
+    return overrides
+
+
+def _dataframe(df: pd.DataFrame, height: int | None = None):
+    kwargs = {"width": "stretch", "hide_index": True}
+    if height:
+        kwargs["height"] = height
+    st.dataframe(df, **kwargs)
+
+
+# --------------------------------------------------------------------------- app
 def main() -> None:
-    st.title("OpsVeyor — Intelligent Operations Management")
-    st.caption("One system to monitor, manage, automate and optimize business operations · "
-               "Illustrative demo data (Northstar Services)")
-
     with st.sidebar:
-        st.header("Configuration")
-        as_of = st.date_input("Operations reference date", value=date(2026, 12, 30))
-        due_soon_days = st.number_input("Due-soon warning window (days)", min_value=1, max_value=14, value=2)
-        st.caption("All thresholds and KPI weights are defined in `src/config.py`.")
+        st.markdown(
+            '<div style="font-size:1.28rem;font-weight:700;letter-spacing:-0.02em;margin:2px 0 2px">OpsVeyor</div>',
+            unsafe_allow_html=True,
+        )
+        st.caption("Operations intelligence console")
+        source = st.radio("Data source", ["Demo company", "Upload my file"], label_visibility="collapsed")
+        st.divider()
 
-    config, tasks, employees = load_data(as_of.isoformat(), int(due_soon_days))
-    if "manager" not in st.session_state or st.session_state.get("as_of") != as_of:
-        st.session_state.manager = TaskManager(tasks, employees, config)
-        st.session_state.as_of = as_of
+        uploaded = employees_file = None
+        if source == "Upload my file":
+            uploaded = st.file_uploader("Tasks file — CSV or Excel", type=["csv", "xlsx", "xls"])
+            employees_file = st.file_uploader("Employee roster (optional)", type=["csv", "xlsx", "xls"])
+            st.download_button(
+                "Download CSV template", template_csv(),
+                file_name="OpsVeyor Task Template.csv", width="stretch",
+            )
+            st.caption("Column names from Sheets, Asana, Jira and Trello are matched automatically.")
+            st.divider()
+
+        default_date = DEMO_DATE if source == "Demo company" else date.today()
+        as_of = st.date_input("Operations reference date", value=default_date, key=f"date_{source}")
+        due_soon_days = st.number_input(
+            "Due-soon warning window (days)", min_value=1, max_value=14, value=2,
+        )
+        st.caption("Thresholds and KPI weights live in `src/config.py`.")
+
+    # ---- no upload yet: onboarding screen
+    if source == "Upload my file" and uploaded is None:
+        page_header(
+            "OpsVeyor Operations Console",
+            "Monitor work, capacity, SLAs and bottlenecks — and test management decisions before committing.",
+            "No data loaded", "amber",
+        )
+        welcome_panel()
+        st.stop()
+
+    # ---- build data (with friendly validation errors)
+    mapping_overrides: dict[str, str | None] = {}
+    if source == "Upload my file":
+        try:
+            preview = read_upload(uploaded.name, uploaded.getvalue())
+        except Exception as exc:  # noqa: BLE001
+            st.error(f"Could not read that file: {exc}")
+            st.stop()
+        with st.expander("Column mapping (adjust only if auto-detection is wrong)", expanded=False):
+            mapping_overrides = _mapping_editor(list(preview.columns))
+
+    try:
+        if source == "Demo company":
+            config, raw_tasks, employees, source_label = _demo_data(as_of)
+        else:
+            config, raw_tasks, employees, source_label = _upload_data(
+                uploaded, employees_file, mapping_overrides, as_of,
+            )
+        config = Config(as_of=as_of, due_soon_days=int(due_soon_days))
+    except Exception as exc:  # noqa: BLE001
+        st.error(
+            "The file could not be validated against the OpsVeyor schema. "
+            "Fix the highlighted issue or start from the CSV template."
+        )
+        st.exception(exc)
+        st.stop()
+
+    page_header(
+        "OpsVeyor Operations Console",
+        "One place to monitor, manage, automate and optimise daily operations.",
+        source_label, "green" if source == "Demo company" else "accent",
+    )
+
+    signature = f"{source_label}|{as_of}|{due_soon_days}"
+    if st.session_state.get("manager_signature") != signature:
+        st.session_state.manager = TaskManager(raw_tasks, employees, config)
+        st.session_state.manager_signature = signature
     manager: TaskManager = st.session_state.manager
     live_tasks = manager.tasks
 
     tabs = st.tabs([
-        "01 Dashboard", "02 Tasks & Workflows", "03 Workforce",
-        "04 SLA & Deadlines", "05 Bottlenecks", "06 Reports", "07 Simulation",
+        "01  Dashboard", "02  Tasks & Workflows", "03  Workforce",
+        "04  SLA & Deadlines", "05  Bottlenecks", "06  Reports", "07  Simulation",
     ])
 
-    # ---------------------------------------------------------------- 01
+    # ------------------------------------------------------------ 01 Dashboard
     with tabs[0]:
         kpis = compute_kpis(live_tasks, employees, config)
-        labels = [
-            ("Total tasks", kpis["total_tasks"]), ("Completed", kpis["completed_tasks"]),
-            ("Active", kpis["active_tasks"]), ("Overdue", kpis["overdue_tasks"]),
-            ("Completion rate", f"{kpis['completion_rate_pct']}%"),
-            ("SLA compliance", f"{kpis['sla_compliance_rate_pct']}%"),
-            ("On-time delivery", f"{kpis['on_time_delivery_rate_pct']}%"),
-            ("Efficiency Index", f"{kpis['operational_efficiency_index']}/100"),
-        ]
-        cols = st.columns(4)
-        for i, (label, value) in enumerate(labels):
-            with cols[i % 4]:
-                st.metric(label, value)
-        render_observations(generate_observations(live_tasks, employees, config))
-        st.subheader("Department Performance")
-        st.dataframe(detect_department_bottlenecks(live_tasks, config), width="stretch")
+        kpi_row([
+            {"label": "Total tasks", "value": kpis["total_tasks"], "sub": f"{kpis['active_tasks']} active"},
+            {"label": "Completed", "value": kpis["completed_tasks"], "sub": f"{kpis['completion_rate_pct']}% completion"},
+            {"label": "Overdue", "value": kpis["overdue_tasks"], "sub": f"{kpis['due_soon_tasks']} due soon",
+             "tone": "bad" if kpis["overdue_tasks"] else "good"},
+            {"label": "SLA compliance", "value": f"{kpis['sla_compliance_rate_pct']}%",
+             "sub": f"Target {config.sla_compliance_target_pct:.0f}%",
+             "tone": "good" if kpis["sla_compliance_rate_pct"] >= 90 else "warn"},
+            {"label": "On-time delivery", "value": f"{kpis['on_time_delivery_rate_pct']}%"},
+            {"label": "Avg cycle time", "value": f"{kpis['avg_cycle_time_days']} d",
+             "sub": "created to completed"},
+            {"label": "Efficiency Index", "value": f"{kpis['operational_efficiency_index']}",
+             "sub": "out of 100"},
+            {"label": "Capacity health", "value": f"{kpis['capacity_health_score']}",
+             "sub": "utilisation balance score"},
+        ])
 
-    # ---------------------------------------------------------------- 02
+        section_title("Automated management observations")
+        observation_cards(generate_observations(live_tasks, employees, config))
+
+        section_title("Bottleneck score by department")
+        dept = detect_department_bottlenecks(live_tasks, config)
+        with st.container(border=True):
+            st.pyplot(bottleneck_figure(dept, config.bottleneck_alert_score), width="stretch")
+
+        section_title("Department performance")
+        _dataframe(dept)
+
+    # ------------------------------------------------------------ 02 Tasks
     with tabs[1]:
-        st.subheader("Task Register")
-        dept_filter = st.multiselect("Department", sorted(live_tasks["department"].unique()))
-        status_filter = st.multiselect("Status", sorted(live_tasks["status"].unique()))
+        section_title("Task register")
+        f1, f2 = st.columns(2)
+        with f1:
+            dept_filter = st.multiselect("Filter by department", sorted(live_tasks["department"].unique()))
+        with f2:
+            status_filter = st.multiselect("Filter by status", sorted(live_tasks["status"].unique()))
         view = live_tasks.copy()
         if dept_filter:
             view = view[view["department"].isin(dept_filter)]
         if status_filter:
             view = view[view["status"].isin(status_filter)]
-        st.dataframe(view[[
+        _dataframe(view[[
             "task_id", "title", "department", "task_type", "assignee", "priority",
             "status", "due_date", "sla_hours", "is_overdue", "sla_delay_pct", "blocker",
-        ]], width="stretch")
+        ]])
 
-        col1, col2 = st.columns(2)
-        with col1:
-            st.markdown("**Create a task**")
+        c1, c2 = st.columns(2)
+        with c1:
+            section_title("Create a task")
             with st.form("create_task", clear_on_submit=True):
                 title = st.text_input("Title", "Prepare vendor SLA review")
                 dept = st.selectbox("Department", sorted(employees["department"].unique()))
@@ -119,76 +255,99 @@ def main() -> None:
                 priority = st.selectbox("Priority", ["Critical", "High", "Medium", "Low"])
                 estimate = st.number_input("Estimated hours", 1.0, 40.0, 4.0)
                 auto = st.checkbox("Smart-assign by skill and capacity", value=True)
-                submitted = st.form_submit_button("Create task")
-                if submitted and title.strip():
+                if st.form_submit_button("Create task", type="primary") and title.strip():
                     try:
-                        tid, new_df, reason = manager.create_task(
+                        tid, _, reason = manager.create_task(
                             title=title.strip(), department=dept, task_type=task_type,
                             priority=priority, estimated_hours=estimate, auto_assign=auto,
                         )
                         st.success(f"Created {tid}. {reason}")
-                    except Exception as exc:
+                    except Exception as exc:  # noqa: BLE001
                         st.error(str(exc))
-        with col2:
-            st.markdown("**Update task status**")
+        with c2:
+            section_title("Update task status")
             tid = st.selectbox("Task", live_tasks["task_id"].tolist())
             new_status = st.selectbox("New status", ["Backlog", "In Progress", "In Review", "Blocked", "Done"])
             if st.button("Apply status change"):
                 manager.tasks = manager.update_status(tid, new_status)
                 st.success(f"{tid} moved to {new_status}")
-            st.markdown("**Delayed workflows**")
-            st.dataframe(delayed_workflows(live_tasks), width="stretch")
+            section_title("Delayed workflows")
+            _dataframe(delayed_workflows(live_tasks))
 
-    # ---------------------------------------------------------------- 03
+    # ------------------------------------------------------------ 03 Workforce
     with tabs[2]:
         workload = compute_workload(live_tasks, employees, config)
         summary = workload_summary(workload, config)
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Avg utilization", f"{summary['average_utilization_pct']}%")
-        c2.metric("Overloaded", summary["overloaded_count"])
-        c3.metric("Underutilized", summary["underutilized_count"])
-        c4.metric("Capacity health", f"{summary['capacity_health_score']}/100")
-        st.subheader("Employee Load")
-        st.dataframe(workload.drop(columns=["skill_set"]), width="stretch")
-        st.subheader("Skill-Aware Redistribution Recommendations")
+        kpi_row([
+            {"label": "Avg utilisation", "value": f"{summary['average_utilization_pct']}%"},
+            {"label": "Overloaded", "value": summary["overloaded_count"], "tone": "bad"},
+            {"label": "Underutilised", "value": summary["underutilized_count"], "tone": "warn"},
+            {"label": "Capacity health", "value": f"{summary['capacity_health_score']}/100"},
+        ])
+        section_title("Workload distribution")
+        with st.container(border=True):
+            st.pyplot(workload_figure(workload), width="stretch")
+        section_title("Employee load")
+        _dataframe(workload.drop(columns=["skill_set"]))
+        section_title("Skill-aware redistribution recommendations")
         moves = recommend_redistribution(live_tasks, employees, workload, config)
-        st.dataframe(pd.DataFrame(moves) if moves else pd.DataFrame({"status": ["No safe moves available"]}),
-                     width="stretch")
+        _dataframe(pd.DataFrame(moves) if moves else pd.DataFrame({"status": ["No safe moves available"]}))
 
-    # ---------------------------------------------------------------- 04
+    # ------------------------------------------------------------ 04 SLA
     with tabs[3]:
         alerts = generate_alerts(live_tasks, config)
         sla = sla_summary(live_tasks)
-        c1, c2, c3 = st.columns(3)
-        c1.metric("SLA compliance", f"{sla['sla_compliance_rate_pct']}%")
-        c2.metric("Breached tasks", sla["sla_breached_count"])
-        c3.metric("Level-3 escalations", sla["level3_escalations"])
-        st.subheader("Escalation & Alert Queue")
-        st.dataframe(alerts, width="stretch")
+        kpi_row([
+            {"label": "SLA compliance", "value": f"{sla['sla_compliance_rate_pct']}%",
+             "tone": "good" if sla["sla_compliance_rate_pct"] >= 90 else "warn"},
+            {"label": "Breached tasks", "value": sla["sla_breached_count"], "tone": "bad"},
+            {"label": "Level-3 escalations", "value": sla["level3_escalations"], "tone": "bad"},
+            {"label": "Avg delay on breaches", "value": f"{sla['avg_delay_pct_of_breached']}%"},
+        ])
+        section_title("Escalation queue")
+        with st.container(border=True):
+            st.pyplot(escalation_figure(alerts), width="stretch")
+        _dataframe(alerts)
 
-    # ---------------------------------------------------------------- 05
+    # ------------------------------------------------------------ 05 Bottlenecks
     with tabs[4]:
-        st.subheader("Department Bottleneck Ranking")
-        st.dataframe(detect_department_bottlenecks(live_tasks, config), width="stretch")
-        st.subheader("Recurring Delays by Task Type")
-        st.dataframe(detect_task_type_delays(live_tasks), width="stretch")
-        st.json(flow_efficiency(live_tasks))
+        section_title("Department bottleneck ranking")
+        _dataframe(detect_department_bottlenecks(live_tasks, config))
+        section_title("Recurring delays by task type")
+        _dataframe(detect_task_type_delays(live_tasks))
+        flow = flow_efficiency(live_tasks)
+        section_title("Process-cycle efficiency")
+        kpi_row([
+            {"label": "Avg cycle time", "value": f"{flow['avg_cycle_time_days']} d"},
+            {"label": "Active work", "value": f"{flow['avg_processing_days']} d"},
+            {"label": "Waiting / handoff", "value": f"{flow['avg_wait_days']} d", "tone": "warn"},
+            {"label": "Cycle efficiency", "value": f"{flow['process_cycle_efficiency_pct']}%"},
+        ])
 
-    # ---------------------------------------------------------------- 06
+    # ------------------------------------------------------------ 06 Reports
     with tabs[5]:
-        artifacts = build_artifacts(live_tasks, employees, config)
-        report_choice = st.radio("Report", ["Daily operational report", "Weekly management summary"], horizontal=True)
-        text = (generate_daily_report(live_tasks, employees, config) if report_choice.startswith("Daily")
+        section_title("Management report")
+        report_choice = st.radio(
+            "Report type", ["Daily operational report", "Weekly management summary"], horizontal=True,
+        )
+        text = (generate_daily_report(live_tasks, employees, config)
+                if report_choice.startswith("Daily")
                 else generate_weekly_summary(live_tasks, employees, config))
-        st.download_button("Download Markdown", text, file_name="OpsVeyor Report.md")
-        st.markdown(text)
-        st.subheader("Exportable Tables")
-        for name, df in artifacts.items():
-            st.download_button(f"Download {name}.csv", df.to_csv(index=False), file_name=f"{name}.csv", key=name)
+        st.download_button("Download report as Markdown", text, file_name="OpsVeyor Report.md", type="primary")
+        with st.container(border=True):
+            st.markdown(text)
 
-    # ---------------------------------------------------------------- 07
+        section_title("Exportable tables")
+        artifacts = build_artifacts(live_tasks, employees, config)
+        for name, df in artifacts.items():
+            st.download_button(
+                f"Download {name}.csv", df.to_csv(index=False),
+                file_name=f"{name}.csv", key=f"dl_{name}",
+            )
+
+    # ------------------------------------------------------------ 07 Simulation
     with tabs[6]:
-        st.subheader("What-If Decision Support")
+        section_title("What-if decision support")
         scenario_type = st.selectbox("Scenario", [
             "employee_unavailable", "volume_change", "deadline_change", "add_capacity",
         ])
@@ -209,18 +368,24 @@ def main() -> None:
             else:
                 scenario["department"] = st.selectbox("Department", sorted(employees["department"].unique()))
 
-        if st.button("Run simulation"):
+        if st.button("Run simulation", type="primary"):
             try:
                 result = run_scenario(live_tasks, employees, scenario, config)
                 st.success(result.verdict)
                 for note in result.notes:
                     st.write("-", note)
-                st.subheader("Before vs After")
-                st.dataframe(result.comparison_table(), width="stretch")
-                st.subheader("Workforce Impact")
-                st.dataframe(result.workload_comparison, width="stretch")
-            except Exception as exc:
+                section_title("Before vs after")
+                _dataframe(result.comparison_table())
+                section_title("Workforce impact")
+                _dataframe(result.workload_comparison)
+            except Exception as exc:  # noqa: BLE001
                 st.error(str(exc))
+
+    st.markdown(
+        '<div class="ov-foot">OpsVeyor · Operational intelligence prototype · '
+        "Illustrative data unless you upload your own · Every metric is documented in docs/Metrics Dictionary.md</div>",
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":
