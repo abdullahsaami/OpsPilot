@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 OpsVeyor
+# <img src="docs/icons/compass.svg" width="40" height="40" align="absmiddle" alt=""/> OpsVeyor
 
 ### Intelligent Operations Management & Workflow Automation System
 
@@ -21,37 +21,37 @@
 
 <img src="docs/images/Dashboard%20Hero.jpeg" alt="OpsVeyor dashboard showing 189 tasks, 110 completed, 79 active, 14 overdue and the Operational Efficiency Index" width="920"/>
 
-<sub>🖥️ The OpsVeyor operations dashboard — live KPIs and automated management observations from the demo company.</sub>
+<sub><img src="docs/icons/monitor.svg" width="18" height="18" align="absmiddle" alt=""/> The OpsVeyor operations dashboard — live KPIs and automated management observations from the demo company.</sub>
 
 </div>
 
 ---
 
-## 📑 Table of Contents
+## <img src="docs/icons/report.svg" width="18" height="18" align="absmiddle" alt=""/> Table of Contents
 
-- [🌟 What is OpsVeyor?](#-what-is-opsveyor)
-- [🖼️ Screenshots & Visuals](#️-screenshots--visuals)
-- [🧩 The Seven Modules](#-the-seven-modules)
-- [🛠️ Technology Stack](#️-technology-stack)
-- [🏗️ Architecture](#️-architecture)
-- [🚀 Quick Start — Step by Step](#-quick-start--step-by-step)
-  - [🪟 Windows](#-windows)
-  - [🍎 macOS](#-macos)
-  - [🐧 Linux](#-linux)
-  - [☁️ Google Colab (no install)](#️-google-colab-no-install)
-- [📊 How to Use It Every Day](#-how-to-use-it-every-day)
-- [📁 Sample Dataset](#-sample-dataset)
-- [📦 Generated Reports](#-generated-reports)
-- [🗂️ Project Structure](#️-project-structure)
-- [🧪 Testing](#-testing)
-- [📚 Documentation](#-documentation)
-- [🗺️ Roadmap](#️-roadmap)
-- [⚠️ Known Limitations](#️-known-limitations)
-- [📄 License](#-license)
+- [<img src="docs/icons/star.svg" width="18" height="18" align="absmiddle" alt=""/> What is OpsVeyor?](#what-is-opsveyor)
+- [<img src="docs/icons/image.svg" width="18" height="18" align="absmiddle" alt=""/> Screenshots & Visuals](#screenshots--visuals)
+- [<img src="docs/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""/> The Seven Modules](#the-seven-modules)
+- [<img src="docs/icons/wrench.svg" width="18" height="18" align="absmiddle" alt=""/> Technology Stack](#technology-stack)
+- [<img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> Architecture](#architecture)
+- [<img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> Quick Start — Step by Step](#quick-start--step-by-step)
+  - [<img src="docs/icons/windows.svg" width="18" height="18" align="absmiddle" alt=""/> Windows](#windows)
+  - [<img src="docs/icons/apple.svg" width="18" height="18" align="absmiddle" alt=""/> macOS](#macos)
+  - [<img src="docs/icons/terminal.svg" width="18" height="18" align="absmiddle" alt=""/> Linux](#linux)
+  - [<img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> Google Colab (no install)](#google-colab-no-install)
+- [<img src="docs/icons/chart.svg" width="18" height="18" align="absmiddle" alt=""/> How to Use It Every Day](#how-to-use-it-every-day)
+- [<img src="docs/icons/folder.svg" width="18" height="18" align="absmiddle" alt=""/> Sample Dataset](#sample-dataset)
+- [<img src="docs/icons/package.svg" width="18" height="18" align="absmiddle" alt=""/> Generated Reports](#generated-reports)
+- [<img src="docs/icons/archive.svg" width="18" height="18" align="absmiddle" alt=""/> Project Structure](#project-structure)
+- [<img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> Testing](#testing)
+- [<img src="docs/icons/book.svg" width="18" height="18" align="absmiddle" alt=""/> Documentation](#documentation)
+- [<img src="docs/icons/map.svg" width="18" height="18" align="absmiddle" alt=""/> Roadmap](#roadmap)
+- [<img src="docs/icons/warning.svg" width="18" height="18" align="absmiddle" alt=""/> Known Limitations](#known-limitations)
+- [<img src="docs/icons/file.svg" width="18" height="18" align="absmiddle" alt=""/> License](#license)
 
 ---
 
-## 🌟 What is OpsVeyor?
+## <img src="docs/icons/star.svg" width="18" height="18" align="absmiddle" alt=""/> What is OpsVeyor?
 
 Imagine a small company with **20 employees, 5 departments, ~100 daily tasks, multiple projects, deadlines, priorities and customer requests**. Normally a manager manually checks spreadsheets, asks for updates, misses deadlines, guesses who is overloaded and writes reports by hand.
 
@@ -63,60 +63,60 @@ Imagine a small company with **20 employees, 5 departments, ~100 daily tasks, mu
 
 Every number is calculated with an **explicit, documented formula** — no black-box machine learning. Every recommendation is an auditable rule with a threshold in [`src/config.py`](src/config.py).
 
-> 🎯 **Built for a COO / Director of Operations career story:** it demonstrates workflow management, capacity planning, SLA governance, bottleneck analysis, automated reporting and evidence-based simulation — not just Python charts.
+> <img src="docs/icons/target.svg" width="18" height="18" align="absmiddle" alt=""/> **Built for a COO / Director of Operations career story:** it demonstrates workflow management, capacity planning, SLA governance, bottleneck analysis, automated reporting and evidence-based simulation — not just Python charts.
 
 ---
 
-## 🖼️ Screenshots & Visuals
+## <img src="docs/icons/image.svg" width="18" height="18" align="absmiddle" alt=""/> Screenshots & Visuals
 
 <div align="center">
 
-### 📊 Live Dashboard & Automated Observations
+### <img src="docs/icons/chart.svg" width="18" height="18" align="absmiddle" alt=""/> Live Dashboard & Automated Observations
 <img src="docs/images/Dashboard%20Hero.jpeg" alt="OpsVeyor dashboard hero" width="880"/>
 
-### 👥 Workforce Capacity & Redistribution
+### <img src="docs/icons/users.svg" width="18" height="18" align="absmiddle" alt=""/> Workforce Capacity & Redistribution
 <img src="docs/images/Workforce%20Tab.jpeg" alt="Workforce tab with utilization metrics and employee load table" width="880"/>
 
-### 🧪 What-If Decision Simulation
+### <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> What-If Decision Simulation
 <img src="docs/images/Simulation%20Tab.jpeg" alt="Simulation tab with employee unavailable scenario" width="880"/>
 
 </div>
 
-### 📈 Analytics Charts (auto-generated)
+### <img src="docs/icons/trend-up.svg" width="18" height="18" align="absmiddle" alt=""/> Analytics Charts (auto-generated)
 
-| 🏢 Department Bottleneck Ranking | 👷 Employee Workload & Capacity |
+| <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> Department Bottleneck Ranking | <img src="docs/icons/user.svg" width="18" height="18" align="absmiddle" alt=""/> Employee Workload & Capacity |
 | :---: | :---: |
 | <img src="docs/images/Department%20Bottlenecks.png" width="430"/> | <img src="docs/images/Employee%20Workload.png" width="430"/> |
 
-| 🚨 Escalation Queue by Level |
+| <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""/> Escalation Queue by Level |
 | :---: |
 | <img src="docs/images/Escalation%20Queue.png" width="520"/> |
 
 ---
 
-## 🧩 The Seven Modules
+## <img src="docs/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""/> The Seven Modules
 
 | # | Module | What it does | Key file |
 | ---: | --- | --- | --- |
-| 01 | 📊 **Operations Dashboard** | 17 KPIs, completion/SLA/on-time rates, Operational Efficiency Index, automated observations | [`src/kpis.py`](src/kpis.py) · [`src/intelligence.py`](src/intelligence.py) |
-| 02 | ✅ **Task & Workflow Management** | Create/assign/progress tasks, priority→SLA defaults, smart assignment, delayed-workflow grouping | [`src/tasks.py`](src/tasks.py) |
-| 03 | 👥 **Workforce Management** | Planned utilization, overload/underload detection, skill-aware task redistribution | [`src/workforce.py`](src/workforce.py) |
-| 04 | ⏰ **SLA & Deadline Monitoring** | Dual clock (SLA hours + calendar deadline), delay %, 4-level escalation queue | [`src/sla.py`](src/sla.py) |
-| 05 | 🚧 **Bottleneck Detection** | Weighted department score, recurring delayed task types, process-cycle efficiency | [`src/bottlenecks.py`](src/bottlenecks.py) |
-| 06 | 📑 **Automated Reporting** | Daily brief, weekly summary, 9 CSVs, 9-sheet Excel, executive PDF, 3 charts | [`src/reporting.py`](src/reporting.py) |
-| 07 | 🧪 **Decision Support & Simulation** | Employee absence, ±volume, deadline change, added capacity — before/after KPI deltas | [`src/simulation.py`](src/simulation.py) |
+| 01 | <img src="docs/icons/chart.svg" width="18" height="18" align="absmiddle" alt=""/> **Operations Dashboard** | 17 KPIs, completion/SLA/on-time rates, Operational Efficiency Index, automated observations | [`src/kpis.py`](src/kpis.py) · [`src/intelligence.py`](src/intelligence.py) |
+| 02 | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""/> **Task & Workflow Management** | Create/assign/progress tasks, priority→SLA defaults, smart assignment, delayed-workflow grouping | [`src/tasks.py`](src/tasks.py) |
+| 03 | <img src="docs/icons/users.svg" width="18" height="18" align="absmiddle" alt=""/> **Workforce Management** | Planned utilization, overload/underload detection, skill-aware task redistribution | [`src/workforce.py`](src/workforce.py) |
+| 04 | <img src="docs/icons/clock.svg" width="18" height="18" align="absmiddle" alt=""/> **SLA & Deadline Monitoring** | Dual clock (SLA hours + calendar deadline), delay %, 4-level escalation queue | [`src/sla.py`](src/sla.py) |
+| 05 | <img src="docs/icons/funnel.svg" width="18" height="18" align="absmiddle" alt=""/> **Bottleneck Detection** | Weighted department score, recurring delayed task types, process-cycle efficiency | [`src/bottlenecks.py`](src/bottlenecks.py) |
+| 06 | <img src="docs/icons/report.svg" width="18" height="18" align="absmiddle" alt=""/> **Automated Reporting** | Daily brief, weekly summary, 9 CSVs, 9-sheet Excel, executive PDF, 3 charts | [`src/reporting.py`](src/reporting.py) |
+| 07 | <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> **Decision Support & Simulation** | Employee absence, ±volume, deadline change, added capacity — before/after KPI deltas | [`src/simulation.py`](src/simulation.py) |
 
-### 🧠 The Operational Intelligence engine
+### <img src="docs/icons/chip.svg" width="18" height="18" align="absmiddle" alt=""/> The Operational Intelligence engine
 
 Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **evidence + intervention**:
 
-- 🔴 **OBS-01** Department bottleneck · 🟠 **OBS-02** Workload imbalance · 🚨 **OBS-03** Deadline intervention
-- 📉 **OBS-04** SLA below target · 🚫 **OBS-05** Blocked work · 🔁 **OBS-06** Recurring delays
-- 🐢 **OBS-07** Waiting-dominated process · 💡 **OBS-08** Reusable capacity
+- <img src="docs/icons/dot.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-01** Department bottleneck · <img src="docs/icons/dot-outline.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-02** Workload imbalance · <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-03** Deadline intervention
+- <img src="docs/icons/trend-down.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-04** SLA below target · <img src="docs/icons/ban.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-05** Blocked work · <img src="docs/icons/repeat.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-06** Recurring delays
+- <img src="docs/icons/clock.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-07** Waiting-dominated process · <img src="docs/icons/bulb.svg" width="18" height="18" align="absmiddle" alt=""/> **OBS-08** Reusable capacity
 
 ---
 
-## 🛠️ Technology Stack
+## <img src="docs/icons/wrench.svg" width="18" height="18" align="absmiddle" alt=""/> Technology Stack
 
 | Technology | Where it is used |
 | --- | --- |
@@ -135,16 +135,16 @@ Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **eviden
 
 ---
 
-## 🏗️ Architecture
+## <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> Architecture
 
 ```
-  👩‍💼 Employees / Operations Manager
+  [Manager] Employees / Operations Manager
         │  enter tasks · update status · review performance
-        ▼
-  📗 Google Sheets  (Stage 1 data source)  ── ⚡ Apps Script triggers / email alerts
+        ↓
+  [Sheets]  Google Sheets  (Stage 1 data source)  ── [Auto]  Apps Script triggers / email alerts
         │  (or local CSV files)
-        ▼
-  🐍 Python core  (src/)
+        ↓
+  [Python]  Python core  (src/)
         ├── data.py            validation + single source of derived fields
         ├── config.py          all thresholds & KPI weights
         ├── kpis.py            dashboard KPIs + Efficiency Index
@@ -158,17 +158,17 @@ Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **eviden
         ├── sheets.py          optional Google Sheets API adapter
         ├── cli.py             command-line pipeline
         └── dashboard.py      Streamlit UI (same engine, no duplicate logic)
-        ▼
-  📊 Analytics  ·  🚨 Alerts  ·  📑 Reports  ·  💡 Recommendations
-        ▼
-  🐙 GitHub  (version control · tests · CI · documentation)
+        ↓
+  [Chart]  Analytics  ·  [Alert]  Alerts  ·  [Report]  Reports  ·  [Idea]  Recommendations
+        ↓
+  [GitHub]  GitHub  (version control · tests · CI · documentation)
 ```
 
-> 📌 **Colab is for development and demonstration, not a permanently running backend.** For continuous company deployment, scheduled processing moves to Cloud Run / Cloud Scheduler + PostgreSQL with SSO/RBAC — see [`docs/Deployment.md`](docs/Deployment.md).
+> <img src="docs/icons/pin.svg" width="18" height="18" align="absmiddle" alt=""/> **Colab is for development and demonstration, not a permanently running backend.** For continuous company deployment, scheduled processing moves to Cloud Run / Cloud Scheduler + PostgreSQL with SSO/RBAC — see [`docs/Deployment.md`](docs/Deployment.md).
 
 ---
 
-## 🚀 Quick Start — Step by Step
+## <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> Quick Start — Step by Step
 
 You need **Python 3.10 or newer** (the project is tested on Python 3.14). Check it first:
 
@@ -177,9 +177,9 @@ python --version      # Windows
 python3 --version     # macOS / Linux
 ```
 
-### 🪟 Windows
+### <img src="docs/icons/windows.svg" width="18" height="18" align="absmiddle" alt=""/> Windows
 
-**1️⃣ Get the code** — open **PowerShell** or **Windows Terminal**:
+**1. Get the code** — open **PowerShell** or **Windows Terminal**:
 
 ```powershell
 cd $HOME
@@ -189,7 +189,7 @@ cd OpsVeyor
 
 > Don't have Git? Download the ZIP from the green **Code → Download ZIP** button on GitHub, extract it, and `cd` into the extracted folder.
 
-**2️⃣ Create and activate a virtual environment:**
+**2. Create and activate a virtual environment:**
 
 ```powershell
 python -m venv .venv
@@ -202,14 +202,14 @@ If PowerShell blocks the activation script, run this once and try again:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-**3️⃣ Install dependencies:**
+**3. Install dependencies:**
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**4️⃣ Verify the installation:**
+**4. Verify the installation:**
 
 ```powershell
 python -m src.cli validate
@@ -218,13 +218,13 @@ python -m pytest
 
 You should see `Validation passed: 189 tasks, 20 employees` and **21 passed**.
 
-**5️⃣ Generate the full report bundle:**
+**5. Generate the full report bundle:**
 
 ```powershell
 python -m src.cli run --as-of 2026-12-30 --out reports
 ```
 
-**6️⃣ Launch the dashboard:**
+**6. Launch the dashboard:**
 
 ```powershell
 python -m src.cli dashboard
@@ -234,9 +234,9 @@ Your browser opens at **http://localhost:8501** (or the port Streamlit prints). 
 
 ---
 
-### 🍎 macOS
+### <img src="docs/icons/apple.svg" width="18" height="18" align="absmiddle" alt=""/> macOS
 
-**1️⃣ Get the code** — open **Terminal** (`⌘ + Space`, type *Terminal*):
+**1. Get the code** — open **Terminal** (`Cmd + Space`, type *Terminal*):
 
 ```bash
 cd ~
@@ -244,41 +244,41 @@ git clone https://github.com/abdullahsaami/OpsVeyor.git
 cd OpsVeyor
 ```
 
-**2️⃣ Create and activate a virtual environment:**
+**2. Create and activate a virtual environment:**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**3️⃣ Install dependencies:**
+**3. Install dependencies:**
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**4️⃣ Verify:**
+**4. Verify:**
 
 ```bash
 python -m src.cli validate
 python -m pytest
 ```
 
-**5️⃣ Generate reports and launch the dashboard:**
+**5. Generate reports and launch the dashboard:**
 
 ```bash
 python -m src.cli run --as-of 2026-12-30 --out reports
 python -m src.cli dashboard
 ```
 
-> 🍺 If `python3` or `git` is missing, install Homebrew first (`https://brew.sh`), then `brew install python git`.
+> <img src="docs/icons/bulb.svg" width="18" height="18" align="absmiddle" alt=""/> If `python3` or `git` is missing, install Homebrew first (`https://brew.sh`), then `brew install python git`.
 
 ---
 
-### 🐧 Linux (Ubuntu / Debian / Fedora)
+### <img src="docs/icons/terminal.svg" width="18" height="18" align="absmiddle" alt=""/> Linux (Ubuntu / Debian / Fedora)
 
-**1️⃣ Install system prerequisites (Ubuntu/Debian):**
+**1. Install system prerequisites (Ubuntu/Debian):**
 
 ```bash
 sudo apt update
@@ -291,7 +291,7 @@ Fedora/RHEL equivalent:
 sudo dnf install -y python3 python3-pip git
 ```
 
-**2️⃣ Get the code:**
+**2. Get the code:**
 
 ```bash
 cd ~
@@ -299,21 +299,21 @@ git clone https://github.com/abdullahsaami/OpsVeyor.git
 cd OpsVeyor
 ```
 
-**3️⃣ Create and activate a virtual environment:**
+**3. Create and activate a virtual environment:**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**4️⃣ Install dependencies:**
+**4. Install dependencies:**
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**5️⃣ Verify, generate reports, launch:**
+**5. Verify, generate reports, launch:**
 
 ```bash
 python -m src.cli validate
@@ -322,13 +322,13 @@ python -m src.cli run --as-of 2026-12-30 --out reports
 python -m src.cli dashboard
 ```
 
-> 🔧 On a headless server, Streamlit still works over SSH: run it with
+> <img src="docs/icons/wrench.svg" width="18" height="18" align="absmiddle" alt=""/> On a headless server, Streamlit still works over SSH: run it with
 > `streamlit run src/dashboard.py --server.address 0.0.0.0` and forward the port
 > (`ssh -L 8501:localhost:8501 user@server`).
 
 ---
 
-### ☁️ Google Colab (no install)
+### <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> Google Colab (no install)
 
 1. Open [`notebooks/01 - Data Setup.ipynb`](notebooks/01%20-%20Data%20Setup.ipynb) in Google Colab (or upload the five notebooks from the `notebooks/` folder).
 2. In the first cell, replace `REPO_URL` with `https://github.com/abdullahsaami/OpsVeyor.git` and run the cell — it clones the repo and installs dependencies.
@@ -344,52 +344,52 @@ python -m src.cli dashboard
 
 ---
 
-### 🔗 Optional: connect live Google Sheets
+### <img src="docs/icons/link.svg" width="18" height="18" align="absmiddle" alt=""/> Optional: connect live Google Sheets
 
 1. Create a Google Sheet with tabs **`Tasks`**, **`Employees`**, **`Alerts`** and paste the headers from [`data/Sample Data.csv`](data/Sample%20Data.csv) and [`data/Employees.csv`](data/Employees.csv).
 2. Create a service account in Google Cloud, enable the **Google Sheets API**, and share the sheet with the service-account email as **Editor**.
 3. Set credentials **without ever putting keys in code**:
 
-   - 🪟 PowerShell: `$env:OPSVEYOR_SPREADSHEET_ID="..."` and `$env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\key.json"`
-   - 🍎🐧 macOS/Linux: `export OPSVEYOR_SPREADSHEET_ID="..."` and `export GOOGLE_APPLICATION_CREDENTIALS="/path/key.json"`
-   - ☁️ Colab: store both values in **Colab Secrets** (`OPSVEYOR_SPREADSHEET_ID`, `OPSVEYOR_SERVICE_ACCOUNT_JSON`).
+   - <img src="docs/icons/windows.svg" width="18" height="18" align="absmiddle" alt=""/> PowerShell: `$env:OPSVEYOR_SPREADSHEET_ID="..."` and `$env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\key.json"`
+   - <img src="docs/icons/apple.svg" width="18" height="18" align="absmiddle" alt=""/><img src="docs/icons/terminal.svg" width="18" height="18" align="absmiddle" alt=""/> macOS/Linux: `export OPSVEYOR_SPREADSHEET_ID="..."` and `export GOOGLE_APPLICATION_CREDENTIALS="/path/key.json"`
+   - <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> Colab: store both values in **Colab Secrets** (`OPSVEYOR_SPREADSHEET_ID`, `OPSVEYOR_SERVICE_ACCOUNT_JSON`).
 
 4. Run `python -m src.cli run --sheets`.
 5. *(Optional)* Paste [`Apps Script/Code.gs`](Apps%20Script/Code.gs) into **Extensions → Apps Script**, then add a daily trigger for `dailyOpsCheck` and an on-edit trigger for `onTaskEdit`. Set script property `MANAGER_EMAIL` for email digests.
 
 ---
 
-## 📊 How to Use It Every Day
+## <img src="docs/icons/chart.svg" width="18" height="18" align="absmiddle" alt=""/> How to Use It Every Day
 
 ```bash
-# ✅ Validate your task & employee files
+# Validate your task & employee files
 python -m src.cli validate
 
-# 📑 Generate the full report bundle for today
+# Generate the full report bundle for today
 python -m src.cli run --as-of 2026-12-30 --out reports
 
-# 🧪 Test a decision before making it
+# Test a decision before making it
 python -m src.cli simulate --scenario volume_change --pct 30
 python -m src.cli simulate --scenario employee_unavailable --employee "Saami"
 python -m src.cli simulate --scenario deadline_change --task-ids T-1116 T-1133 --shift-days 7
 python -m src.cli simulate --scenario add_capacity --department Support --additional-hours 8
 
-# 🖥️ Open the interactive dashboard
+# Open the interactive dashboard
 python -m src.cli dashboard
 ```
 
 **Manager's daily loop:**
 
-1. 📝 Update tasks in the Sheet/CSV (status, dates, blockers).
-2. ▶️ Run the pipeline (or the Colab notebook).
-3. 👀 Read `Daily Operational Report.md` → observations + alert queue.
-4. 🔁 Open `Redistribution.csv` for safe task moves.
-5. 🧪 Run a simulation before reassigning people or moving deadlines.
-6. 📤 Share `Executive Brief.pdf` or `OpsVeyor Report.xlsx` with leadership.
+1. <img src="docs/icons/edit.svg" width="18" height="18" align="absmiddle" alt=""/> Update tasks in the Sheet/CSV (status, dates, blockers).
+2. Run the pipeline (or the Colab notebook).
+3. <img src="docs/icons/eye.svg" width="18" height="18" align="absmiddle" alt=""/> Read `Daily Operational Report.md` → observations + alert queue.
+4. <img src="docs/icons/repeat.svg" width="18" height="18" align="absmiddle" alt=""/> Open `Redistribution.csv` for safe task moves.
+5. <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> Run a simulation before reassigning people or moving deadlines.
+6. <img src="docs/icons/send.svg" width="18" height="18" align="absmiddle" alt=""/> Share `Executive Brief.pdf` or `OpsVeyor Report.xlsx` with leadership.
 
 ---
 
-## 📁 Sample Dataset
+## <img src="docs/icons/folder.svg" width="18" height="18" align="absmiddle" alt=""/> Sample Dataset
 
 The generator builds **Northstar Services**, a fictional 20-person / 5-department company with deliberately designed operational problems so every rule is demonstrable. Regenerate it any time:
 
@@ -412,43 +412,43 @@ python "data/Generate Sample Data.py"
 
 **The designed story:**
 
-- 🏢 **Support is the bottleneck** — 9.3-day average cycle vs a 5-day target, 20.7% of active tasks overdue, 56.1% SLA breach rate.
-- ⚖️ **Workload imbalance** — **Saami** holds 15 active tasks (~126% utilized) while **Taha** holds 4 short tasks (~30%). Four skill-matched reassignments are generated automatically.
-- 🚨 **Deadline pressure** — 14 overdue tasks, 7 executive-level escalations.
+- <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> **Support is the bottleneck** — 9.3-day average cycle vs a 5-day target, 20.7% of active tasks overdue, 56.1% SLA breach rate.
+- <img src="docs/icons/scales.svg" width="18" height="18" align="absmiddle" alt=""/> **Workload imbalance** — **Saami** holds 15 active tasks (~126% utilized) while **Taha** holds 4 short tasks (~30%). Four skill-matched reassignments are generated automatically.
+- <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""/> **Deadline pressure** — 14 overdue tasks, 7 executive-level escalations.
 
-> 🧑‍🤝‍🧑 The 20 names in the demo are placeholders. Replace them in `data/Generate Sample Data.py` (or directly in the CSVs) with your own team.
+> <img src="docs/icons/users.svg" width="18" height="18" align="absmiddle" alt=""/> The 20 names in the demo are placeholders. Replace them in `data/Generate Sample Data.py` (or directly in the CSVs) with your own team.
 
 ---
 
-## 📦 Generated Reports
+## <img src="docs/icons/package.svg" width="18" height="18" align="absmiddle" alt=""/> Generated Reports
 
 After `python -m src.cli run`, the [`reports/`](reports/) folder contains:
 
 | File | Purpose |
 | --- | --- |
-| 📄 [Daily Operational Report.md](reports/Daily%20Operational%20Report.md) | One-page daily manager brief |
-| 📆 [Weekly Management Summary.md](reports/Weekly%20Management%20Summary.md) | Throughput, bottlenecks, capacity, moves |
-| 📕 [Executive Brief.pdf](reports/Executive%20Brief.pdf) | Leadership-ready PDF |
-| 📗 [OpsVeyor Report.xlsx](reports/OpsVeyor%20Report.xlsx) | 9-sheet Excel workbook |
-| 📋 `KPIs.csv` · `Alerts.csv` · `Observations.csv` · `Workload.csv` · `Redistribution.csv` · `SLA Summary.csv` · `Department Performance.csv` · `Task Type Delays.csv` · `Tasks Enriched.csv` | Every table as CSV |
-| 🖼️ `charts/` | Bottleneck, workload and escalation PNGs |
-| 🧪 `simulations/` | Before/after comparison for every what-if run |
-| 🧾 [Snapshot.json](reports/Snapshot.json) | Machine-readable KPI + observation snapshot |
+| <img src="docs/icons/file.svg" width="18" height="18" align="absmiddle" alt=""/> [Daily Operational Report.md](reports/Daily%20Operational%20Report.md) | One-page daily manager brief |
+| <img src="docs/icons/calendar.svg" width="18" height="18" align="absmiddle" alt=""/> [Weekly Management Summary.md](reports/Weekly%20Management%20Summary.md) | Throughput, bottlenecks, capacity, moves |
+| <img src="docs/icons/file.svg" width="18" height="18" align="absmiddle" alt=""/> [Executive Brief.pdf](reports/Executive%20Brief.pdf) | Leadership-ready PDF |
+| <img src="docs/icons/grid.svg" width="18" height="18" align="absmiddle" alt=""/> [OpsVeyor Report.xlsx](reports/OpsVeyor%20Report.xlsx) | 9-sheet Excel workbook |
+| <img src="docs/icons/report.svg" width="18" height="18" align="absmiddle" alt=""/> `KPIs.csv` · `Alerts.csv` · `Observations.csv` · `Workload.csv` · `Redistribution.csv` · `SLA Summary.csv` · `Department Performance.csv` · `Task Type Delays.csv` · `Tasks Enriched.csv` | Every table as CSV |
+| <img src="docs/icons/image.svg" width="18" height="18" align="absmiddle" alt=""/> `charts/` | Bottleneck, workload and escalation PNGs |
+| <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> `simulations/` | Before/after comparison for every what-if run |
+| <img src="docs/icons/receipt.svg" width="18" height="18" align="absmiddle" alt=""/> [Snapshot.json](reports/Snapshot.json) | Machine-readable KPI + observation snapshot |
 
 ---
 
-## 🗂️ Project Structure
+## <img src="docs/icons/archive.svg" width="18" height="18" align="absmiddle" alt=""/> Project Structure
 
 ```
 OpsVeyor/
-├── 📓 notebooks/
+├── notebooks/
 │   ├── 01 - Data Setup.ipynb
 │   ├── 02 - Data Analysis.ipynb
 │   ├── 03 - Workflow Automation.ipynb
 │   ├── 04 - SLA Monitoring.ipynb
 │   ├── 05 - Operational Intelligence.ipynb
 │   └── Generate Notebooks.py
-├── 🐍 src/
+├── src/
 │   ├── config.py                 # all thresholds & weights
 │   ├── paths.py
 │   ├── data.py                   # validation + derived fields
@@ -463,25 +463,25 @@ OpsVeyor/
 │   ├── sheets.py                 # Google Sheets adapter
 │   ├── cli.py                    # command-line interface
 │   └── dashboard.py              # Streamlit app
-├── 🗃️ data/
+├── data/
 │   ├── Sample Data.csv           # 189 tasks
 │   ├── Employees.csv             # 20 employees
 │   └── Generate Sample Data.py   # deterministic generator (seed 42)
-├── ⚡ Apps Script/
+├── Apps Script/
 │   └── Code.gs                   # Sheets trigger automation
-├── 📑 reports/                   # generated outputs (committed as samples)
-├── 🧪 tests/
+├── reports/                            # generated outputs (committed as samples)
+├── tests/
 │   ├── conftest.py
 │   ├── Core Tests.py
 │   └── Workflow Tests.py
-├── 📚 docs/
+├── docs/
 │   ├── Metrics Dictionary.md     # every formula explained
 │   ├── Architecture.md
 │   ├── User Guide.md
 │   ├── Deployment.md
 │   ├── Interview Guide.md
 │   └── images/                   # README screenshots
-├── ⚙️ .github/workflows/ci.yml
+├── .github/workflows/ci.yml
 ├── pyproject.toml
 ├── requirements.txt
 ├── README.md
@@ -491,7 +491,7 @@ OpsVeyor/
 
 ---
 
-## 🧪 Testing
+## <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> Testing
 
 ```bash
 python -m pytest
@@ -506,28 +506,28 @@ Tests cover: validation rules, exact KPI formulas on hand-built datasets, escala
 
 ---
 
-## 📚 Documentation
+## <img src="docs/icons/book.svg" width="18" height="18" align="absmiddle" alt=""/> Documentation
 
-- 📐 [Metrics Dictionary](docs/Metrics%20Dictionary.md) — the exact formula behind every number
-- 🏗️ [Architecture](docs/Architecture.md) — modules, data contract, deployment stages
-- 🧭 [User Guide](docs/User%20Guide.md) — CLI, Colab, Sheets and Apps Script setup
-- 🚀 [Deployment](docs/Deployment.md) — Stage 3 production architecture (Cloud Run + PostgreSQL + RBAC)
-- 🎤 [Interview Guide](docs/Interview%20Guide.md) — how to defend every decision in an operations interview
-
----
-
-## 🗺️ Roadmap
-
-- [ ] 🕒 Business-hours SLA calendar with holidays
-- [ ] 📅 Rolling multi-week capacity horizon + skill matrix UI
-- [ ] 🔮 Predictive SLA-risk scoring **after** the rule baseline is validated
-- [ ] 🗄️ PostgreSQL repository + audit event log
-- [ ] 🔐 SSO and role-based access (employee / manager / executive)
-- [ ] ☁️ Scheduled Cloud Run jobs + email/Slack digests
+- <img src="docs/icons/ruler.svg" width="18" height="18" align="absmiddle" alt=""/> [Metrics Dictionary](docs/Metrics%20Dictionary.md) — the exact formula behind every number
+- <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> [Architecture](docs/Architecture.md) — modules, data contract, deployment stages
+- <img src="docs/icons/compass.svg" width="18" height="18" align="absmiddle" alt=""/> [User Guide](docs/User%20Guide.md) — CLI, Colab, Sheets and Apps Script setup
+- <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> [Deployment](docs/Deployment.md) — Stage 3 production architecture (Cloud Run + PostgreSQL + RBAC)
+- <img src="docs/icons/mic.svg" width="18" height="18" align="absmiddle" alt=""/> [Interview Guide](docs/Interview%20Guide.md) — how to defend every decision in an operations interview
 
 ---
 
-## ⚠️ Known Limitations
+## <img src="docs/icons/map.svg" width="18" height="18" align="absmiddle" alt=""/> Roadmap
+
+- [ ] <img src="docs/icons/clock.svg" width="18" height="18" align="absmiddle" alt=""/> Business-hours SLA calendar with holidays
+- [ ] <img src="docs/icons/calendar.svg" width="18" height="18" align="absmiddle" alt=""/> Rolling multi-week capacity horizon + skill matrix UI
+- [ ] <img src="docs/icons/spark.svg" width="18" height="18" align="absmiddle" alt=""/> Predictive SLA-risk scoring **after** the rule baseline is validated
+- [ ] <img src="docs/icons/database.svg" width="18" height="18" align="absmiddle" alt=""/> PostgreSQL repository + audit event log
+- [ ] <img src="docs/icons/lock.svg" width="18" height="18" align="absmiddle" alt=""/> SSO and role-based access (employee / manager / executive)
+- [ ] <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> Scheduled Cloud Run jobs + email/Slack digests
+
+---
+
+## <img src="docs/icons/warning.svg" width="18" height="18" align="absmiddle" alt=""/> Known Limitations
 
 - SLA/age math uses **calendar hours/days**, not business hours (a documented single-function change in `src/data.py`).
 - Utilization compares all active planned hours to one week of capacity; long backlogs suit a rolling horizon.
@@ -537,14 +537,14 @@ Tests cover: validation rules, exact KPI formulas on hand-built datasets, escala
 
 ---
 
-## 📄 License
+## <img src="docs/icons/file.svg" width="18" height="18" align="absmiddle" alt=""/> License
 
 Released under the [MIT License](LICENSE). Built as a portfolio flagship project to demonstrate operations management, operational intelligence and production-minded Python engineering.
 
 <div align="center">
 
-**⭐ If this project helps you think about operations differently, star the repository.**
+**<img src="docs/icons/star.svg" width="18" height="18" align="absmiddle" alt=""/> If this project helps you think about operations differently, star the repository.**
 
-*Built with curiosity, pandas, and a lot of overdue tasks.* 🧭
+*Built with curiosity, pandas, and a lot of overdue tasks.* <img src="docs/icons/compass.svg" width="18" height="18" align="absmiddle" alt=""/>
 
 </div>

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 import pandas as pd
 import streamlit as st
@@ -28,7 +29,15 @@ from src.tasks import TaskManager, delayed_workflows, recommend_assignee
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 
 ROOT = Path(__file__).resolve().parent.parent
-st.set_page_config(page_title="OpsVeyor", page_icon="◈", layout="wide")
+
+
+def _svg_favicon() -> str:
+    """Use the local black-and-white compass SVG as a vector browser favicon."""
+    icon = (ROOT / "docs" / "icons" / "compass.svg").read_text(encoding="utf-8")
+    return "data:image/svg+xml," + quote(icon)
+
+
+st.set_page_config(page_title="OpsVeyor", page_icon=_svg_favicon(), layout="wide")
 
 
 @st.cache_data(show_spinner=False)
