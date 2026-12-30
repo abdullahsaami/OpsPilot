@@ -230,6 +230,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     fig.tight_layout()
     p = out_dir / "Department Bottlenecks.png"
     fig.savefig(p, dpi=140)
+    fig.savefig(p.with_suffix(".svg"), format="svg")  # vector copy for README/web
     plt.close(fig)
     paths.append(p)
 
@@ -246,6 +247,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     fig.tight_layout()
     p = out_dir / "Employee Workload.png"
     fig.savefig(p, dpi=140)
+    fig.savefig(p.with_suffix(".svg"), format="svg")  # vector copy for README/web
     plt.close(fig)
     paths.append(p)
 
@@ -258,6 +260,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     fig.tight_layout()
     p = out_dir / "Escalation Queue.png"
     fig.savefig(p, dpi=140)
+    fig.savefig(p.with_suffix(".svg"), format="svg")  # vector copy for README/web
     plt.close(fig)
     paths.append(p)
     return paths

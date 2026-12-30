@@ -86,11 +86,11 @@ Every number is calculated with an **explicit, documented formula** — no black
 
 | <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> Department Bottleneck Ranking | <img src="docs/icons/user.svg" width="18" height="18" align="absmiddle" alt=""/> Employee Workload & Capacity |
 | :---: | :---: |
-| <img src="docs/images/Department%20Bottlenecks.png" width="430"/> | <img src="docs/images/Employee%20Workload.png" width="430"/> |
+| <img src="docs/images/Department%20Bottlenecks.svg" width="430"/> | <img src="docs/images/Employee%20Workload.svg" width="430"/> |
 
 | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""/> Escalation Queue by Level |
 | :---: |
-| <img src="docs/images/Escalation%20Queue.png" width="520"/> |
+| <img src="docs/images/Escalation%20Queue.svg" width="520"/> |
 
 ---
 
@@ -431,7 +431,7 @@ After `python -m src.cli run`, the [`reports/`](reports/) folder contains:
 | <img src="docs/icons/file.svg" width="18" height="18" align="absmiddle" alt=""/> [Executive Brief.pdf](reports/Executive%20Brief.pdf) | Leadership-ready PDF |
 | <img src="docs/icons/grid.svg" width="18" height="18" align="absmiddle" alt=""/> [OpsVeyor Report.xlsx](reports/OpsVeyor%20Report.xlsx) | 9-sheet Excel workbook |
 | <img src="docs/icons/report.svg" width="18" height="18" align="absmiddle" alt=""/> `KPIs.csv` · `Alerts.csv` · `Observations.csv` · `Workload.csv` · `Redistribution.csv` · `SLA Summary.csv` · `Department Performance.csv` · `Task Type Delays.csv` · `Tasks Enriched.csv` | Every table as CSV |
-| <img src="docs/icons/image.svg" width="18" height="18" align="absmiddle" alt=""/> `charts/` | Bottleneck, workload and escalation PNGs |
+| <img src="docs/icons/image.svg" width="18" height="18" align="absmiddle" alt=""/> `charts/` | Bottleneck, workload and escalation charts (vector SVG + PNG) |
 | <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> `simulations/` | Before/after comparison for every what-if run |
 | <img src="docs/icons/receipt.svg" width="18" height="18" align="absmiddle" alt=""/> [Snapshot.json](reports/Snapshot.json) | Machine-readable KPI + observation snapshot |
 
