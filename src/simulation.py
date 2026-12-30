@@ -15,7 +15,7 @@ from typing import Any
 import pandas as pd
 
 from src.config import Config, DEFAULT_CONFIG
-from src.data_processing import enrich_tasks
+from src.data import enrich_tasks
 from src.kpis import compute_kpis
 from src.workforce import compute_workload, workload_summary
 

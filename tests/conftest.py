@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from src.config import Config
-from src.data_processing import load_employees, load_tasks
+from src.data import load_employees, load_tasks
 from src.paths import DATA_DIR
 
 DEMO_AS_OF = date(2026, 12, 30)
@@ -22,15 +22,15 @@ def demo_config() -> Config:
 
 @pytest.fixture(scope="session")
 def raw_tasks() -> pd.DataFrame:
-    return load_tasks(DATA_DIR / "sample_data.csv")
+    return load_tasks(DATA_DIR / "Sample Data.csv")
 
 
 @pytest.fixture(scope="session")
 def raw_employees() -> pd.DataFrame:
-    return load_employees(DATA_DIR / "employees.csv")
+    return load_employees(DATA_DIR / "Employees.csv")
 
 
 @pytest.fixture(scope="session")
 def tasks(raw_tasks: pd.DataFrame, raw_employees: pd.DataFrame) -> pd.DataFrame:
-    from src.data_processing import enrich_tasks
+    from src.data import enrich_tasks
     return enrich_tasks(raw_tasks, raw_employees, DEMO_CONFIG)

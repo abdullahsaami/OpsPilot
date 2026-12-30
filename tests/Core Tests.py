@@ -7,12 +7,12 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from src.bottleneck_detection import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
+from src.bottlenecks import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
 from src.config import Config
-from src.data_processing import DataValidationError, enrich_tasks, validate_tasks
+from src.data import DataValidationError, enrich_tasks, validate_tasks
 from src.intelligence import generate_observations
 from src.kpis import compute_kpis
-from src.sla_monitoring import escalation_level, generate_alerts, sla_summary
+from src.sla import escalation_level, generate_alerts, sla_summary
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 from tests.conftest import DEMO_CONFIG, DEMO_AS_OF
 

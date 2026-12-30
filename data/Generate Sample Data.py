@@ -11,7 +11,7 @@ realistic operational pathologies so every detection rule can be demonstrated:
 * 4 active tasks are blocked on external dependencies.
 
 Run from the repository root:
-    python data/generate_sample_data.py
+    python data/Generate Sample Data.py
 
 All random choices use a fixed seed so results are reproducible and every
 number in the demo reports can be audited.
@@ -277,8 +277,8 @@ def main() -> None:
         "priority", "status", "created_date", "started_date", "due_date",
         "sla_hours", "estimated_hours", "actual_hours", "completed_date", "blocker",
     ]
-    write_csv(DATA_DIR / "employees.csv", employees, list(employees[0].keys()))
-    write_csv(DATA_DIR / "sample_data.csv", tasks, fieldnames)
+    write_csv(DATA_DIR / "Employees.csv", employees, list(employees[0].keys()))
+    write_csv(DATA_DIR / "Sample Data.csv", tasks, fieldnames)
     print(f"Generated {len(tasks)} tasks ({len(completed)} done, {len(active)} active) "
           f"and {len(employees)} employees (as_of={AS_OF}).")
 

@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.bottleneck_detection import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
+from src.bottlenecks import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
 from src.config import Config, DEFAULT_CONFIG
-from src.data_processing import enrich_tasks
+from src.data import enrich_tasks
 from src.kpis import compute_kpis
-from src.sla_monitoring import generate_alerts, sla_summary
+from src.sla import generate_alerts, sla_summary
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 
 SEVERITY_ORDER = {"Critical": 0, "High": 1, "Medium": 2, "Action": 3, "Low": 4, "Info": 5}
@@ -69,7 +69,7 @@ def generate_observations(
             f"{top['sla_breach_rate_pct']:g}% SLA breach rate.",
             f"{top['suggested_improvement']}. Prioritize {worst_type} work and cap new intake "
             f"until the {int(top['overdue_tasks'])} overdue items are cleared.",
-            dept_name, "bottleneck_detection",
+            dept_name, "bottlenecks",
             {"bottleneck_score": top["bottleneck_score"], "avg_cycle_time_days": top["avg_cycle_time_days"],
              "overdue_rate_pct": top["overdue_rate_pct"], "sla_breach_rate_pct": top["sla_breach_rate_pct"]},
         )
@@ -114,7 +114,7 @@ def generate_observations(
             f"{level3} executive-level escalation(s). Highest priority IDs: {sample_ids}.",
             f"Notify the listed owners and their department managers today; re-baseline deadlines "
             f"only after confirming capacity. Run the SLA monitoring tab for the full {len(alerts)}-item alert queue.",
-            ", ".join(priority_alerts["department"].unique().tolist()), "sla_monitoring",
+            ", ".join(priority_alerts["department"].unique().tolist()), "sla",
             {"overdue_tasks": kpis["overdue_tasks"], "due_soon_tasks": kpis["due_soon_tasks"],
              "level3_escalations": level3},
         )
@@ -129,7 +129,7 @@ def generate_observations(
             f"({sla['sla_breached_count']} of {sla['total_evaluated']} breached; "
             f"average delay on breached tasks {sla['avg_delay_pct_of_breached']:g}%).",
             "Audit SLA targets by priority and department; tighten intake for repeat breach categories.",
-            "All departments", "sla_monitoring",
+            "All departments", "sla",
             {"sla_compliance_rate_pct": sla["sla_compliance_rate_pct"], "target_pct": config.sla_compliance_target_pct},
         )
 
@@ -145,7 +145,7 @@ def generate_observations(
             f"most common blocker: '{top_reason}' ({int(reasons.iloc[0])} tasks).",
             "Assign an owner to each external dependency and review blockers in the daily stand-up; "
             "blocked time should not count against employee throughput.",
-            ", ".join(blocked["department"].unique().tolist()), "task_management",
+            ", ".join(blocked["department"].unique().tolist()), "tasks",
             {"blocked_tasks": kpis["blocked_tasks"], "top_blocker": top_reason},
         )
 
@@ -159,7 +159,7 @@ def generate_observations(
             f"overdue ({worst['delay_rate_pct']:g}%), concentrated in {worst['top_department']}; "
             f"avg cycle {worst['avg_cycle_time_days']:g}d.",
             "Standardize the intake checklist and define a clear definition-of-done for this task type.",
-            f"{worst['top_department']} / {worst['task_type']}", "bottleneck_detection",
+            f"{worst['top_department']} / {worst['task_type']}", "bottlenecks",
             {"task_type": worst["task_type"], "overdue_tasks": int(worst["overdue_tasks"]),
              "delay_rate_pct": worst["delay_rate_pct"]},
         )
@@ -172,7 +172,7 @@ def generate_observations(
             f"{flow['avg_processing_days']:g}d is active work and {flow['avg_wait_days']:g}d is queue/handoff wait "
             f"({flow['process_cycle_efficiency_pct']:g}% process cycle efficiency).",
             "Remove approval layers and set a same-day start target for new work; measure queue days weekly.",
-            "All departments", "bottleneck_detection",
+            "All departments", "bottlenecks",
             {"process_cycle_efficiency_pct": flow["process_cycle_efficiency_pct"]},
         )
 

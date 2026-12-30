@@ -16,15 +16,15 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from src.bottleneck_detection import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
+from src.bottlenecks import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
 from src.config import Config
-from src.data_processing import enrich_tasks, load_employees, load_tasks
+from src.data import enrich_tasks, load_employees, load_tasks
 from src.intelligence import generate_observations
 from src.kpis import compute_kpis
 from src.reporting import build_artifacts, generate_daily_report, generate_weekly_summary
 from src.simulation import run_scenario
-from src.sla_monitoring import generate_alerts, sla_summary
-from src.task_management import TaskManager, delayed_workflows, recommend_assignee
+from src.sla import generate_alerts, sla_summary
+from src.tasks import TaskManager, delayed_workflows, recommend_assignee
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,8 +34,8 @@ st.set_page_config(page_title="OpsPilot", page_icon="◈", layout="wide")
 @st.cache_data(show_spinner=False)
 def load_data(as_of: str, due_soon_days: int):
     config = Config(as_of=date.fromisoformat(as_of), due_soon_days=due_soon_days)
-    raw_tasks = load_tasks(ROOT / "data" / "sample_data.csv")
-    employees = load_employees(ROOT / "data" / "employees.csv")
+    raw_tasks = load_tasks(ROOT / "data" / "Sample Data.csv")
+    employees = load_employees(ROOT / "data" / "Employees.csv")
     tasks = enrich_tasks(raw_tasks, employees, config)
     return config, tasks, employees
 
@@ -180,7 +180,7 @@ def main() -> None:
         report_choice = st.radio("Report", ["Daily operational report", "Weekly management summary"], horizontal=True)
         text = (generate_daily_report(live_tasks, employees, config) if report_choice.startswith("Daily")
                 else generate_weekly_summary(live_tasks, employees, config))
-        st.download_button("Download Markdown", text, file_name="ops_pilot_report.md")
+        st.download_button("Download Markdown", text, file_name="OpsPilot Report.md")
         st.markdown(text)
         st.subheader("Exportable Tables")
         for name, df in artifacts.items():

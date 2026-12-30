@@ -14,7 +14,7 @@ from src.config import (
     Config, DEFAULT_CONFIG, PRIORITY_SLA_HOURS,
     VALID_PRIORITIES, VALID_STATUSES,
 )
-from src.data_processing import DataValidationError, TASK_COLUMNS, enrich_tasks, parse_date
+from src.data import DataValidationError, TASK_COLUMNS, enrich_tasks, parse_date
 from src.workforce import compute_workload
 
 

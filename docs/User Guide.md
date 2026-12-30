@@ -14,13 +14,13 @@ python -m src.cli dashboard
 ```
 
 The `run` command produces 17 artifacts in `reports/`:
-`daily_operational_report.md`, `weekly_management_summary.md`, 9 CSV tables,
-`ops_pilot_report.xlsx` (9 sheets), `executive_brief.pdf`, `snapshot.json`,
+`Daily Operational Report.md`, `Weekly Management Summary.md`, 9 CSV tables,
+`OpsPilot Report.xlsx` (9 sheets), `Executive Brief.pdf`, `Snapshot.json`,
 and 3 PNG charts in `reports/charts/`.
 
 ## Colab quick start
 
-1. Open `notebooks/01_data_setup.ipynb` in Google Colab.
+1. Open `notebooks/01 - Data Setup.ipynb` in Google Colab.
 2. Replace `REPO_URL` with your own GitHub fork and run the setup cell.
 3. Run notebooks `01` through `05` in order. They all use the same `src/` package.
 
@@ -28,7 +28,7 @@ and 3 PNG charts in `reports/charts/`.
 
 ```bash
 # Validate custom CSVs
-python -m src.cli validate --tasks path/to/tasks.csv --employees path/to/employees.csv
+python -m src.cli validate --tasks path/to/tasks.csv --employees path/to/Employees.csv
 
 # Full report for any reference date
 python -m src.cli run --as-of 2026-12-30 --out reports/
@@ -53,16 +53,16 @@ python -m src.cli run --sheets
 
 1. Enter or update tasks in the `Tasks` tab of your Google Sheet (or in CSV).
 2. Run `python -m src.cli run --sheets` (or the notebooks in Colab).
-3. Review `daily_operational_report.md` → Operations Overview + Automated
+3. Review `Daily Operational Report.md` → Operations Overview + Automated
    Management Observations + Priority Alert Queue.
-4. Open `redistribution.csv` for concrete, skill-compatible task moves.
+4. Open `Redistribution.csv` for concrete, skill-compatible task moves.
 5. Use `python -m src.cli simulate ...` to test a decision before executing it.
-6. Share `executive_brief.pdf` or `ops_pilot_report.xlsx` with leadership.
+6. Share `Executive Brief.pdf` or `OpsPilot Report.xlsx` with leadership.
 
 ## Google Sheets setup
 
 1. Create a Google Sheet with tabs `Tasks`, `Employees`, and `Alerts`.
-   Paste the header rows from `data/sample_data.csv` and `data/employees.csv`.
+   Paste the header rows from `data/Sample Data.csv` and `data/Employees.csv`.
 2. Create a Google Cloud service account, enable the Google Sheets API, and
    share the sheet with the service account's email as Editor.
 3. Store credentials securely:
@@ -70,7 +70,7 @@ python -m src.cli run --sheets
      `OPSPILOT_SPREADSHEET_ID=<sheet-id>`
    * Colab: Colab Secrets `OPSPILOT_SERVICE_ACCOUNT_JSON` and
      `OPSPILOT_SPREADSHEET_ID`
-4. Optional: paste `apps_script/Code.gs` into Extensions → Apps Script and
+4. Optional: paste `Apps Script/Code.gs` into Extensions → Apps Script and
    install a daily trigger for `dailyOpsCheck` plus an on-edit trigger for
    `onTaskEdit`. Set script property `MANAGER_EMAIL` for email digests.
 
@@ -78,7 +78,7 @@ python -m src.cli run --sheets
 
 ## Reading the demo data
 
-`data/generate_sample_data.py` builds a fictional 20-person company
+`data/Generate Sample Data.py` builds a fictional 20-person company
 ("Northstar Services") with deliberate pathologies:
 
 * 189 tasks: 110 completed, 79 active, 14 overdue, 9 due soon, 4 blocked.
@@ -86,4 +86,4 @@ python -m src.cli run --sheets
 * Saami holds 15 active tasks (~126% utilization); Taha holds 4
   short tasks (~30% utilization). Four safe, skill-matched reassignments exist.
 
-Regenerate at any time with `python data/generate_sample_data.py`.
+Regenerate at any time with `python "data/Generate Sample Data.py"` (quotes are required because the filename contains spaces).

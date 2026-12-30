@@ -42,8 +42,8 @@ Cloud Storage (PDF/Excel reports)  Pub/Sub (escalation notifications)
 
 ## Migration path from the current codebase
 
-The calculation layer (`src/kpis.py`, `src/workforce.py`, `src/sla_monitoring.py`,
-`src/bottleneck_detection.py`, `src/intelligence.py`, `src/simulation.py`) is
+The calculation layer (`src/kpis.py`, `src/workforce.py`, `src/sla.py`,
+`src/bottlenecks.py`, `src/intelligence.py`, `src/simulation.py`) is
 pure pandas-in / dict-or-DataFrame-out and needs no rewrite. Replace
 `src/sheets.py` with a SQL repository implementing the same `load_tasks()` /
 `load_employees()` interface, add an auth middleware around `src/dashboard.py`,
@@ -54,5 +54,5 @@ and schedule the existing `src.cli run` entry point.
 - [ ] No credentials in notebooks, `.env` examples with real values, or GitHub
 - [ ] `.gitignore` excludes `*.json` service accounts, `.env`, local reports
 - [ ] Least-privilege service accounts (only the specific sheet or dataset)
-- [ ] Input validation on every write (`src/data_processing.py:validate_tasks`)
+- [ ] Input validation on every write (`src/data.py:validate_tasks`)
 - [ ] Human approval before automated task reassignment or deadline changes

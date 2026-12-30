@@ -2,7 +2,7 @@
 
 Run from the repository root::
 
-    python notebooks/generate_notebooks.py
+    python notebooks/Generate Notebooks.py
 
 Each notebook is valid nbformat 4 JSON with a Colab-compatible setup cell.
 """
@@ -31,12 +31,12 @@ os.chdir(REPO_DIR)
 from datetime import date
 import pandas as pd
 from src.config import Config
-from src.data_processing import load_tasks, load_employees, enrich_tasks
+from src.data import load_tasks, load_employees, enrich_tasks
 from src.paths import DATA_DIR
 
 CONFIG = Config(as_of=date(2026, 12, 30))
-tasks = enrich_tasks(load_tasks(DATA_DIR / "sample_data.csv"),
-                     load_employees(DATA_DIR / "employees.csv"), CONFIG)
+tasks = enrich_tasks(load_tasks(DATA_DIR / "Sample Data.csv"),
+                     load_employees(DATA_DIR / "Employees.csv"), CONFIG)
 print(f"Loaded {len(tasks)} tasks | {tasks['is_done'].sum()} done | "
       f"{tasks['is_overdue'].sum()} overdue | as_of={CONFIG.as_of}")
 tasks.head()
@@ -66,15 +66,15 @@ def write_notebook(name: str, cells: list[dict]) -> None:
 
 
 NOTEBOOKS = {
-    "01_data_setup.ipynb": [
+    "01 - Data Setup.ipynb": [
         md("# 01 · Data Setup & Validation\n"
            "The foundation of OpsPilot is a clean operational task register and an employee roster. "
-           "Every derived field is computed once in `src/data_processing.py`."),
+           "Every derived field is computed once in `src/data.py`."),
         code(SETUP),
         md("## Data dictionary and schema validation\n"
            "Validation rejects duplicate IDs, invalid statuses, missing completion dates and broken dates."),
-        code("""from src.data_processing import TASK_COLUMNS, EMPLOYEE_COLUMNS
-employees = load_employees(DATA_DIR / "employees.csv")
+        code("""from src.data import TASK_COLUMNS, EMPLOYEE_COLUMNS
+employees = load_employees(DATA_DIR / "Employees.csv")
 print("Task columns:", TASK_COLUMNS)
 print("Employee columns:", EMPLOYEE_COLUMNS)
 print("\\nStatus distribution:\\n", tasks["status"].value_counts())
@@ -89,12 +89,12 @@ print("\\nDerived flags:", [c for c in tasks.columns if c.startswith("is_")])"""
 # client = SheetsClient(SheetsConfig.from_env())
 # tasks = enrich_tasks(client.load_tasks(), client.load_employees(), CONFIG)"""),
     ],
-    "02_data_analysis.ipynb": [
+    "02 - Data Analysis.ipynb": [
         md("# 02 · Operations Dashboard & Analysis\n"
            "Headline KPIs, department performance and process-cycle breakdown."),
         code(SETUP),
         code("""from src.kpis import compute_kpis, department_performance
-from src.bottleneck_detection import detect_task_type_delays, flow_efficiency
+from src.bottlenecks import detect_task_type_delays, flow_efficiency
 
 kpis = compute_kpis(tasks, employees, CONFIG)
 pd.Series(kpis, name="value")"""),
@@ -108,11 +108,11 @@ from IPython.display import Image
 paths = generate_charts(tasks, employees, Path("reports/charts"), CONFIG)
 Image(filename=str(paths[0]))"""),
     ],
-    "03_workflow_automation.ipynb": [
+    "03 - Workflow Automation.ipynb": [
         md("# 03 · Task & Workflow Automation\n"
            "Task creation, intelligent assignment, status transitions and workload redistribution."),
         code(SETUP),
-        code("""from src.task_management import TaskManager, delayed_workflows, recommend_assignee
+        code("""from src.tasks import TaskManager, delayed_workflows, recommend_assignee
 
 manager = TaskManager(tasks, employees, CONFIG)
 tid, updated, reason = manager.create_task(
@@ -132,11 +132,11 @@ workload = compute_workload(manager.tasks, employees, CONFIG)
 workload_summary(workload, CONFIG)"""),
         code("""pd.DataFrame(recommend_redistribution(manager.tasks, employees, workload, CONFIG))"""),
     ],
-    "04_sla_monitoring.ipynb": [
+    "04 - SLA Monitoring.ipynb": [
         md("# 04 · SLA & Deadline Monitoring\n"
            "Tracks both SLA hours from creation and calendar due dates, with rule-based escalation."),
         code(SETUP),
-        code("""from src.sla_monitoring import generate_alerts, sla_summary
+        code("""from src.sla import generate_alerts, sla_summary
 from src.config import Config
 
 summary = sla_summary(tasks)
@@ -149,10 +149,10 @@ alerts["escalation_label"].value_counts()"""),
         code("""# What changes if we extend the due-soon warning window from 2 to 5 days?
 CONFIG_5D = Config(as_of=CONFIG.as_of, due_soon_days=5)
 len(generate_alerts(tasks, CONFIG_5D))"""),
-        code("""alerts.to_csv("reports/alerts.csv", index=False)
-print("Saved reports/alerts.csv")"""),
+        code("""alerts.to_csv("reports/Alerts.csv", index=False)
+print("Saved reports/Alerts.csv")"""),
     ],
-    "05_operational_intelligence.ipynb": [
+    "05 - Operational Intelligence.ipynb": [
         md("# 05 · Operational Intelligence, Simulation & Reporting\n"
            "Rule-based management observations, what-if decision support and automated report exports."),
         code(SETUP),
@@ -184,7 +184,7 @@ from IPython.display import Markdown
 
 paths = run_full_reporting(tasks, employees, "reports", CONFIG)
 paths"""),
-        code("""Markdown(Path("reports/daily_operational_report.md").read_text(encoding="utf-8"))"""),
+        code("""Markdown(Path("reports/Daily Operational Report.md").read_text(encoding="utf-8"))"""),
     ],
 }
 

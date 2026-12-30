@@ -2,7 +2,7 @@
 
 Import from the repository root::
 
-    from src.data_processing import load_tasks, load_employees, enrich_tasks
+    from src.data import load_tasks, load_employees, enrich_tasks
     from src.kpis import compute_kpis
 """
 

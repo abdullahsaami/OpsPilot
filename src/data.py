@@ -186,7 +186,7 @@ def enrich_tasks(
 ) -> pd.DataFrame:
     """Add all derived operational flags and timings to a validated task frame.
 
-    Definitions (calendar hours/days; see docs/METRICS.md):
+    Definitions (calendar hours/days; see docs/Metrics Dictionary.md):
       * is_done          : status == 'Done'
       * is_active        : status in ACTIVE_STATUSES
       * days_to_due      : (due_date - as_of).days  (negative => overdue)

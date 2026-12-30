@@ -7,14 +7,14 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.data_processing import DataValidationError, enrich_tasks
+from src.data import DataValidationError, enrich_tasks
 from src.reporting import build_artifacts, generate_daily_report, generate_weekly_summary, run_full_reporting
 from src.sheets import SheetsConfigurationError, SheetsConfig, frame_from_values, frame_to_values
 from src.simulation import (
     run_scenario, simulate_add_capacity, simulate_deadline_change,
     simulate_employee_unavailable, simulate_volume_change,
 )
-from src.task_management import TaskManager, delayed_workflows, recommend_assignee
+from src.tasks import TaskManager, delayed_workflows, recommend_assignee
 from tests.conftest import DEMO_CONFIG
 
 
@@ -108,7 +108,7 @@ def test_run_scenario_dispatch(tasks, raw_employees):
 # ---------------------------------------------------------------- reporting
 def test_report_bundle_generated(tmp_path: Path, tasks, raw_employees):
     artifacts = build_artifacts(tasks, raw_employees, DEMO_CONFIG)
-    assert set(artifacts) >= {"kpis", "alerts", "observations", "workload"}
+    assert set(artifacts) >= {"KPIs", "Alerts", "Observations", "Workload"}
     daily = generate_daily_report(tasks, raw_employees, DEMO_CONFIG)
     weekly = generate_weekly_summary(tasks, raw_employees, DEMO_CONFIG)
     assert "Automated Management Observations" in daily

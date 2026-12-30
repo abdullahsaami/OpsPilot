@@ -1,6 +1,6 @@
 """Operations Dashboard KPIs and the explainable Operational Efficiency Index.
 
-All formulas are documented in docs/METRICS.md. Every percentage is rounded to
+All formulas are documented in docs/Metrics Dictionary.md. Every percentage is rounded to
 one decimal place for display but computed from unrounded quantities.
 """
 

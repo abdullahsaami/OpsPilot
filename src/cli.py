@@ -18,15 +18,15 @@ from pathlib import Path
 import pandas as pd
 
 from src.config import Config
-from src.data_processing import load_employees, load_tasks
+from src.data import load_employees, load_tasks
 from src.intelligence import generate_observations
 from src.kpis import compute_kpis
 from src.reporting import run_full_reporting
 from src.simulation import run_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_TASKS = ROOT / "data" / "sample_data.csv"
-DEFAULT_EMPLOYEES = ROOT / "data" / "employees.csv"
+DEFAULT_TASKS = ROOT / "data" / "Sample Data.csv"
+DEFAULT_EMPLOYEES = ROOT / "data" / "Employees.csv"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -73,7 +73,7 @@ def load_inputs(args: argparse.Namespace, config: Config) -> tuple[pd.DataFrame,
     else:
         raw_tasks = load_tasks(args.tasks)
         raw_employees = load_employees(args.employees)
-    from src.data_processing import enrich_tasks
+    from src.data import enrich_tasks
     return enrich_tasks(raw_tasks, raw_employees, config), raw_employees
 
 
@@ -124,7 +124,13 @@ def main(argv: list[str] | None = None) -> int:
                             employee_name=args.employee, department=args.department)
         result = run_scenario(tasks, employees, scenario, config)
         args.out.mkdir(parents=True, exist_ok=True)
-        slug = f"{args.scenario}_{config.as_of.isoformat()}"
+        titles = {
+            "employee_unavailable": "Employee Unavailable",
+            "volume_change": "Volume Change",
+            "deadline_change": "Deadline Change",
+            "add_capacity": "Add Capacity",
+        }
+        slug = f"{titles[args.scenario]} {config.as_of.isoformat()}"
         (args.out / f"{slug}.md").write_text(
             "# OpsPilot — What-If Simulation\n\n"
             f"**Scenario:** {result.description}\n\n"
@@ -133,8 +139,8 @@ def main(argv: list[str] | None = None) -> int:
             + "\n\n## KPI Comparison\n"
             + result.comparison_table().to_markdown(index=False)
             + "\n", encoding="utf-8")
-        result.comparison_table().to_csv(args.out / f"{slug}_comparison.csv", index=False)
-        result.workload_comparison.to_csv(args.out / f"{slug}_workload.csv", index=False)
+        result.comparison_table().to_csv(args.out / f"{slug} Comparison.csv", index=False)
+        result.workload_comparison.to_csv(args.out / f"{slug} Workload.csv", index=False)
         print(result.description)
         print(result.verdict)
         for note in result.notes:

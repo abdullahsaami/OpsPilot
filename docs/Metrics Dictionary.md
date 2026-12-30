@@ -21,7 +21,7 @@ models and no estimated magic constants. All thresholds are centralized in
 **Deliberate simplification:** SLA and cycle times use calendar hours/days, not
 business hours or holiday calendars. This keeps the model auditable from raw
 CSV data. To adapt for a real company with business-hours SLAs, replace the
-`(date2 - date1)` subtractions in `src/data_processing.py:enrich_tasks` with a
+`(date2 - date1)` subtractions in `src/data.py:enrich_tasks` with a
 business-day calendar function; no downstream module needs to change.
 
 ## 2. Status & compliance flags
@@ -105,7 +105,7 @@ tasks are excluded so completing work does not artificially inflate current load
    `headroom_hours` for the full task, and must not become overloaded.
 4. Choose the receiver minimizing `|projected_utilization - 85%|`.
 
-## 5. SLA escalation (`src/sla_monitoring.py`)
+## 5. SLA escalation (`src/sla.py`)
 
 Escalation level is the maximum of deadline lateness and SLA breach severity:
 
@@ -119,7 +119,7 @@ Escalation level is the maximum of deadline lateness and SLA breach severity:
 The alert queue includes overdue, due-soon and blocked active tasks, sorted by
 level descending, priority descending, then `days_to_due` ascending.
 
-## 6. Bottleneck detection (`src/bottleneck_detection.py`)
+## 6. Bottleneck detection (`src/bottlenecks.py`)
 
 For each department:
 

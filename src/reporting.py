@@ -15,12 +15,12 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from src.bottleneck_detection import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
+from src.bottlenecks import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
 from src.config import Config, DEFAULT_CONFIG
-from src.data_processing import enrich_tasks
+from src.data import enrich_tasks
 from src.intelligence import generate_observations
 from src.kpis import compute_kpis
-from src.sla_monitoring import generate_alerts, sla_summary
+from src.sla import generate_alerts, sla_summary
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 
 
@@ -150,15 +150,15 @@ def build_artifacts(tasks: pd.DataFrame, employees: pd.DataFrame,
                     config: Config = DEFAULT_CONFIG) -> dict[str, pd.DataFrame]:
     """Compute every tabular artifact once, for reuse across export formats."""
     return {
-        "kpis": pd.DataFrame([compute_kpis(tasks, employees, config)]),
-        "tasks_enriched": tasks.drop(columns=["skill_set"], errors="ignore"),
-        "alerts": generate_alerts(tasks, config),
-        "observations": generate_observations(tasks, employees, config).drop(columns=["metrics"]),
-        "department_performance": detect_department_bottlenecks(tasks, config),
-        "task_type_delays": detect_task_type_delays(tasks),
-        "workload": compute_workload(tasks, employees, config).drop(columns=["skill_set"]),
-        "redistribution": pd.DataFrame(recommend_redistribution(tasks, employees, config=config)),
-        "sla_summary": pd.DataFrame([sla_summary(tasks)]),
+        "KPIs": pd.DataFrame([compute_kpis(tasks, employees, config)]),
+        "Tasks Enriched": tasks.drop(columns=["skill_set"], errors="ignore"),
+        "Alerts": generate_alerts(tasks, config),
+        "Observations": generate_observations(tasks, employees, config).drop(columns=["metrics"]),
+        "Department Performance": detect_department_bottlenecks(tasks, config),
+        "Task Type Delays": detect_task_type_delays(tasks),
+        "Workload": compute_workload(tasks, employees, config).drop(columns=["skill_set"]),
+        "Redistribution": pd.DataFrame(recommend_redistribution(tasks, employees, config=config)),
+        "SLA Summary": pd.DataFrame([sla_summary(tasks)]),
     }
 
 
@@ -228,7 +228,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     ax.set_title("Department Bottleneck Ranking")
     ax.legend()
     fig.tight_layout()
-    p = out_dir / "chart_department_bottlenecks.png"
+    p = out_dir / "Department Bottlenecks.png"
     fig.savefig(p, dpi=140)
     plt.close(fig)
     paths.append(p)
@@ -244,7 +244,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     ax.set_title("Employee Workload & Capacity")
     ax.legend()
     fig.tight_layout()
-    p = out_dir / "chart_employee_workload.png"
+    p = out_dir / "Employee Workload.png"
     fig.savefig(p, dpi=140)
     plt.close(fig)
     paths.append(p)
@@ -256,7 +256,7 @@ def generate_charts(tasks: pd.DataFrame, employees: pd.DataFrame,
     ax.set_ylabel("Tasks")
     ax.set_title("Escalation Queue by Level")
     fig.tight_layout()
-    p = out_dir / "chart_escalation_queue.png"
+    p = out_dir / "Escalation Queue.png"
     fig.savefig(p, dpi=140)
     plt.close(fig)
     paths.append(p)
@@ -269,17 +269,17 @@ def run_full_reporting(tasks: pd.DataFrame, employees: pd.DataFrame,
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     artifacts = build_artifacts(tasks, employees, config)
-    kpis = artifacts["kpis"].iloc[0].to_dict()
-    observations = artifacts["observations"]
+    kpis = artifacts["KPIs"].iloc[0].to_dict()
+    observations = artifacts["Observations"]
 
     daily = generate_daily_report(tasks, employees, config)
     weekly = generate_weekly_summary(tasks, employees, config)
-    (out / "daily_operational_report.md").write_text(daily, encoding="utf-8")
-    (out / "weekly_management_summary.md").write_text(weekly, encoding="utf-8")
+    (out / "Daily Operational Report.md").write_text(daily, encoding="utf-8")
+    (out / "Weekly Management Summary.md").write_text(weekly, encoding="utf-8")
     for name, df in artifacts.items():
         df.to_csv(out / f"{name}.csv", index=False)
-    export_excel(artifacts, out / "ops_pilot_report.xlsx")
-    export_pdf(daily, kpis, observations, out / "executive_brief.pdf", config)
+    export_excel(artifacts, out / "OpsPilot Report.xlsx")
+    export_pdf(daily, kpis, observations, out / "Executive Brief.pdf", config)
     charts = generate_charts(tasks, employees, out / "charts", config)
     snapshot = {
         "config": {"as_of": config.as_of.isoformat(), "due_soon_days": config.due_soon_days,
@@ -289,12 +289,12 @@ def run_full_reporting(tasks: pd.DataFrame, employees: pd.DataFrame,
         "observations": observations.to_dict("records"),
         "artifacts": {name: len(df) for name, df in artifacts.items()},
     }
-    (out / "snapshot.json").write_text(json.dumps(snapshot, indent=2, default=str), encoding="utf-8")
+    (out / "Snapshot.json").write_text(json.dumps(snapshot, indent=2, default=str), encoding="utf-8")
     return {
-        "markdown": [out / "daily_operational_report.md", out / "weekly_management_summary.md"],
+        "markdown": [out / "Daily Operational Report.md", out / "Weekly Management Summary.md"],
         "csv": [out / f"{name}.csv" for name in artifacts],
-        "excel": out / "ops_pilot_report.xlsx",
-        "pdf": out / "executive_brief.pdf",
+        "excel": out / "OpsPilot Report.xlsx",
+        "pdf": out / "Executive Brief.pdf",
         "charts": charts,
-        "json": out / "snapshot.json",
+        "json": out / "Snapshot.json",
     }
