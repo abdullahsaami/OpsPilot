@@ -77,12 +77,12 @@ def test_volume_increase_creates_capacity_pressure(tasks, raw_employees):
 
 
 def test_employee_unavailable_reassigns_and_flags_gap(tasks, raw_employees):
-    result = simulate_employee_unavailable(tasks, raw_employees, "Ayesha Khan", True, DEMO_CONFIG)
+    result = simulate_employee_unavailable(tasks, raw_employees, "Saami", True, DEMO_CONFIG)
     assert result.extra["absent_active_tasks"] == 15
     assert result.extra["reassigned_tasks"] + result.extra["unassigned_tasks"] == 15
     assert result.extra["unassigned_tasks"] > 0
     assert result.extra["simulated_overloaded_count"] == 0
-    assert (result.workload_comparison["name"] == "Ayesha Khan").any()
+    assert (result.workload_comparison["name"] == "Saami").any()
 
 
 def test_deadline_shift_changes_overdue_count_exactly(tasks, raw_employees):
@@ -93,8 +93,8 @@ def test_deadline_shift_changes_overdue_count_exactly(tasks, raw_employees):
 
 
 def test_add_capacity_reduces_utilization(tasks, raw_employees):
-    result = simulate_add_capacity(tasks, raw_employees, 8.0, employee_name="Ayesha Khan", config=DEMO_CONFIG)
-    row = result.workload_comparison.set_index("name").loc["Ayesha Khan"]
+    result = simulate_add_capacity(tasks, raw_employees, 8.0, employee_name="Saami", config=DEMO_CONFIG)
+    row = result.workload_comparison.set_index("name").loc["Saami"]
     assert row["simulated_utilization_pct"] < row["baseline_utilization_pct"]
     assert result.extra["employees_affected"] == 1
 

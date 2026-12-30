@@ -168,7 +168,7 @@ observations[["severity", "rule_id", "title", "evidence", "recommendation"]]""")
 
 scenarios = [
     simulate_volume_change(tasks, employees, 30, CONFIG),
-    simulate_employee_unavailable(tasks, employees, "Ayesha Khan", True, CONFIG),
+    simulate_employee_unavailable(tasks, employees, "Saami", True, CONFIG),
     simulate_deadline_change(tasks, employees, tasks[tasks["is_overdue"]]["task_id"].head(5).tolist(), 7, config=CONFIG),
     simulate_add_capacity(tasks, employees, 8, department="Support", config=CONFIG),
 ]

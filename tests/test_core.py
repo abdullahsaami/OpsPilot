@@ -126,7 +126,7 @@ def test_demo_dataset_matches_designed_pathologies(raw_tasks, raw_employees):
     workload = compute_workload(tasks, raw_employees, DEMO_CONFIG)
     assert int((workload["load_status"] == "Overloaded").sum()) == 1
     assert int((workload["load_status"] == "Underutilized").sum()) == 1
-    assert workload.iloc[0]["name"] == "Ayesha Khan"
+    assert workload.iloc[0]["name"] == "Saami"
 
 
 # ----------------------------------------------------------------- workforce
@@ -141,7 +141,7 @@ def test_workload_utilization_and_redistribution_constraints(raw_tasks, raw_empl
     assert len(moves) >= 3
     for m in moves:
         assert m["skill_match"] is True
-        assert m["from_employee"] == "Ayesha Khan"
+        assert m["from_employee"] == "Saami"
         assert m["to_employee"] != m["from_employee"]
         assert m["to_util_after_pct"] <= 100.0
         assert m["from_util_after_pct"] < m["from_util_before_pct"]

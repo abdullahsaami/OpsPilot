@@ -5,7 +5,7 @@ The demo company ("Northstar Services") has 20 employees across 5 departments,
 realistic operational pathologies so every detection rule can be demonstrated:
 
 * Support is a department bottleneck (longest cycle times, highest overdue rate).
-* Ayesha Khan holds 15 active tasks (overloaded) while Liam Carter holds 4
+* Saami holds 15 active tasks (overloaded) while Taha holds 4
   short tasks (underutilized) — a skill-compatible redistribution exists.
 * Exactly 14 active tasks are overdue; several more are approaching their SLA.
 * 4 active tasks are blocked on external dependencies.
@@ -30,26 +30,26 @@ DATA_DIR = Path(__file__).resolve().parent
 
 # (id, name, department, role, weekly capacity hours, skills)
 EMPLOYEES = [
-    ("E-01", "Ayesha Khan", "Support", "Support Lead", 40, "Ticket Resolution|Customer Onboarding|Escalation Handling"),
-    ("E-02", "Omar Farooq", "Support", "Support Specialist", 40, "Ticket Resolution|Escalation Handling"),
-    ("E-03", "Sana Malik", "Support", "Support Specialist", 36, "Ticket Resolution|Customer Onboarding"),
-    ("E-04", "Bilal Ahmed", "Support", "Support Specialist", 36, "Ticket Resolution|Vendor Follow-up"),
-    ("E-05", "Hira Nadeem", "Support", "Quality Reviewer", 32, "Ticket Resolution|Quality Review"),
-    ("E-06", "Zainab Ali", "Operations", "Operations Manager", 40, "Process Improvement|Vendor Follow-up|Reporting"),
-    ("E-07", "Hamza Tariq", "Operations", "Operations Analyst", 40, "Reporting|Process Improvement|Ticket Resolution"),
-    ("E-08", "Fatima Noor", "Operations", "Coordinator", 36, "Vendor Follow-up|Customer Onboarding|Ticket Resolution"),
-    ("E-09", "Usman Raza", "Operations", "Coordinator", 36, "Vendor Follow-up|Reporting"),
-    ("E-10", "Mariam Siddiqui", "Engineering", "Engineering Lead", 40, "Bug Fix|Deployment|Technical Investigation"),
-    ("E-11", "Daniel Chen", "Engineering", "Backend Engineer", 40, "Bug Fix|Deployment|Process Improvement"),
-    ("E-12", "Priya Patel", "Engineering", "Frontend Engineer", 36, "Bug Fix|Customer Onboarding"),
-    ("E-13", "Yusuf Hassan", "Engineering", "DevOps Engineer", 40, "Deployment|Technical Investigation"),
-    ("E-14", "Nadia Karim", "Sales", "Account Executive", 40, "Customer Onboarding|Client Proposal|Vendor Follow-up"),
-    ("E-15", "Alex Morgan", "Sales", "Account Executive", 36, "Client Proposal|Customer Onboarding"),
-    ("E-16", "Sara Al-Mansoori", "Sales", "Sales Coordinator", 32, "Client Proposal|Reporting"),
-    ("E-17", "Imran Sheikh", "Sales", "Account Manager", 40, "Customer Onboarding|Client Proposal"),
-    ("E-18", "Liam Carter", "Finance", "Finance Lead", 40, "Invoice Processing|Reporting"),
-    ("E-19", "Aisha Rahman", "Finance", "Finance Analyst", 36, "Invoice Processing|Reporting|Vendor Follow-up"),
-    ("E-20", "Khalid Othman", "Finance", "Payments Specialist", 36, "Invoice Processing|Vendor Follow-up"),
+    ("E-01", "Saami", "Support", "Support Lead", 40, "Ticket Resolution|Customer Onboarding|Escalation Handling"),
+    ("E-02", "Abdullah", "Support", "Support Specialist", 40, "Ticket Resolution|Escalation Handling"),
+    ("E-03", "Ahmed", "Support", "Support Specialist", 36, "Ticket Resolution|Customer Onboarding"),
+    ("E-04", "Irfan", "Support", "Support Specialist", 36, "Ticket Resolution|Vendor Follow-up"),
+    ("E-05", "Umar", "Support", "Quality Reviewer", 32, "Ticket Resolution|Quality Review"),
+    ("E-06", "Denial", "Operations", "Operations Manager", 40, "Process Improvement|Vendor Follow-up|Reporting"),
+    ("E-07", "Hussain", "Operations", "Operations Analyst", 40, "Reporting|Process Improvement|Ticket Resolution"),
+    ("E-08", "Mohammed", "Operations", "Coordinator", 36, "Vendor Follow-up|Customer Onboarding|Ticket Resolution"),
+    ("E-09", "Sada", "Operations", "Coordinator", 36, "Vendor Follow-up|Reporting"),
+    ("E-10", "Abdur Rahman", "Engineering", "Engineering Lead", 40, "Bug Fix|Deployment|Technical Investigation"),
+    ("E-11", "Muaawiyah", "Engineering", "Backend Engineer", 40, "Bug Fix|Deployment|Process Improvement"),
+    ("E-12", "Omer", "Engineering", "Frontend Engineer", 36, "Bug Fix|Customer Onboarding"),
+    ("E-13", "Mohiddin", "Engineering", "DevOps Engineer", 40, "Deployment|Technical Investigation"),
+    ("E-14", "Zaid", "Sales", "Account Executive", 40, "Customer Onboarding|Client Proposal|Vendor Follow-up"),
+    ("E-15", "Imbroze", "Sales", "Account Executive", 36, "Client Proposal|Customer Onboarding"),
+    ("E-16", "Muatasim", "Sales", "Sales Coordinator", 32, "Client Proposal|Reporting"),
+    ("E-17", "Usman", "Sales", "Account Manager", 40, "Customer Onboarding|Client Proposal"),
+    ("E-18", "Taha", "Finance", "Finance Lead", 40, "Invoice Processing|Reporting"),
+    ("E-19", "Adnaan", "Finance", "Finance Analyst", 36, "Invoice Processing|Reporting|Vendor Follow-up"),
+    ("E-20", "Shees", "Finance", "Payments Specialist", 36, "Invoice Processing|Vendor Follow-up"),
 ]
 
 # department -> task types and priority mix
@@ -67,18 +67,18 @@ DEPARTMENT_TASKS = {
 }
 
 # Per-employee active-task count and typical estimated hours per task.
-# Calibrated so average utilization is ~78%, Ayesha Khan is >120% overloaded,
-# and Liam Carter is <35% underutilized.
+# Calibrated so average utilization is ~78%, Saami is >120% overloaded,
+# and Taha is <35% underutilized.
 ACTIVE_LOAD = {
-    "Ayesha Khan": (15, 3.5), "Omar Farooq": (4, 7.5), "Sana Malik": (4, 7.0),
-    "Bilal Ahmed": (3, 9.0), "Hira Nadeem": (3, 8.0),
-    "Zainab Ali": (4, 8.5), "Hamza Tariq": (4, 8.5), "Fatima Noor": (3, 9.0),
-    "Usman Raza": (3, 8.5),
-    "Mariam Siddiqui": (4, 9.0), "Daniel Chen": (4, 8.5), "Priya Patel": (3, 9.0),
-    "Yusuf Hassan": (3, 10.0),
-    "Nadia Karim": (3, 10.0), "Alex Morgan": (3, 9.0), "Sara Al-Mansoori": (2, 10.0),
-    "Imran Sheikh": (4, 8.5),
-    "Liam Carter": (4, 3.0), "Aisha Rahman": (3, 9.0), "Khalid Othman": (3, 9.0),
+    "Saami": (15, 3.5), "Abdullah": (4, 7.5), "Ahmed": (4, 7.0),
+    "Irfan": (3, 9.0), "Umar": (3, 8.0),
+    "Denial": (4, 8.5), "Hussain": (4, 8.5), "Mohammed": (3, 9.0),
+    "Sada": (3, 8.5),
+    "Abdur Rahman": (4, 9.0), "Muaawiyah": (4, 8.5), "Omer": (3, 9.0),
+    "Mohiddin": (3, 10.0),
+    "Zaid": (3, 10.0), "Imbroze": (3, 9.0), "Muatasim": (2, 10.0),
+    "Usman": (4, 8.5),
+    "Taha": (4, 3.0), "Adnaan": (3, 9.0), "Shees": (3, 9.0),
 }
 
 COMPLETED_BY_DEPT = {"Support": 28, "Operations": 23, "Engineering": 22, "Sales": 20, "Finance": 17}
@@ -189,9 +189,9 @@ def build_active(rng: random.Random, next_id: int) -> tuple[list[dict], int]:
     overdue_indices: set[int] = set()
     for dept, count in OVERDUE_BY_DEPT.items():
         pool = by_dept[dept]
-        # Bias toward Ayesha Khan / Support load contributors.
+        # Bias toward Saami / Support load contributors.
         if dept == "Support":
-            pool.sort(key=lambda i: (specs[i][0][1] != "Ayesha Khan", rng.random()))
+            pool.sort(key=lambda i: (specs[i][0][1] != "Saami", rng.random()))
         else:
             rng.shuffle(pool)
         overdue_indices.update(pool[:count])

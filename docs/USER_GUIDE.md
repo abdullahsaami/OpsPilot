@@ -37,7 +37,7 @@ python -m src.cli run --as-of 2026-12-30 --out reports/
 python -m src.cli simulate --scenario volume_change --pct 30
 
 # Scenario: employee absence with skill-aware redistribution
-python -m src.cli simulate --scenario employee_unavailable --employee "Ayesha Khan"
+python -m src.cli simulate --scenario employee_unavailable --employee "Saami"
 
 # Scenario: extend two overdue deadlines by 7 days
 python -m src.cli simulate --scenario deadline_change --task-ids T-1116 T-1133 --shift-days 7
@@ -83,7 +83,7 @@ python -m src.cli run --sheets
 
 * 189 tasks: 110 completed, 79 active, 14 overdue, 9 due soon, 4 blocked.
 * Support is the primary bottleneck (avg cycle ~9.3 days vs 5-day target).
-* Ayesha Khan holds 15 active tasks (~126% utilization); Liam Carter holds 4
+* Saami holds 15 active tasks (~126% utilization); Taha holds 4
   short tasks (~30% utilization). Four safe, skill-matched reassignments exist.
 
 Regenerate at any time with `python data/generate_sample_data.py`.

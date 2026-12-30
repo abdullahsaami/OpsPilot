@@ -5,7 +5,7 @@ Examples (from the repository root)::
     python -m src.cli validate
     python -m src.cli run --as-of 2026-12-30 --out reports/
     python -m src.cli simulate --scenario volume_change --pct 30
-    python -m src.cli simulate --scenario employee_unavailable --employee "Ayesha Khan"
+    python -m src.cli simulate --scenario employee_unavailable --employee "Saami"
     python -m src.cli dashboard
 """
 

@@ -14,7 +14,7 @@ operational outcomes before a decision is made.
 > **Reporting vs. decision support:** A normal dashboard says *"14 tasks are
 > overdue."* OpsPilot says *"14 tasks are overdue; Support is the primary
 > bottleneck (59.1/100, 9.3-day average cycle against a 5-day target), Ayesha
-> Khan is at 126% utilization while Liam Carter is at 30%, and here are 4
+> Khan is at 126% utilization while Taha is at 30%, and here are 4
 > skill-compatible task reassignments you can make today."*
 
 ---
@@ -125,8 +125,8 @@ detection rule is demonstrable:
   9 due within 2 days, 4 blocked.
 * **Support bottleneck:** 9.3-day average cycle time vs 5-day target, 20.7%
   of active tasks overdue, 56.1% SLA breach rate.
-* **Workload imbalance:** Ayesha Khan holds 15 active tasks (126% utilized)
-  while Liam Carter holds 4 short tasks (30.2%). Four safe, skill-matched
+* **Workload imbalance:** Saami holds 15 active tasks (126% utilized)
+  while Taha holds 4 short tasks (30.2%). Four safe, skill-matched
   reassignments are recommended automatically.
 * **SLA compliance:** 63.0% vs 90% target → High-priority observation.
 
