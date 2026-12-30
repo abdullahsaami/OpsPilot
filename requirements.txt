@@ -1,0 +1,19 @@
+# Core calculation layer
+pandas>=2.0
+numpy>=1.24
+
+# Reporting & visualization
+matplotlib>=3.7
+openpyxl>=3.1
+reportlab>=4.0
+tabulate>=0.9
+
+# Stage 2 interactive dashboard
+streamlit>=1.30
+
+# Stage 1 Google Sheets integration (optional at runtime)
+google-api-python-client>=2.100
+google-auth>=2.20
+
+# Testing
+pytest>=7.4
