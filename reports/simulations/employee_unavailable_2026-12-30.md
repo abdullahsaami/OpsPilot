@@ -1,11 +1,11 @@
 # OpsPilot — What-If Simulation
 
-**Scenario:** Employee absence: Ayesha Khan (reassign=True)
+**Scenario:** Employee absence: Saami (reassign=True)
 
 **Verdict:** overdue_tasks: 14 -> 14; sla_compliance_rate_pct: 63.0 -> 63.0; operational_efficiency_index: 67.5 -> 67.3; overloaded_count: 1 -> 0; unassigned_tasks: 3
 
 ## Notes
-- Ayesha Khan has 15 active task(s) worth 50.4h.
+- Saami has 15 active task(s) worth 50.4h.
 - Reassigned 12 task(s) by skill and headroom; 3 could not be absorbed without overloading peers.
 - 3 task(s) worth 10.7h have no qualified owner with headroom; this is the uncovered capacity risk requiring manager intervention.
 

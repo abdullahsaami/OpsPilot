@@ -32,8 +32,8 @@
 
 ### [High] Workload imbalance  (`OBS-02`)
 - **Evidence:** Utilization spread 95.8 pp; 1 overloaded, 1 underutilized of 20 employees.
-- **Recommended action:** Ayesha Khan carries 15 active tasks (126% utilized) while Liam Carter has 4 (30.2%). Start with T-1146: Ayesha Khan -> Sana Malik (3.6h, skill match). 4 safe reassignment(s) identified in total.
-- **Impacted:** Ayesha Khan, Liam Carter · **Source:** `workforce`
+- **Recommended action:** Saami carries 15 active tasks (126% utilized) while Taha has 4 (30.2%). Start with T-1146: Saami -> Ahmed (3.6h, skill match). 4 safe reassignment(s) identified in total.
+- **Impacted:** Saami, Taha · **Source:** `workforce`
 
 ### [High] SLA compliance below target  (`OBS-04`)
 - **Evidence:** 63% compliant vs 90% target (70 of 189 breached; average delay on breached tasks 94.7%).
@@ -56,23 +56,23 @@
 - **Impacted:** All departments · **Source:** `bottleneck_detection`
 
 ### [Info] Reusable capacity available  (`OBS-08`)
-- **Evidence:** 18 employees have >= 4h headroom (182.5h total); largest reserves: Liam Carter, Imran Sheikh, Fatima Noor.
+- **Evidence:** 18 employees have >= 4h headroom (182.5h total); largest reserves: Taha, Usman, Mohammed.
 - **Recommended action:** Use the workforce tab's skill-aware redistribution list before authorizing overtime or new hires.
-- **Impacted:** Liam Carter, Imran Sheikh, Fatima Noor · **Source:** `workforce`
+- **Impacted:** Taha, Usman, Mohammed · **Source:** `workforce`
 
 ## Priority Alert Queue (27 items)
 
 | Level | Task | Owner | Dept | Type | Message |
 | ---: | --- | --- | --- | --- | --- |
-| L3 | T-1116 | Hamza Tariq | Operations | Deadline Breach | T-1116 is 6 day(s) overdue and 150% beyond its 96h SLA. |
-| L3 | T-1133 | Ayesha Khan | Support | Deadline Breach | T-1133 is 5 day(s) overdue and 125% beyond its 96h SLA. |
-| L3 | T-1165 | Alex Morgan | Sales | Deadline Breach | T-1165 is 4 day(s) overdue and 75% beyond its 96h SLA. |
-| L3 | T-1119 | Ayesha Khan | Support | Deadline Breach | T-1119 is 6 day(s) overdue and 60% beyond its 120h SLA. |
-| L3 | T-1139 | Aisha Rahman | Finance | Deadline Breach | T-1139 is 5 day(s) overdue and 80% beyond its 120h SLA. |
-| L3 | T-1137 | Zainab Ali | Operations | Deadline Breach | T-1137 is 3 day(s) overdue and 133.3% beyond its 72h SLA. |
-| L3 | T-1154 | Ayesha Khan | Support | Deadline Breach | T-1154 is 6 day(s) overdue and 250% beyond its 48h SLA. |
-| L2 | T-1162 | Ayesha Khan | Support | Deadline Breach | T-1162 is 3 day(s) overdue and 25% beyond its 96h SLA. |
-| L2 | T-1175 | Daniel Chen | Engineering | Deadline Breach | T-1175 is 2 day(s) overdue and 0% beyond its 96h SLA. |
-| L2 | T-1131 | Ayesha Khan | Support | Deadline Breach | T-1131 is 3 day(s) overdue and 0% beyond its 120h SLA. |
-| L2 | T-1160 | Alex Morgan | Sales | Deadline Breach | T-1160 is 3 day(s) overdue and 20% beyond its 120h SLA. |
-| L1 | T-1176 | Hamza Tariq | Operations | Deadline Breach | T-1176 is 1 day(s) overdue and 0% beyond its 96h SLA. |
+| L3 | T-1116 | Hussain | Operations | Deadline Breach | T-1116 is 6 day(s) overdue and 150% beyond its 96h SLA. |
+| L3 | T-1133 | Saami | Support | Deadline Breach | T-1133 is 5 day(s) overdue and 125% beyond its 96h SLA. |
+| L3 | T-1165 | Imbroze | Sales | Deadline Breach | T-1165 is 4 day(s) overdue and 75% beyond its 96h SLA. |
+| L3 | T-1119 | Saami | Support | Deadline Breach | T-1119 is 6 day(s) overdue and 60% beyond its 120h SLA. |
+| L3 | T-1139 | Adnaan | Finance | Deadline Breach | T-1139 is 5 day(s) overdue and 80% beyond its 120h SLA. |
+| L3 | T-1137 | Denial | Operations | Deadline Breach | T-1137 is 3 day(s) overdue and 133.3% beyond its 72h SLA. |
+| L3 | T-1154 | Saami | Support | Deadline Breach | T-1154 is 6 day(s) overdue and 250% beyond its 48h SLA. |
+| L2 | T-1162 | Saami | Support | Deadline Breach | T-1162 is 3 day(s) overdue and 25% beyond its 96h SLA. |
+| L2 | T-1175 | Muaawiyah | Engineering | Deadline Breach | T-1175 is 2 day(s) overdue and 0% beyond its 96h SLA. |
+| L2 | T-1131 | Saami | Support | Deadline Breach | T-1131 is 3 day(s) overdue and 0% beyond its 120h SLA. |
+| L2 | T-1160 | Imbroze | Sales | Deadline Breach | T-1160 is 3 day(s) overdue and 20% beyond its 120h SLA. |
+| L1 | T-1176 | Hussain | Operations | Deadline Breach | T-1176 is 1 day(s) overdue and 0% beyond its 96h SLA. |

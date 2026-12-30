@@ -32,10 +32,10 @@
 
 | Task | From | To | Hours | Reason |
 | --- | --- | --- | ---: | --- |
-| T-1146 | Ayesha Khan | Sana Malik | 3.6 | Move 3.6h of Customer Onboarding work from Ayesha Khan (126.0% utilized) to Sana Malik (73.3% utilized, 6h remaining headroom) |
-| T-1185 | Ayesha Khan | Omar Farooq | 3.1 | Move 3.1h of Escalation Handling work from Ayesha Khan (117.0% utilized) to Omar Farooq (70.2% utilized, 8.8h remaining headroom) |
-| T-1122 | Ayesha Khan | Omar Farooq | 2.9 | Move 2.9h of Ticket Resolution work from Ayesha Khan (109.2% utilized) to Omar Farooq (78.0% utilized, 5.9h remaining headroom) |
-| T-1129 | Ayesha Khan | Imran Sheikh | 4.5 | Move 4.5h of Customer Onboarding work from Ayesha Khan (102.0% utilized) to Imran Sheikh (69.8% utilized, 7.6h remaining headroom) |
+| T-1146 | Saami | Ahmed | 3.6 | Move 3.6h of Customer Onboarding work from Saami (126.0% utilized) to Ahmed (73.3% utilized, 6h remaining headroom) |
+| T-1185 | Saami | Abdullah | 3.1 | Move 3.1h of Escalation Handling work from Saami (117.0% utilized) to Abdullah (70.2% utilized, 8.8h remaining headroom) |
+| T-1122 | Saami | Abdullah | 2.9 | Move 2.9h of Ticket Resolution work from Saami (109.2% utilized) to Abdullah (78.0% utilized, 5.9h remaining headroom) |
+| T-1129 | Saami | Usman | 4.5 | Move 4.5h of Customer Onboarding work from Saami (102.0% utilized) to Usman (69.8% utilized, 7.6h remaining headroom) |
 
 ## Automated Management Observations
 
@@ -51,8 +51,8 @@
 
 ### [High] Workload imbalance  (`OBS-02`)
 - **Evidence:** Utilization spread 95.8 pp; 1 overloaded, 1 underutilized of 20 employees.
-- **Recommended action:** Ayesha Khan carries 15 active tasks (126% utilized) while Liam Carter has 4 (30.2%). Start with T-1146: Ayesha Khan -> Sana Malik (3.6h, skill match). 4 safe reassignment(s) identified in total.
-- **Impacted:** Ayesha Khan, Liam Carter · **Source:** `workforce`
+- **Recommended action:** Saami carries 15 active tasks (126% utilized) while Taha has 4 (30.2%). Start with T-1146: Saami -> Ahmed (3.6h, skill match). 4 safe reassignment(s) identified in total.
+- **Impacted:** Saami, Taha · **Source:** `workforce`
 
 ### [High] SLA compliance below target  (`OBS-04`)
 - **Evidence:** 63% compliant vs 90% target (70 of 189 breached; average delay on breached tasks 94.7%).
@@ -75,6 +75,6 @@
 - **Impacted:** All departments · **Source:** `bottleneck_detection`
 
 ### [Info] Reusable capacity available  (`OBS-08`)
-- **Evidence:** 18 employees have >= 4h headroom (182.5h total); largest reserves: Liam Carter, Imran Sheikh, Fatima Noor.
+- **Evidence:** 18 employees have >= 4h headroom (182.5h total); largest reserves: Taha, Usman, Mohammed.
 - **Recommended action:** Use the workforce tab's skill-aware redistribution list before authorizing overtime or new hires.
-- **Impacted:** Liam Carter, Imran Sheikh, Fatima Noor · **Source:** `workforce`
+- **Impacted:** Taha, Usman, Mohammed · **Source:** `workforce`

@@ -49,8 +49,8 @@
       "severity": "High",
       "title": "Workload imbalance",
       "evidence": "Utilization spread 95.8 pp; 1 overloaded, 1 underutilized of 20 employees.",
-      "recommendation": "Ayesha Khan carries 15 active tasks (126% utilized) while Liam Carter has 4 (30.2%). Start with T-1146: Ayesha Khan -> Sana Malik (3.6h, skill match). 4 safe reassignment(s) identified in total.",
-      "impacted_entities": "Ayesha Khan, Liam Carter",
+      "recommendation": "Saami carries 15 active tasks (126% utilized) while Taha has 4 (30.2%). Start with T-1146: Saami -> Ahmed (3.6h, skill match). 4 safe reassignment(s) identified in total.",
+      "impacted_entities": "Saami, Taha",
       "source_module": "workforce"
     },
     {
@@ -93,9 +93,9 @@
       "rule_id": "OBS-08",
       "severity": "Info",
       "title": "Reusable capacity available",
-      "evidence": "18 employees have >= 4h headroom (182.5h total); largest reserves: Liam Carter, Imran Sheikh, Fatima Noor.",
+      "evidence": "18 employees have >= 4h headroom (182.5h total); largest reserves: Taha, Usman, Mohammed.",
       "recommendation": "Use the workforce tab's skill-aware redistribution list before authorizing overtime or new hires.",
-      "impacted_entities": "Liam Carter, Imran Sheikh, Fatima Noor",
+      "impacted_entities": "Taha, Usman, Mohammed",
       "source_module": "workforce"
     }
   ],
