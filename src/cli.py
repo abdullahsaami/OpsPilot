@@ -1,4 +1,4 @@
-"""Command-line entry point for running the OpsPilot pipeline.
+"""Command-line entry point for running the OpsVeyor pipeline.
 
 Examples (from the repository root)::
 
@@ -30,7 +30,7 @@ DEFAULT_EMPLOYEES = ROOT / "data" / "Employees.csv"
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="OpsPilot intelligent operations management system")
+    parser = argparse.ArgumentParser(description="OpsVeyor intelligent operations management system")
     sub = parser.add_subparsers(dest="command", required=True)
 
     common = argparse.ArgumentParser(add_help=False)
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         }
         slug = f"{titles[args.scenario]} {config.as_of.isoformat()}"
         (args.out / f"{slug}.md").write_text(
-            "# OpsPilot — What-If Simulation\n\n"
+            "# OpsVeyor — What-If Simulation\n\n"
             f"**Scenario:** {result.description}\n\n"
             f"**Verdict:** {result.verdict}\n\n"
             "## Notes\n" + "\n".join(f"- {n}" for n in result.notes)

@@ -1,4 +1,4 @@
-"""Generate the five OpsPilot Colab notebooks deterministically.
+"""Generate the five OpsVeyor Colab notebooks deterministically.
 
 Run from the repository root::
 
@@ -14,13 +14,13 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
 
-SETUP = """# OpsPilot — Colab setup
+SETUP = """# OpsVeyor — Colab setup
 # Clone your repository once, then add its root to sys.path.
 import sys, os
 from pathlib import Path
 
-REPO_URL = "https://github.com/YOUR_USERNAME/OpsPilot.git"  # <-- replace with your fork
-REPO_DIR = Path("/content/OpsPilot")
+REPO_URL = "https://github.com/YOUR_USERNAME/OpsVeyor.git"  # <-- replace with your fork
+REPO_DIR = Path("/content/OpsVeyor")
 if not REPO_DIR.exists():
     !git clone {REPO_URL} {REPO_DIR}
 sys.path.insert(0, str(REPO_DIR))
@@ -68,7 +68,7 @@ def write_notebook(name: str, cells: list[dict]) -> None:
 NOTEBOOKS = {
     "01 - Data Setup.ipynb": [
         md("# 01 · Data Setup & Validation\n"
-           "The foundation of OpsPilot is a clean operational task register and an employee roster. "
+           "The foundation of OpsVeyor is a clean operational task register and an employee roster. "
            "Every derived field is computed once in `src/data.py`."),
         code(SETUP),
         md("## Data dictionary and schema validation\n"
@@ -83,8 +83,8 @@ print("\\nDerived flags:", [c for c in tasks.columns if c.startswith("is_")])"""
            "Never hardcode credentials. Store the service-account JSON and spreadsheet ID in Colab Secrets."),
         code("""# from google.colab import userdata
 # import os
-# os.environ["OPSPILOT_SPREADSHEET_ID"] = userdata.get("OPSPILOT_SPREADSHEET_ID")
-# os.environ["OPSPILOT_SERVICE_ACCOUNT_JSON"] = userdata.get("OPSPILOT_SERVICE_ACCOUNT_JSON")
+# os.environ["OPSVEYOR_SPREADSHEET_ID"] = userdata.get("OPSVEYOR_SPREADSHEET_ID")
+# os.environ["OPSVEYOR_SERVICE_ACCOUNT_JSON"] = userdata.get("OPSVEYOR_SERVICE_ACCOUNT_JSON")
 # from src.sheets import SheetsClient, SheetsConfig
 # client = SheetsClient(SheetsConfig.from_env())
 # tasks = enrich_tasks(client.load_tasks(), client.load_employees(), CONFIG)"""),

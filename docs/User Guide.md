@@ -3,8 +3,8 @@
 ## Quick start (local)
 
 ```bash
-git clone <your-repo-url> OpsPilot
-cd OpsPilot
+git clone <your-repo-url> OpsVeyor
+cd OpsVeyor
 python -m pip install -r requirements.txt
 
 python -m src.cli validate
@@ -15,7 +15,7 @@ python -m src.cli dashboard
 
 The `run` command produces 17 artifacts in `reports/`:
 `Daily Operational Report.md`, `Weekly Management Summary.md`, 9 CSV tables,
-`OpsPilot Report.xlsx` (9 sheets), `Executive Brief.pdf`, `Snapshot.json`,
+`OpsVeyor Report.xlsx` (9 sheets), `Executive Brief.pdf`, `Snapshot.json`,
 and 3 PNG charts in `reports/charts/`.
 
 ## Colab quick start
@@ -57,7 +57,7 @@ python -m src.cli run --sheets
    Management Observations + Priority Alert Queue.
 4. Open `Redistribution.csv` for concrete, skill-compatible task moves.
 5. Use `python -m src.cli simulate ...` to test a decision before executing it.
-6. Share `Executive Brief.pdf` or `OpsPilot Report.xlsx` with leadership.
+6. Share `Executive Brief.pdf` or `OpsVeyor Report.xlsx` with leadership.
 
 ## Google Sheets setup
 
@@ -67,9 +67,9 @@ python -m src.cli run --sheets
    share the sheet with the service account's email as Editor.
 3. Store credentials securely:
    * Local: `GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json` and
-     `OPSPILOT_SPREADSHEET_ID=<sheet-id>`
-   * Colab: Colab Secrets `OPSPILOT_SERVICE_ACCOUNT_JSON` and
-     `OPSPILOT_SPREADSHEET_ID`
+     `OPSVEYOR_SPREADSHEET_ID=<sheet-id>`
+   * Colab: Colab Secrets `OPSVEYOR_SERVICE_ACCOUNT_JSON` and
+     `OPSVEYOR_SPREADSHEET_ID`
 4. Optional: paste `Apps Script/Code.gs` into Extensions → Apps Script and
    install a daily trigger for `dailyOpsCheck` plus an on-edit trigger for
    `onTaskEdit`. Set script property `MANAGER_EMAIL` for email digests.

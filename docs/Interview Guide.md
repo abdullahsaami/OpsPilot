@@ -6,7 +6,7 @@ decisions with evidence. Every answer below maps to a specific file and formula.
 
 ## 30-second project pitch
 
-> "I independently designed and built OpsPilot, an operations management system
+> "I independently designed and built OpsVeyor, an operations management system
 > for a 20-person company. It integrates workflow tracking, SLA monitoring,
 > workforce capacity analysis, bottleneck detection, rule-based management
 > observations and what-if simulation. Unlike a dashboard that just reports 14

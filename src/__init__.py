@@ -1,4 +1,4 @@
-"""OpsPilot: intelligent operations management & workflow automation system.
+"""OpsVeyor: intelligent operations management & workflow automation system.
 
 Import from the repository root::
 

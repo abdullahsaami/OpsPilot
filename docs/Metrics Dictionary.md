@@ -1,6 +1,6 @@
 # Metrics & Calculation Dictionary
 
-Every number OpsPilot reports is derived from the raw task register and employee
+Every number OpsVeyor reports is derived from the raw task register and employee
 roster using the formulas below. There are no hidden weights, no black-box
 models and no estimated magic constants. All thresholds are centralized in
 `src/config.py`.

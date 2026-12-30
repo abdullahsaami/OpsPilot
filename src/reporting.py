@@ -71,7 +71,7 @@ def generate_daily_report(tasks: pd.DataFrame, employees: pd.DataFrame,
     kpis = compute_kpis(tasks, employees, config)
     observations = generate_observations(tasks, employees, config)
     alerts = generate_alerts(tasks, config)
-    lines = _header("OpsPilot — Daily Operational Report", config)
+    lines = _header("OpsVeyor — Daily Operational Report", config)
     lines += ["## Operations Overview", ""] + _kpi_table(kpis) + [""]
     lines += _observations_section(observations)
     lines += [f"## Priority Alert Queue ({len(alerts)} items)", ""]
@@ -99,7 +99,7 @@ def generate_weekly_summary(tasks: pd.DataFrame, employees: pd.DataFrame,
     flow = flow_efficiency(tasks)
     week_start = config.as_of - timedelta(days=6)
     completed = tasks[tasks["completed_in_window"]]
-    lines = _header("OpsPilot — Weekly Management Summary", config)
+    lines = _header("OpsVeyor — Weekly Management Summary", config)
     lines += [
         f"**Reporting window:** {week_start.isoformat()} to {config.as_of.isoformat()}",
         "",
@@ -176,10 +176,10 @@ def export_pdf(daily_report: str, kpis: dict, observations: pd.DataFrame,
                out_path: Path, config: Config = DEFAULT_CONFIG) -> Path:
     """Write an executive PDF brief (requires reportlab)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(str(out_path), pagesize=A4, title="OpsPilot Executive Report")
+    doc = SimpleDocTemplate(str(out_path), pagesize=A4, title="OpsVeyor Executive Report")
     styles = getSampleStyleSheet()
     story = [
-        Paragraph("OpsPilot — Executive Operations Brief", styles["Title"]),
+        Paragraph("OpsVeyor — Executive Operations Brief", styles["Title"]),
         Paragraph(f"Reference date: {config.as_of.isoformat()} · Illustrative demo data", styles["Normal"]),
         Spacer(1, 12),
     ]
@@ -278,7 +278,7 @@ def run_full_reporting(tasks: pd.DataFrame, employees: pd.DataFrame,
     (out / "Weekly Management Summary.md").write_text(weekly, encoding="utf-8")
     for name, df in artifacts.items():
         df.to_csv(out / f"{name}.csv", index=False)
-    export_excel(artifacts, out / "OpsPilot Report.xlsx")
+    export_excel(artifacts, out / "OpsVeyor Report.xlsx")
     export_pdf(daily, kpis, observations, out / "Executive Brief.pdf", config)
     charts = generate_charts(tasks, employees, out / "charts", config)
     snapshot = {
@@ -293,7 +293,7 @@ def run_full_reporting(tasks: pd.DataFrame, employees: pd.DataFrame,
     return {
         "markdown": [out / "Daily Operational Report.md", out / "Weekly Management Summary.md"],
         "csv": [out / f"{name}.csv" for name in artifacts],
-        "excel": out / "OpsPilot Report.xlsx",
+        "excel": out / "OpsVeyor Report.xlsx",
         "pdf": out / "Executive Brief.pdf",
         "charts": charts,
         "json": out / "Snapshot.json",

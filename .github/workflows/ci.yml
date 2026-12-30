@@ -1,4 +1,4 @@
-name: OpsPilot CI
+name: OpsVeyor CI
 
 on:
   push:
@@ -24,4 +24,4 @@ jobs:
       - name: Run unit tests
         run: python -m pytest -q
       - name: Generate report bundle
-        run: python -m src.cli run --out /tmp/opspilot_ci_reports
+        run: python -m src.cli run --out /tmp/opsveyor_ci_reports

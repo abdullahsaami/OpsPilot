@@ -1,4 +1,4 @@
-# OpsPilot — Daily Operational Report
+# OpsVeyor — Daily Operational Report
 
 **Operations reference date:** 2026-12-30  
 *Illustrative demo data (Northstar Services) — not actual company performance.*

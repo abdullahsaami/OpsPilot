@@ -132,8 +132,8 @@ def test_sheet_value_conversion():
 
 
 def test_sheets_config_requires_environment(monkeypatch):
-    monkeypatch.delenv("OPSPILOT_SPREADSHEET_ID", raising=False)
+    monkeypatch.delenv("OPSVEYOR_SPREADSHEET_ID", raising=False)
     monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
-    monkeypatch.delenv("OPSPILOT_SERVICE_ACCOUNT_JSON", raising=False)
+    monkeypatch.delenv("OPSVEYOR_SERVICE_ACCOUNT_JSON", raising=False)
     with pytest.raises(SheetsConfigurationError):
         SheetsConfig.from_env()

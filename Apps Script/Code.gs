@@ -1,5 +1,5 @@
 /**
- * OpsPilot — Google Apps Script trigger-based automation (Stage 1 companion).
+ * OpsVeyor — Google Apps Script trigger-based automation (Stage 1 companion).
  *
  * Setup:
  *   1. Create tabs named Tasks, Employees, Alerts in your Google Sheet.
@@ -70,9 +70,9 @@ function dailyOpsCheck() {
   var count = writeAlerts_(alerts);
   var email = PropertiesService.getScriptProperties().getProperty('MANAGER_EMAIL');
   if (email && count > 0) {
-    var body = 'OpsPilot daily check: ' + count + ' task(s) overdue or due within ' +
+    var body = 'OpsVeyor daily check: ' + count + ' task(s) overdue or due within ' +
                WARNING_DAYS + ' day(s).\n\nOpen the Alerts tab for details.';
-    MailApp.sendEmail(email, 'OpsPilot Daily Operations Alert (' + count + ')', body);
+    MailApp.sendEmail(email, 'OpsVeyor Daily Operations Alert (' + count + ')', body);
   }
   return count;
 }

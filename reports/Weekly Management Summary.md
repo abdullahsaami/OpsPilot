@@ -1,4 +1,4 @@
-# OpsPilot — Weekly Management Summary
+# OpsVeyor — Weekly Management Summary
 
 **Operations reference date:** 2026-12-30  
 *Illustrative demo data (Northstar Services) — not actual company performance.*

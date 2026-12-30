@@ -1,4 +1,4 @@
-"""Generate the deterministic OpsPilot demo company dataset.
+"""Generate the deterministic OpsVeyor demo company dataset.
 
 The demo company ("Northstar Services") has 20 employees across 5 departments,
 110 completed tasks and 79 active tasks. The data is intentionally designed with

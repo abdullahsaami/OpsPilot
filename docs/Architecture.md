@@ -1,4 +1,4 @@
-# OpsPilot Architecture
+# OpsVeyor Architecture
 
 ```
 Employees / Operations Manager

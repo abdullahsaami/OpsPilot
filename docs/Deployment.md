@@ -1,7 +1,7 @@
 # Stage 3 — Production Deployment Notes
 
 Stage 1 (Colab + Google Sheets) and Stage 2 (Streamlit) are implemented in this
-repository. Stage 3 is a documented architecture for deploying OpsPilot inside a
+repository. Stage 3 is a documented architecture for deploying OpsVeyor inside a
 real company. It is intentionally *not* faked in the portfolio code.
 
 ## Why Colab is not a backend

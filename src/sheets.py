@@ -2,8 +2,8 @@
 
 Credentials are NEVER stored in the repository or in a notebook. The adapter
 reads either ``GOOGLE_APPLICATION_CREDENTIALS`` (path to a service-account JSON
-key) or ``OPSPILOT_SERVICE_ACCOUNT_JSON`` (the JSON itself, convenient for
-Colab secrets), plus ``OPSPILOT_SPREADSHEET_ID``.
+key) or ``OPSVEYOR_SERVICE_ACCOUNT_JSON`` (the JSON itself, convenient for
+Colab secrets), plus ``OPSVEYOR_SPREADSHEET_ID``.
 
 Install optional dependencies with::
 
@@ -37,19 +37,19 @@ class SheetsConfig:
     @classmethod
     def from_env(cls) -> "SheetsConfig":
         cfg = cls(
-            spreadsheet_id=os.environ.get("OPSPILOT_SPREADSHEET_ID", ""),
-            tasks_tab=os.environ.get("OPSPILOT_TASKS_TAB", "Tasks"),
-            employees_tab=os.environ.get("OPSPILOT_EMPLOYEES_TAB", "Employees"),
-            alerts_tab=os.environ.get("OPSPILOT_ALERTS_TAB", "Alerts"),
+            spreadsheet_id=os.environ.get("OPSVEYOR_SPREADSHEET_ID", ""),
+            tasks_tab=os.environ.get("OPSVEYOR_TASKS_TAB", "Tasks"),
+            employees_tab=os.environ.get("OPSVEYOR_EMPLOYEES_TAB", "Employees"),
+            alerts_tab=os.environ.get("OPSVEYOR_ALERTS_TAB", "Alerts"),
             credentials_path=os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", ""),
-            credentials_json=os.environ.get("OPSPILOT_SERVICE_ACCOUNT_JSON", ""),
+            credentials_json=os.environ.get("OPSVEYOR_SERVICE_ACCOUNT_JSON", ""),
         )
         if not cfg.spreadsheet_id:
-            raise SheetsConfigurationError("Set OPSPILOT_SPREADSHEET_ID to your Google Sheet ID.")
+            raise SheetsConfigurationError("Set OPSVEYOR_SPREADSHEET_ID to your Google Sheet ID.")
         if not (cfg.credentials_path or cfg.credentials_json):
             raise SheetsConfigurationError(
                 "Set GOOGLE_APPLICATION_CREDENTIALS (path) or "
-                "OPSPILOT_SERVICE_ACCOUNT_JSON (Colab secret) with service-account credentials."
+                "OPSVEYOR_SERVICE_ACCOUNT_JSON (Colab secret) with service-account credentials."
             )
         return cfg
 

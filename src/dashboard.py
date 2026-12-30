@@ -1,4 +1,4 @@
-"""Streamlit dashboard (Stage 2) for OpsPilot.
+"""Streamlit dashboard (Stage 2) for OpsVeyor.
 
 Launch with::
 
@@ -28,7 +28,7 @@ from src.tasks import TaskManager, delayed_workflows, recommend_assignee
 from src.workforce import compute_workload, recommend_redistribution, workload_summary
 
 ROOT = Path(__file__).resolve().parent.parent
-st.set_page_config(page_title="OpsPilot", page_icon="◈", layout="wide")
+st.set_page_config(page_title="OpsVeyor", page_icon="◈", layout="wide")
 
 
 @st.cache_data(show_spinner=False)
@@ -53,7 +53,7 @@ def render_observations(observations: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    st.title("OpsPilot — Intelligent Operations Management")
+    st.title("OpsVeyor — Intelligent Operations Management")
     st.caption("One system to monitor, manage, automate and optimize business operations · "
                "Illustrative demo data (Northstar Services)")
 
@@ -180,7 +180,7 @@ def main() -> None:
         report_choice = st.radio("Report", ["Daily operational report", "Weekly management summary"], horizontal=True)
         text = (generate_daily_report(live_tasks, employees, config) if report_choice.startswith("Daily")
                 else generate_weekly_summary(live_tasks, employees, config))
-        st.download_button("Download Markdown", text, file_name="OpsPilot Report.md")
+        st.download_button("Download Markdown", text, file_name="OpsVeyor Report.md")
         st.markdown(text)
         st.subheader("Exportable Tables")
         for name, df in artifacts.items():

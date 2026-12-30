@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 OpsPilot
+# 🧭 OpsVeyor
 
 ### Intelligent Operations Management & Workflow Automation System
 
@@ -19,9 +19,9 @@
 
 <br/>
 
-<img src="docs/images/Dashboard%20Hero.jpeg" alt="OpsPilot dashboard showing 189 tasks, 110 completed, 79 active, 14 overdue and the Operational Efficiency Index" width="920"/>
+<img src="docs/images/Dashboard%20Hero.jpeg" alt="OpsVeyor dashboard showing 189 tasks, 110 completed, 79 active, 14 overdue and the Operational Efficiency Index" width="920"/>
 
-<sub>🖥️ The OpsPilot operations dashboard — live KPIs and automated management observations from the demo company.</sub>
+<sub>🖥️ The OpsVeyor operations dashboard — live KPIs and automated management observations from the demo company.</sub>
 
 </div>
 
@@ -29,7 +29,7 @@
 
 ## 📑 Table of Contents
 
-- [🌟 What is OpsPilot?](#-what-is-opspilot)
+- [🌟 What is OpsVeyor?](#-what-is-opsveyor)
 - [🖼️ Screenshots & Visuals](#️-screenshots--visuals)
 - [🧩 The Seven Modules](#-the-seven-modules)
 - [🛠️ Technology Stack](#️-technology-stack)
@@ -51,13 +51,13 @@
 
 ---
 
-## 🌟 What is OpsPilot?
+## 🌟 What is OpsVeyor?
 
 Imagine a small company with **20 employees, 5 departments, ~100 daily tasks, multiple projects, deadlines, priorities and customer requests**. Normally a manager manually checks spreadsheets, asks for updates, misses deadlines, guesses who is overloaded and writes reports by hand.
 
-**OpsPilot automates that manager's brain.** It reads the task register and employee roster, then answers the questions an operations director actually asks:
+**OpsVeyor automates that manager's brain.** It reads the task register and employee roster, then answers the questions an operations director actually asks:
 
-| A normal dashboard says… | OpsPilot says… |
+| A normal dashboard says… | OpsVeyor says… |
 | --- | --- |
 | *"14 tasks are overdue."* | *"14 tasks are overdue. **Support is the bottleneck** (score 59.1/100, 9.3-day cycle vs 5-day target). **Saami is at 126% utilization** while **Taha is at 30%** — here are **4 skill-matched reassignments** you can make today, and 7 tasks need executive escalation."* |
 
@@ -72,7 +72,7 @@ Every number is calculated with an **explicit, documented formula** — no black
 <div align="center">
 
 ### 📊 Live Dashboard & Automated Observations
-<img src="docs/images/Dashboard%20Hero.jpeg" alt="OpsPilot dashboard hero" width="880"/>
+<img src="docs/images/Dashboard%20Hero.jpeg" alt="OpsVeyor dashboard hero" width="880"/>
 
 ### 👥 Workforce Capacity & Redistribution
 <img src="docs/images/Workforce%20Tab.jpeg" alt="Workforce tab with utilization metrics and employee load table" width="880"/>
@@ -183,8 +183,8 @@ python3 --version     # macOS / Linux
 
 ```powershell
 cd $HOME
-git clone https://github.com/abdullahsaami/OpsPilot.git
-cd OpsPilot
+git clone https://github.com/abdullahsaami/OpsVeyor.git
+cd OpsVeyor
 ```
 
 > Don't have Git? Download the ZIP from the green **Code → Download ZIP** button on GitHub, extract it, and `cd` into the extracted folder.
@@ -240,8 +240,8 @@ Your browser opens at **http://localhost:8501** (or the port Streamlit prints). 
 
 ```bash
 cd ~
-git clone https://github.com/abdullahsaami/OpsPilot.git
-cd OpsPilot
+git clone https://github.com/abdullahsaami/OpsVeyor.git
+cd OpsVeyor
 ```
 
 **2️⃣ Create and activate a virtual environment:**
@@ -295,8 +295,8 @@ sudo dnf install -y python3 python3-pip git
 
 ```bash
 cd ~
-git clone https://github.com/abdullahsaami/OpsPilot.git
-cd OpsPilot
+git clone https://github.com/abdullahsaami/OpsVeyor.git
+cd OpsVeyor
 ```
 
 **3️⃣ Create and activate a virtual environment:**
@@ -331,7 +331,7 @@ python -m src.cli dashboard
 ### ☁️ Google Colab (no install)
 
 1. Open [`notebooks/01 - Data Setup.ipynb`](notebooks/01%20-%20Data%20Setup.ipynb) in Google Colab (or upload the five notebooks from the `notebooks/` folder).
-2. In the first cell, replace `REPO_URL` with `https://github.com/abdullahsaami/OpsPilot.git` and run the cell — it clones the repo and installs dependencies.
+2. In the first cell, replace `REPO_URL` with `https://github.com/abdullahsaami/OpsVeyor.git` and run the cell — it clones the repo and installs dependencies.
 3. Run notebooks **01 → 05** in order:
 
 | Notebook | What you learn |
@@ -350,9 +350,9 @@ python -m src.cli dashboard
 2. Create a service account in Google Cloud, enable the **Google Sheets API**, and share the sheet with the service-account email as **Editor**.
 3. Set credentials **without ever putting keys in code**:
 
-   - 🪟 PowerShell: `$env:OPSPILOT_SPREADSHEET_ID="..."` and `$env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\key.json"`
-   - 🍎🐧 macOS/Linux: `export OPSPILOT_SPREADSHEET_ID="..."` and `export GOOGLE_APPLICATION_CREDENTIALS="/path/key.json"`
-   - ☁️ Colab: store both values in **Colab Secrets** (`OPSPILOT_SPREADSHEET_ID`, `OPSPILOT_SERVICE_ACCOUNT_JSON`).
+   - 🪟 PowerShell: `$env:OPSVEYOR_SPREADSHEET_ID="..."` and `$env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\key.json"`
+   - 🍎🐧 macOS/Linux: `export OPSVEYOR_SPREADSHEET_ID="..."` and `export GOOGLE_APPLICATION_CREDENTIALS="/path/key.json"`
+   - ☁️ Colab: store both values in **Colab Secrets** (`OPSVEYOR_SPREADSHEET_ID`, `OPSVEYOR_SERVICE_ACCOUNT_JSON`).
 
 4. Run `python -m src.cli run --sheets`.
 5. *(Optional)* Paste [`Apps Script/Code.gs`](Apps%20Script/Code.gs) into **Extensions → Apps Script**, then add a daily trigger for `dailyOpsCheck` and an on-edit trigger for `onTaskEdit`. Set script property `MANAGER_EMAIL` for email digests.
@@ -385,7 +385,7 @@ python -m src.cli dashboard
 3. 👀 Read `Daily Operational Report.md` → observations + alert queue.
 4. 🔁 Open `Redistribution.csv` for safe task moves.
 5. 🧪 Run a simulation before reassigning people or moving deadlines.
-6. 📤 Share `Executive Brief.pdf` or `OpsPilot Report.xlsx` with leadership.
+6. 📤 Share `Executive Brief.pdf` or `OpsVeyor Report.xlsx` with leadership.
 
 ---
 
@@ -429,7 +429,7 @@ After `python -m src.cli run`, the [`reports/`](reports/) folder contains:
 | 📄 [Daily Operational Report.md](reports/Daily%20Operational%20Report.md) | One-page daily manager brief |
 | 📆 [Weekly Management Summary.md](reports/Weekly%20Management%20Summary.md) | Throughput, bottlenecks, capacity, moves |
 | 📕 [Executive Brief.pdf](reports/Executive%20Brief.pdf) | Leadership-ready PDF |
-| 📗 [OpsPilot Report.xlsx](reports/OpsPilot%20Report.xlsx) | 9-sheet Excel workbook |
+| 📗 [OpsVeyor Report.xlsx](reports/OpsVeyor%20Report.xlsx) | 9-sheet Excel workbook |
 | 📋 `KPIs.csv` · `Alerts.csv` · `Observations.csv` · `Workload.csv` · `Redistribution.csv` · `SLA Summary.csv` · `Department Performance.csv` · `Task Type Delays.csv` · `Tasks Enriched.csv` | Every table as CSV |
 | 🖼️ `charts/` | Bottleneck, workload and escalation PNGs |
 | 🧪 `simulations/` | Before/after comparison for every what-if run |
@@ -440,7 +440,7 @@ After `python -m src.cli run`, the [`reports/`](reports/) folder contains:
 ## 🗂️ Project Structure
 
 ```
-OpsPilot/
+OpsVeyor/
 ├── 📓 notebooks/
 │   ├── 01 - Data Setup.ipynb
 │   ├── 02 - Data Analysis.ipynb

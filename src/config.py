@@ -1,4 +1,4 @@
-"""Central configuration for OpsPilot.
+"""Central configuration for OpsVeyor.
 
 Every threshold used by a detection or recommendation rule lives here so that
 the system is transparent and easy to tune for a real company.
