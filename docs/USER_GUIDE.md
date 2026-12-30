@@ -1,0 +1,89 @@
+# User Guide
+
+## Quick start (local)
+
+```bash
+git clone <your-repo-url> OpsPilot
+cd OpsPilot
+python -m pip install -r requirements.txt
+
+python -m src.cli validate
+python -m src.cli run --as-of 2026-12-30 --out reports/
+python -m pytest -q
+python -m src.cli dashboard
+```
+
+The `run` command produces 17 artifacts in `reports/`:
+`daily_operational_report.md`, `weekly_management_summary.md`, 9 CSV tables,
+`ops_pilot_report.xlsx` (9 sheets), `executive_brief.pdf`, `snapshot.json`,
+and 3 PNG charts in `reports/charts/`.
+
+## Colab quick start
+
+1. Open `notebooks/01_data_setup.ipynb` in Google Colab.
+2. Replace `REPO_URL` with your own GitHub fork and run the setup cell.
+3. Run notebooks `01` through `05` in order. They all use the same `src/` package.
+
+## Common CLI commands
+
+```bash
+# Validate custom CSVs
+python -m src.cli validate --tasks path/to/tasks.csv --employees path/to/employees.csv
+
+# Full report for any reference date
+python -m src.cli run --as-of 2026-12-30 --out reports/
+
+# Scenario: +30% task volume
+python -m src.cli simulate --scenario volume_change --pct 30
+
+# Scenario: employee absence with skill-aware redistribution
+python -m src.cli simulate --scenario employee_unavailable --employee "Ayesha Khan"
+
+# Scenario: extend two overdue deadlines by 7 days
+python -m src.cli simulate --scenario deadline_change --task-ids T-1116 T-1133 --shift-days 7
+
+# Scenario: +8h/week capacity for the Support department
+python -m src.cli simulate --scenario add_capacity --department Support --additional-hours 8
+
+# Load live data from Google Sheets instead of CSV (requires credentials in env)
+python -m src.cli run --sheets
+```
+
+## Daily manager workflow (Stage 1)
+
+1. Enter or update tasks in the `Tasks` tab of your Google Sheet (or in CSV).
+2. Run `python -m src.cli run --sheets` (or the notebooks in Colab).
+3. Review `daily_operational_report.md` → Operations Overview + Automated
+   Management Observations + Priority Alert Queue.
+4. Open `redistribution.csv` for concrete, skill-compatible task moves.
+5. Use `python -m src.cli simulate ...` to test a decision before executing it.
+6. Share `executive_brief.pdf` or `ops_pilot_report.xlsx` with leadership.
+
+## Google Sheets setup
+
+1. Create a Google Sheet with tabs `Tasks`, `Employees`, and `Alerts`.
+   Paste the header rows from `data/sample_data.csv` and `data/employees.csv`.
+2. Create a Google Cloud service account, enable the Google Sheets API, and
+   share the sheet with the service account's email as Editor.
+3. Store credentials securely:
+   * Local: `GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json` and
+     `OPSPILOT_SPREADSHEET_ID=<sheet-id>`
+   * Colab: Colab Secrets `OPSPILOT_SERVICE_ACCOUNT_JSON` and
+     `OPSPILOT_SPREADSHEET_ID`
+4. Optional: paste `apps_script/Code.gs` into Extensions → Apps Script and
+   install a daily trigger for `dailyOpsCheck` plus an on-edit trigger for
+   `onTaskEdit`. Set script property `MANAGER_EMAIL` for email digests.
+
+**Never commit a service-account key or spreadsheet ID to GitHub.**
+
+## Reading the demo data
+
+`data/generate_sample_data.py` builds a fictional 20-person company
+("Northstar Services") with deliberate pathologies:
+
+* 189 tasks: 110 completed, 79 active, 14 overdue, 9 due soon, 4 blocked.
+* Support is the primary bottleneck (avg cycle ~9.3 days vs 5-day target).
+* Ayesha Khan holds 15 active tasks (~126% utilization); Liam Carter holds 4
+  short tasks (~30% utilization). Four safe, skill-matched reassignments exist.
+
+Regenerate at any time with `python data/generate_sample_data.py`.
