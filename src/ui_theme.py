@@ -227,20 +227,20 @@ def inject_theme() -> None:
 def page_header(title: str, subtitle: str, chip_text: str, chip_tone: str = "accent") -> None:
     # Inline styles are deliberate: deployed Streamlit may strip injected <style>
     # blocks, but inline card/layout styles survive and keep the design permanent.
-    dot = {"accent": ACCENT, "green": SUCCESS, "amber": WARNING}.get(chip_tone, ACCENT)
+    # The chip is plain text only (no status dot), with clear space below the
+    # header so nothing touches the cards underneath.
     st.markdown(
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;'
-        'gap:16px;flex-wrap:wrap;width:100%;box-sizing:border-box">'
+        'gap:16px;flex-wrap:wrap;width:100%;box-sizing:border-box;margin-bottom:20px">'
         '<div style="min-width:0;flex:1 1 320px">'
         f'<h1 style="margin:0;font-family:Georgia,\'Iowan Old Style\',\'Times New Roman\',serif;'
         f'font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:650;'
         f'letter-spacing:-0.02em;line-height:1.12;color:{INK}">{html_lib.escape(title)}</h1>'
         f'<p style="color:{MUTED};font-size:0.98rem;margin:0.4rem 0 0;overflow-wrap:anywhere">'
         f"{html_lib.escape(subtitle)}</p></div>"
-        f'<span style="display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;'
+        f'<span style="display:inline-flex;align-items:center;font-size:.8rem;font-weight:600;'
         f'color:{MUTED};background:{SURFACE};border:1px solid {BORDER};padding:6px 12px;'
         f'border-radius:999px;max-width:100%;overflow-wrap:anywhere">'
-        f'<span style="width:8px;height:8px;border-radius:50%;background:{dot};flex:none"></span>'
         f"{html_lib.escape(chip_text)}</span>"
         "</div>",
         unsafe_allow_html=True,
@@ -250,7 +250,7 @@ def page_header(title: str, subtitle: str, chip_text: str, chip_tone: str = "acc
 def section_title(text: str) -> None:
     st.markdown(
         '<div style="display:flex;align-items:center;gap:10px;margin:22px 0 12px;width:100%;box-sizing:border-box">'
-        f'<span style="width:4px;height:20px;border-radius:3px;background:{ACCENT};flex:none"></span>'
+        f'<span style="width:4px;height:20px;border-radius:3px;background:#C9BFA9;flex:none"></span>'
         f'<span style="font-family:Georgia,\'Iowan Old Style\',\'Times New Roman\',serif;'
         f'font-size:1.12rem;font-weight:650;color:{INK};letter-spacing:-0.01em;'
         f'line-height:1.3">{html_lib.escape(text)}</span></div>',
