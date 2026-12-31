@@ -235,6 +235,22 @@ def _section_navigation() -> str:
     return PAGE_BY_LABEL.get(chosen or PAGE_LABELS[0], "dashboard")
 
 
+def _load_blank_template() -> None:
+    """Start a blank workspace from the OpsVeyor template and open the editor."""
+    st.session_state["uploaded_tasks_name"] = "OpsVeyor Blank Template.csv"
+    st.session_state["uploaded_tasks_data"] = template_csv().encode("utf-8")
+    st.session_state.pop("uploaded_roster_name", None)
+    st.session_state.pop("uploaded_roster_data", None)
+    st.session_state["source_choice"] = "Upload my file"
+    st.session_state["entered"] = True
+    st.session_state["page"] = "02 Tasks & Workflows"
+    try:
+        st.query_params["page"] = "02 Tasks & Workflows"
+    except Exception:  # noqa: BLE001
+        pass
+    st.rerun()
+
+
 def _start_gate() -> None:
     """First-open choice screen: explore the demo or upload real work."""
     page_header(
@@ -273,6 +289,8 @@ def _start_gate() -> None:
                 st.session_state["source_choice"] = "Upload my file"
                 st.session_state["entered"] = True
                 st.rerun()
+            if st.button("Start from blank template", width="stretch", key="choose_blank"):
+                _load_blank_template()
             st.download_button(
                 "Download CSV template", template_csv(),
                 file_name="OpsVeyor Task Template.csv", width="stretch",
@@ -648,6 +666,8 @@ def _render_sidebar(entered: bool):
                 "Download CSV template", template_csv(),
                 file_name="OpsVeyor Task Template.csv", width="stretch",
             )
+            if st.button("Start from blank template", width="stretch", key="blank_from_sidebar"):
+                _load_blank_template()
             st.caption("Column names from Sheets, Asana, Jira and Trello are matched automatically.")
             st.divider()
 
@@ -677,6 +697,8 @@ def main() -> None:
             "No data loaded", "amber",
         )
         welcome_panel()
+        if st.button("Start from blank template", type="primary", width="stretch", key="blank_from_onboarding"):
+            _load_blank_template()
         st.stop()
 
     # ---- build data (with friendly validation errors)
