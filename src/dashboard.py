@@ -69,6 +69,7 @@ PAGE_LABELS = [
     "06 Reports",
     "07 Simulation",
     "08 Approvals",
+    "09 Calendar",
 ]
 PAGE_BY_LABEL = {
     "01 Dashboard": "dashboard",
@@ -79,6 +80,7 @@ PAGE_BY_LABEL = {
     "06 Reports": "reports",
     "07 Simulation": "simulation",
     "08 Approvals": "approvals",
+    "09 Calendar": "calendar",
 }
 
 
@@ -558,6 +560,43 @@ def render_approvals(manager: TaskManager, config: Config) -> None:
                     st.rerun()
 
 
+def render_calendar(manager: TaskManager, config: Config) -> None:
+    live_tasks = manager.tasks
+    active = live_tasks[live_tasks["is_active"]]
+    today = active[active["days_to_due"] == 0]
+    week = active[(active["days_to_due"] >= 0) & (active["days_to_due"] <= 6)]
+    fortnight = active[(active["days_to_due"] >= 0) & (active["days_to_due"] <= 13)].sort_values(
+        ["due_date", "priority", "title"]
+    )
+    overdue = active[active["is_overdue"]].sort_values(
+        ["overdue_days", "sla_delay_pct"], ascending=[False, False]
+    )
+    kpi_row([
+        {"label": "Due today", "value": len(today)},
+        {"label": "Due in next 7 days", "value": len(week), "sub": "including today"},
+        {"label": "Due in next 14 days", "value": len(fortnight)},
+        {"label": "Overdue now", "value": len(overdue), "sub": "needs action first"},
+    ])
+
+    section_title(f"Upcoming deadlines — next 14 days from {config.as_of.isoformat()}")
+    if fortnight.empty:
+        st.info("No active deadlines in the next 14 days.")
+    else:
+        _card_table(fortnight[[
+            "due_date", "title", "assignee", "department", "priority",
+            "status", "days_to_due", "sla_delay_pct",
+        ]])
+
+    section_title("Overdue right now")
+    if overdue.empty:
+        st.info("Nothing is overdue right now.")
+    else:
+        _card_table(overdue[[
+            "task_id", "title", "assignee", "department", "priority",
+            "status", "due_date", "overdue_days", "sla_delay_pct", "blocker",
+        ]])
+
+
 def render_bottlenecks(manager: TaskManager, config: Config) -> None:
     live_tasks = manager.tasks
     section_title("Department bottleneck ranking")
@@ -805,6 +844,8 @@ def main() -> None:
         render_sla(manager, config)
     elif page == "approvals":
         render_approvals(manager, config)
+    elif page == "calendar":
+        render_calendar(manager, config)
     elif page == "bottlenecks":
         render_bottlenecks(manager, config)
     elif page == "reports":
