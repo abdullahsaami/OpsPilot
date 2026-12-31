@@ -17,6 +17,7 @@ Launch locally with::
 
 from __future__ import annotations
 
+import html as html_lib
 from datetime import date
 from pathlib import Path
 
@@ -67,6 +68,7 @@ PAGE_LABELS = [
     "05 Bottlenecks",
     "06 Reports",
     "07 Simulation",
+    "08 Approvals",
 ]
 PAGE_BY_LABEL = {
     "01 Dashboard": "dashboard",
@@ -76,6 +78,7 @@ PAGE_BY_LABEL = {
     "05 Bottlenecks": "bottlenecks",
     "06 Reports": "reports",
     "07 Simulation": "simulation",
+    "08 Approvals": "approvals",
 }
 
 
@@ -513,6 +516,48 @@ def render_sla(manager: TaskManager, config: Config) -> None:
     _card_table(alerts)
 
 
+def render_approvals(manager: TaskManager, config: Config) -> None:
+    live_tasks = manager.tasks
+    review = live_tasks[live_tasks["status"] == "In Review"].sort_values(
+        ["sla_delay_pct", "due_date"], ascending=[False, True]
+    )
+    kpi_row([
+        {"label": "Awaiting review", "value": len(review)},
+        {"label": "Overdue in review", "value": int(review["is_overdue"].sum()) if len(review) else 0},
+        {"label": "Critical or high", "value": int(review["priority"].isin(["Critical", "High"]).sum()) if len(review) else 0},
+        {"label": "Avg SLA delay", "value": f"{float(review['sla_delay_pct'].mean()):.0f}%" if len(review) else "0%"},
+    ])
+    section_title("Review queue")
+    if review.empty:
+        st.info("Nothing is waiting in review right now.")
+        return
+    _card_table(review[[
+        "task_id", "title", "assignee", "department", "priority",
+        "due_date", "sla_delay_pct", "blocker",
+    ]])
+
+    section_title("Review actions")
+    for _, task in review.iterrows():
+        with st.container(border=True):
+            st.markdown(
+                f"<b>{html_lib.escape(str(task['title']))}</b> · {html_lib.escape(str(task['task_id']))}<br>"
+                f"<span style='color:#756C5D;font-size:.85rem'>"
+                f"{html_lib.escape(str(task['assignee']))} · {html_lib.escape(str(task['department']))} · "
+                f"Priority {html_lib.escape(str(task['priority']))} · Due {str(task['due_date'])[:10]} · "
+                f"SLA delay {float(task['sla_delay_pct']):g}%</span>",
+                unsafe_allow_html=True,
+            )
+            c1, c2 = st.columns(2, gap="small")
+            with c1:
+                if st.button("Approve", type="primary", width="stretch", key=f"approve_{task['task_id']}"):
+                    manager.tasks = manager.update_status(str(task["task_id"]), "Done")
+                    st.rerun()
+            with c2:
+                if st.button("Return to progress", width="stretch", key=f"return_{task['task_id']}"):
+                    manager.tasks = manager.update_status(str(task["task_id"]), "In Progress")
+                    st.rerun()
+
+
 def render_bottlenecks(manager: TaskManager, config: Config) -> None:
     live_tasks = manager.tasks
     section_title("Department bottleneck ranking")
@@ -758,6 +803,8 @@ def main() -> None:
         render_workforce(manager, employees, config)
     elif page == "sla":
         render_sla(manager, config)
+    elif page == "approvals":
+        render_approvals(manager, config)
     elif page == "bottlenecks":
         render_bottlenecks(manager, config)
     elif page == "reports":
