@@ -1,9 +1,10 @@
 """OpsVeyor visual design system for the Streamlit dashboard.
 
-Design language: enterprise-light, inspired by Google / Microsoft / Apple
-operations consoles - neutral surfaces, a single confident blue, tight type,
-12px radii, hairline borders and almost no shadow. No gradients, no glow,
-no emoji. All colour is defined here so the UI stays consistent.
+Design language: "Operations Ledger" - warm paper surfaces, warm ink,
+hairline rules, tabular figures and one signal vermilion reserved for items
+that need action. Card-critical styling is also applied inline by the
+component helpers below, because deployed Streamlit environments may strip
+injected <style> blocks; the layout must remain card-based everywhere.
 """
 
 from __future__ import annotations
@@ -31,14 +32,15 @@ SEVERITY_COLOR = {
     "Info": ACCENT,
 }
 
-# Soft tinted pill backgrounds with darker text (Linear/Stripe-style status).
+# Warm, quiet status pills. Critical/High use the vermilion family; the rest
+# stay in stone/ochre so color still carries meaning without looking garish.
 SEVERITY_TINT = {
-    "Critical": ("#ffebe9", "#cf222e"),
-    "High": ("#ffebe9", "#cf222e"),
-    "Action": ("#ddf4ff", "#0969da"),
-    "Medium": ("#fff8c5", "#9a6700"),
-    "Low": ("#eef1f4", "#59636e"),
-    "Info": ("#ddf4ff", "#0969da"),
+    "Critical": ("#F9E9E2", "#9E2F1B"),
+    "High": ("#F9E9E2", "#9E2F1B"),
+    "Action": ("#EFE9DC", "#2A251D"),
+    "Medium": ("#F4EDD7", "#7A5C14"),
+    "Low": ("#EFE9DC", "#756C5D"),
+    "Info": ("#EFE9DC", "#2A251D"),
 }
 
 CSS = """
@@ -118,12 +120,13 @@ h1, h2, h3 { letter-spacing: -0.02em; color: var(--ov-ink); }
 /* ---------- Responsive: phones ---------- */
 @media (max-width: 720px) {
   .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1.4rem; }
-  .ov-kpi-grid { grid-template-columns: minmax(0,1fr); gap: 11px; }
-  .ov-kpi-value { font-size: 1.5rem; }
+  /* KPI cards stay two-across on phones; they never collapse to plain lines. */
+  .ov-kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 11px; }
+  .ov-kpi-value { font-size: 1.45rem; }
   .ov-page-title { font-size: 1.6rem !important; }
   .ov-hero { padding: 22px 18px; }
   .ov-hero h2 { font-size: 1.28rem; }
-  /* Stack every Streamlit column row vertically so nothing is squeezed */
+  /* Form/filter column groups stack full-width inside their cards. */
   [data-testid="stHorizontalBlock"] {
     flex-direction: column !important;
     gap: 0.9rem !important;
@@ -133,11 +136,7 @@ h1, h2, h3 { letter-spacing: -0.02em; color: var(--ov-ink); }
     flex: 1 1 100% !important;
     min-width: 0 !important;
   }
-  /* Tabs scroll horizontally as compact pills instead of wrapping/overlapping */
-  .stTabs [data-baseweb="tab-list"] { gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  .stTabs [data-baseweb="tab-list"]::-webkit-scrollbar { display: none; }
-  .stTabs [data-baseweb="tab"] { padding: 0 12px; font-size: .84rem; white-space: nowrap; }
-  .ov-chip { width: 100%; justify-content: center; }
+  .ov-chip { max-width: 100%; overflow-wrap: anywhere; }
 }
 .ov-kpi { background: var(--ov-surface); border:1px solid var(--ov-border); border-radius: var(--ov-radius);
   padding: 16px 18px 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04); min-width:0; }
@@ -167,16 +166,16 @@ h1, h2, h3 { letter-spacing: -0.02em; color: var(--ov-ink); }
 div[data-testid="stDataFrame"] { border: 1px solid var(--ov-border); border-radius: 12px; overflow: hidden; }
 .stDataFrame [data-testid="stDataFrameResizable"] { border-radius: 12px; }
 
-/* Tabs - enterprise underline style */
-.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid var(--ov-border); }
-.stTabs [data-baseweb="tab"] {
-  height: 46px; padding: 0 16px; font-size: .9rem; font-weight: 600; color: var(--ov-muted);
-  border-radius: 10px 10px 0 0; background: transparent;
+/* Section navigation: native pill buttons (key="page" in dashboard.py).
+   Enhancement only - the native pills already look correct without this CSS. */
+.st-key-page [data-testid="stButtonGroup"] { width: 100% !important; }
+.st-key-page button[aria-checked] {
+  min-height: 44px; border-radius: 999px !important; padding: 8px 16px !important;
+  font-weight: 600;
 }
-.stTabs [data-baseweb="tab"]:hover { color: var(--ov-ink); background: var(--ov-muted-bg); }
-.stTabs [aria-selected="true"] { color: var(--ov-accent) !important; }
-.stTabs [data-baseweb="tab-highlight"] { background-color: var(--ov-accent); height: 3px; border-radius: 3px; }
-.stTabs [data-baseweb="tab-border"] { display: none; }
+.st-key-page button[aria-checked="true"] {
+  background: var(--ov-accent) !important; border-color: var(--ov-accent) !important; color: #ffffff !important;
+}
 
 /* Buttons */
 .stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
@@ -187,7 +186,7 @@ div[data-testid="stDataFrame"] { border: 1px solid var(--ov-border); border-radi
   background: var(--ov-accent); border-color: var(--ov-accent);
 }
 .stButton > button[kind="primary"]:hover, .stFormSubmitButton > button[kind="primary"]:hover {
-  background: #0860c4; border-color: #0860c4;
+  background: #9E2F1B; border-color: #9E2F1B;
 }
 
 /* Inputs */
@@ -225,34 +224,78 @@ def inject_theme() -> None:
 
 
 def page_header(title: str, subtitle: str, chip_text: str, chip_tone: str = "accent") -> None:
+    # Inline styles are deliberate: deployed Streamlit may strip injected <style>
+    # blocks, but inline card/layout styles survive and keep the design permanent.
     dot = {"accent": ACCENT, "green": SUCCESS, "amber": WARNING}.get(chip_tone, ACCENT)
     st.markdown(
-        f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap">'
-        f'<div><h1 class="ov-page-title">{html_lib.escape(title)}</h1>'
-        f'<p class="ov-page-sub">{html_lib.escape(subtitle)}</p></div>'
-        f'<span class="ov-chip"><span class="ov-dot" style="background:{dot}"></span>{html_lib.escape(chip_text)}</span>'
-        f"</div>",
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;'
+        'gap:16px;flex-wrap:wrap;width:100%;box-sizing:border-box">'
+        '<div style="min-width:0;flex:1 1 320px">'
+        f'<h1 style="margin:0;font-size:clamp(1.65rem,3.4vw,2.15rem);font-weight:650;'
+        f'letter-spacing:-0.03em;line-height:1.15;color:{INK}">{html_lib.escape(title)}</h1>'
+        f'<p style="color:{MUTED};font-size:0.98rem;margin:0.4rem 0 0;overflow-wrap:anywhere">'
+        f"{html_lib.escape(subtitle)}</p></div>"
+        f'<span style="display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;'
+        f'color:{MUTED};background:{SURFACE};border:1px solid {BORDER};padding:6px 12px;'
+        f'border-radius:999px;max-width:100%;overflow-wrap:anywhere">'
+        f'<span style="width:8px;height:8px;border-radius:50%;background:{dot};flex:none"></span>'
+        f"{html_lib.escape(chip_text)}</span>"
+        "</div>",
         unsafe_allow_html=True,
     )
 
 
 def section_title(text: str) -> None:
-    st.markdown(f'<div class="ov-section-title">{html_lib.escape(text)}</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div style="display:flex;align-items:center;gap:10px;margin:22px 0 12px;width:100%;box-sizing:border-box">'
+        f'<span style="width:4px;height:20px;border-radius:3px;background:{ACCENT};flex:none"></span>'
+        f'<span style="font-size:1.06rem;font-weight:650;color:{INK};letter-spacing:-0.01em;'
+        f'line-height:1.3">{html_lib.escape(text)}</span></div>',
+        unsafe_allow_html=True,
+    )
 
 
 def kpi_row(cards: list[dict]) -> None:
-    """cards: [{label, value, sub, tone}] tone in {'', 'good','bad','warn'}."""
+    """Render KPI cards in a self-sizing grid.
+
+    The grid uses auto-fit with a 148px minimum track, so it is four-across on
+    desktop, three-across on tablets and two-across on phones (one-across only
+    on extremely narrow viewports). All critical styles are inline so the card
+    layout survives environments that strip injected <style> blocks.
+    """
+    card_style = (
+        f"background:{SURFACE};border:1px solid {BORDER};border-radius:14px;"
+        "padding:16px 16px 14px;box-shadow:0 1px 2px rgba(42,37,29,.05);"
+        "min-width:0;overflow-wrap:anywhere;box-sizing:border-box"
+    )
+    label_style = (
+        f"font-size:.8rem;font-weight:600;color:{MUTED};line-height:1.3;"
+        "min-height:2.05em;display:flex;align-items:flex-start"
+    )
+    value_style = (
+        f"font-size:clamp(1.35rem,2.4vw,1.72rem);font-weight:650;letter-spacing:-0.03em;"
+        f"color:{INK};font-variant-numeric:tabular-nums;line-height:1.08"
+    )
+    sub_style = f"font-size:.78rem;color:{MUTED};margin-top:7px;line-height:1.4"
     items = []
     for c in cards:
-        tone = f" is-{c.get('tone', '')}" if c.get("tone") else ""
-        sub = f'<div class="ov-kpi-sub">{html_lib.escape(str(c["sub"]))}</div>' if c.get("sub") else ""
+        sub = (
+            f'<div style="{sub_style}">{html_lib.escape(str(c["sub"]))}</div>'
+            if c.get("sub") else ""
+        )
         items.append(
-            '<div class="ov-kpi">'
-            f'<div class="ov-kpi-label">{html_lib.escape(str(c["label"]))}</div>'
-            f'<div class="ov-kpi-value{tone}">{html_lib.escape(str(c["value"]))}</div>'
+            f'<div class="ov-kpi" style="{card_style}">'
+            f'<div class="ov-kpi-label" style="{label_style}">{html_lib.escape(str(c["label"]))}</div>'
+            f'<div class="ov-kpi-value" style="{value_style}">{html_lib.escape(str(c["value"]))}</div>'
             f"{sub}</div>"
         )
-    st.markdown(f'<div class="ov-kpi-grid">{"".join(items)}</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="ov-kpi-grid" style="display:grid;'
+        "grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));"
+        'gap:14px;width:100%;box-sizing:border-box;margin:6px 0 4px">'
+        f'{"".join(items)}</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def observation_cards(observations) -> None:
@@ -260,17 +303,25 @@ def observation_cards(observations) -> None:
         st.info("No thresholds breached under the current configuration.")
         return
     for _, row in observations.iterrows():
-        bg, fg = SEVERITY_TINT.get(str(row["severity"]), ("#eef1f4", MUTED))
+        bg, fg = SEVERITY_TINT.get(str(row["severity"]), ("#EFE9DC", MUTED))
         st.markdown(
-            '<div class="ov-obs">'
-            '<div class="ov-obs-head">'
-            f'<span class="ov-badge" style="background:{bg};color:{fg}">{html_lib.escape(str(row["severity"]))}</span>'
-            f'<span class="ov-obs-title">{html_lib.escape(str(row["title"]))}</span>'
-            f'<span class="ov-rule">{html_lib.escape(str(row["rule_id"]))}</span>'
+            f'<div class="ov-obs" style="background:{SURFACE};border:1px solid {BORDER};'
+            'border-radius:12px;padding:14px 16px;margin:10px 0;'
+            'box-shadow:0 1px 2px rgba(42,37,29,.05);width:100%;box-sizing:border-box;overflow-wrap:anywhere">'
+            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px">'
+            f'<span style="font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;'
+            f'padding:4px 10px;border-radius:999px;background:{bg};color:{fg}">{html_lib.escape(str(row["severity"]))}</span>'
+            f'<span style="font-weight:650;font-size:.97rem;color:{INK}">{html_lib.escape(str(row["title"]))}</span>'
+            f'<span style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;'
+            f'color:{MUTED};background:{SURFACE_MUTED};border:1px solid {BORDER};padding:2px 7px;'
+            f'border-radius:6px">{html_lib.escape(str(row["rule_id"]))}</span>'
             "</div>"
-            f'<p><b>Evidence:</b> {html_lib.escape(str(row["evidence"]))}</p>'
-            f'<p><b>Recommended action:</b> {html_lib.escape(str(row["recommendation"]))}</p>'
-            f'<div class="ov-meta">Impacted: {html_lib.escape(str(row["impacted_entities"]))} · '
+            f'<p style="margin:5px 0;font-size:.885rem;line-height:1.55;color:#3D372C">'
+            f'<b>Evidence:</b> {html_lib.escape(str(row["evidence"]))}</p>'
+            f'<p style="margin:5px 0;font-size:.885rem;line-height:1.55;color:#3D372C">'
+            f'<b>Recommended action:</b> {html_lib.escape(str(row["recommendation"]))}</p>'
+            f'<div style="color:{MUTED};font-size:.78rem;margin-top:8px">'
+            f'Impacted: {html_lib.escape(str(row["impacted_entities"]))} · '
             f'Source: {html_lib.escape(str(row["source_module"]))}</div>'
             "</div>",
             unsafe_allow_html=True,
@@ -278,22 +329,38 @@ def observation_cards(observations) -> None:
 
 
 def welcome_panel() -> None:
+    step_card = (
+        f"background:{SURFACE};border:1px solid {BORDER};border-radius:14px;"
+        "padding:16px 18px;min-width:0;box-sizing:border-box"
+    )
+
+    def step(num: str, title: str, text: str) -> str:
+        return (
+            f'<div class="ov-step" style="{step_card}">'
+            f'<div style="width:26px;height:26px;border-radius:8px;background:{ACCENT};color:#fff;'
+            f'font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;'
+            f'margin-bottom:10px">{num}</div>'
+            f'<b style="display:block;margin-bottom:4px;font-size:.92rem;color:{INK}">{title}</b>'
+            f'<span style="color:{MUTED};font-size:.83rem;line-height:1.5;display:block">{text}</span></div>'
+        )
+
     st.markdown(
-        """
-        <div class="ov-hero">
-          <h2>Turn a task export into an operations control room</h2>
-          <p>Upload the task list your team already keeps in Google Sheets, Excel, Asana or Jira.
-          OpsVeyor maps the columns automatically, calculates SLA, workload and bottlenecks,
-          and gives you a management report in seconds.</p>
-          <div class="ov-steps">
-            <div class="ov-step"><div class="ov-step-num">1</div><b>Export your tasks</b>
-              <span>Download a CSV or Excel file from your tracker, or start from the OpsVeyor template.</span></div>
-            <div class="ov-step"><div class="ov-step-num">2</div><b>Upload and map columns</b>
-              <span>Drop the file in the sidebar. Common column names are matched automatically.</span></div>
-            <div class="ov-step"><div class="ov-step-num">3</div><b>Run the operation</b>
-              <span>Review the dashboard, alerts, workload and what-if scenarios, then export the report.</span></div>
-          </div>
-        </div>
-        """,
+        f'<div class="ov-hero" style="border:1px solid {BORDER};border-radius:18px;'
+        f'padding:30px 32px;background:#FFFFFF;margin:8px 0 18px;width:100%;box-sizing:border-box">'
+        f'<h2 style="margin:0 0 8px;font-size:clamp(1.3rem,2.6vw,1.55rem);letter-spacing:-0.025em;color:{INK}">'
+        "Turn a task export into an operations control room</h2>"
+        f'<p style="color:{MUTED};font-size:.95rem;line-height:1.6;margin:6px 0">'
+        "Upload the task list your team already keeps in Google Sheets, Excel, Asana or Jira. "
+        "OpsVeyor maps the columns automatically, calculates SLA, workload and bottlenecks, "
+        "and gives you a management report in seconds.</p>"
+        '<div class="ov-steps" style="display:grid;'
+        "grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:18px\">"
+        + step("1", "Export your tasks",
+               "Download a CSV or Excel file from your tracker, or start from the OpsVeyor template.")
+        + step("2", "Upload and map columns",
+               "Drop the file in the sidebar. Common column names are matched automatically.")
+        + step("3", "Run the operation",
+               "Review the dashboard, alerts, workload and what-if scenarios, then export the report.")
+        + "</div></div>",
         unsafe_allow_html=True,
     )
