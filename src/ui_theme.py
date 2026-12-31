@@ -231,12 +231,35 @@ section[data-testid="stSidebar"] .stRadio label { font-weight: 600; }
 
 
 def inject_theme() -> None:
-    # st.html preserves <style> rules across reloads/deploys where markdown
-    # style blocks can be stripped; fall back to markdown on older versions.
+    # Layered on purpose:
+    # 1) st.html carries the <style> block in most environments.
+    # 2) A tiny same-origin component script injects the same rules into the
+    #    parent document head. Streamlit Cloud embeds the app in an iframe and
+    #    strips app <style> nodes, which would otherwise cap the workspace at
+    #    the centered 736px width on large monitors. Inline card styles in the
+    #    component helpers remain the final fallback for card chrome.
     if hasattr(st, "html"):
         st.html(CSS)
     else:
         st.markdown(CSS, unsafe_allow_html=True)
+    try:
+        import streamlit.components.v1 as components
+
+        inner_css = CSS.split("<style>", 1)[1].rsplit("</style>", 1)[0]
+        js_css = (
+            inner_css.replace("\\", "\\\\")
+            .replace("`", "\\`")
+            .replace("${", "\\${}")
+        )
+        components.html(
+            "<script>(function(){try{var d=window.parent.document;"
+            "if(!d.getElementById('ov-theme')){var s=d.createElement('style');"
+            "s.id='ov-theme';s.textContent=`" + js_css + "`;"
+            "d.head.appendChild(s);}}catch(e){}})();</script>",
+            height=1,
+        )
+    except Exception:  # noqa: BLE001 - enhancement only; inline styles still apply
+        pass
 
 
 def page_header(title: str, subtitle: str, chip_text: str, chip_tone: str = "accent") -> None:
