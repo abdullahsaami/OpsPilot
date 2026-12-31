@@ -63,15 +63,25 @@ html, body, [class*="css"] {
 footer { visibility: hidden; }
 header[data-testid="stHeader"] { background: transparent; }
 
-/* Layout rhythm */
+/* Layout rhythm - full-bleed workspace like Sheets/Excel: no side margins. */
 html, body { overflow-x: hidden; }
-.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: none; min-width: 0;
-  padding-left: clamp(16px, 2vw, 36px); padding-right: clamp(16px, 2vw, 36px); }
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  max-width: none !important;
+  padding-top: 1.25rem !important;
+  padding-bottom: 3rem !important;
+  padding-left: clamp(14px, 1.6vw, 28px) !important;
+  padding-right: clamp(14px, 1.6vw, 28px) !important;
+  min-width: 0;
+}
 [data-testid="stMainBlockContainer"], [data-testid="stMain"] { min-width: 0; }
 section[data-testid="stSidebar"] {
   border-right: 1px solid var(--ov-border);
   background: var(--ov-muted-bg);
+  min-width: 248px !important;
+  max-width: 300px !important;
 }
+section[data-testid="stSidebar"] > div:first-child { width: 264px !important; }
 section[data-testid="stSidebar"] .block-container { padding-top: 1.6rem; }
 
 /* Every media element scales inside its card - nothing overflows */
@@ -221,7 +231,12 @@ section[data-testid="stSidebar"] .stRadio label { font-weight: 600; }
 
 
 def inject_theme() -> None:
-    st.markdown(CSS, unsafe_allow_html=True)
+    # st.html preserves <style> rules across reloads/deploys where markdown
+    # style blocks can be stripped; fall back to markdown on older versions.
+    if hasattr(st, "html"):
+        st.html(CSS)
+    else:
+        st.markdown(CSS, unsafe_allow_html=True)
 
 
 def page_header(title: str, subtitle: str, chip_text: str, chip_tone: str = "accent") -> None:
