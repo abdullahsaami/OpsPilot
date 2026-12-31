@@ -26,7 +26,7 @@ import streamlit as st
 from src.bottlenecks import detect_department_bottlenecks, detect_task_type_delays, flow_efficiency
 from src.charts import bottleneck_figure, escalation_figure, workload_figure
 from src.config import Config
-from src.data import load_employees, load_tasks
+from src.data import TASK_COLUMNS, VALID_PRIORITIES, VALID_STATUSES, load_employees, load_tasks
 from src.ingest import (
     build_canonical_tasks,
     employees_from_tasks,
@@ -77,6 +77,25 @@ PAGE_BY_LABEL = {
     "06 Reports": "reports",
     "07 Simulation": "simulation",
 }
+
+
+class _BytesUpload:
+    """Minimal uploaded-file stand-in rebuilt from session bytes (Focus mode)."""
+
+    def __init__(self, name: str, data: bytes):
+        self.name = name
+        self._data = data
+
+    def getvalue(self) -> bytes:
+        return self._data
+
+
+def _stored_upload(name_key: str, data_key: str) -> _BytesUpload | None:
+    name = st.session_state.get(name_key)
+    data = st.session_state.get(data_key)
+    if name and data:
+        return _BytesUpload(str(name), bytes(data))
+    return None
 
 
 # --------------------------------------------------------------------------- data
@@ -146,6 +165,58 @@ def _card_chart(figure) -> None:
         st.pyplot(figure, width="stretch")
 
 
+def _merge_task_edits(base: pd.DataFrame, edited: pd.DataFrame, drop_missing: bool) -> pd.DataFrame:
+    """Merge spreadsheet edits back onto the full task register safely."""
+    from src.data import TASK_COLUMNS
+
+    merged: dict[str, dict] = {}
+    for _, row in base[TASK_COLUMNS].iterrows():
+        merged[str(row["task_id"])] = row.to_dict()
+
+    def _blank(value) -> bool:
+        if value is None:
+            return True
+        try:
+            if pd.isna(value):
+                return True
+        except (TypeError, ValueError):
+            pass
+        return str(value).strip() == ""
+
+    numeric_ids = []
+    for task_id in merged:
+        digits = "".join(ch for ch in str(task_id) if ch.isdigit())
+        if digits:
+            numeric_ids.append(int(digits))
+    next_num = (max(numeric_ids) + 1) if numeric_ids else 1
+
+    edited_ids: set[str] = set()
+    for _, row in edited.iterrows():
+        record = {col: row.get(col, "") for col in TASK_COLUMNS}
+        task_id = record.get("task_id")
+        if _blank(task_id):
+            task_id = f"T-{next_num}"
+            next_num += 1
+        task_id = str(task_id).strip()
+        record["task_id"] = task_id
+        for col in ("project", "department", "task_type", "assignee"):
+            if _blank(record.get(col)):
+                record[col] = "General" if col != "assignee" else "Unassigned"
+        if _blank(record.get("title")):
+            record["title"] = "Imported task"
+        if _blank(record.get("status")):
+            record["status"] = "In Progress"
+        if _blank(record.get("priority")):
+            record["priority"] = "Medium"
+        merged[task_id] = record
+        edited_ids.add(task_id)
+
+    if drop_missing:
+        for task_id in [key for key in merged if key not in edited_ids]:
+            del merged[task_id]
+    return pd.DataFrame(list(merged.values()), columns=TASK_COLUMNS)
+
+
 def _section_navigation() -> str:
     """Render the seven section buttons; selection persists in the URL."""
     with st.container(border=True):
@@ -162,6 +233,72 @@ def _section_navigation() -> str:
             label_visibility="collapsed",
         )
     return PAGE_BY_LABEL.get(chosen or PAGE_LABELS[0], "dashboard")
+
+
+def _start_gate() -> None:
+    """First-open choice screen: explore the demo or upload real work."""
+    page_header(
+        "OpsVeyor Operations Console",
+        "Choose how to start. Explore the SADA demo company, or upload your own task export.",
+        "Start", "accent",
+    )
+    left, right = st.columns(2, gap="large")
+    with left:
+        with st.container(border=True):
+            st.markdown(
+                '<div style="font-family:Georgia,serif;font-size:1.25rem;font-weight:650;'
+                'color:#2A251D;margin-bottom:6px">Explore the demo company</div>'
+                '<div style="color:#756C5D;font-size:.92rem;line-height:1.55">'
+                "SADA is a fictional 20-person services business with 189 tasks, "
+                "14 overdue items, an overloaded Support lead and a clear department "
+                "bottleneck. Perfect for a two-minute tour.</div>",
+                unsafe_allow_html=True,
+            )
+            if st.button("Explore demo company", type="primary", width="stretch", key="choose_demo"):
+                st.session_state["source_choice"] = "Demo company"
+                st.session_state["entered"] = True
+                st.rerun()
+    with right:
+        with st.container(border=True):
+            st.markdown(
+                '<div style="font-family:Georgia,serif;font-size:1.25rem;font-weight:650;'
+                'color:#2A251D;margin-bottom:6px">Upload my file</div>'
+                '<div style="color:#756C5D;font-size:.92rem;line-height:1.55">'
+                "Drop a CSV or Excel export from Google Sheets, Excel, Asana, Jira or "
+                "Trello. Columns are mapped automatically and the roster is inferred "
+                "when you do not upload one.</div>",
+                unsafe_allow_html=True,
+            )
+            if st.button("Upload my file", width="stretch", key="choose_upload"):
+                st.session_state["source_choice"] = "Upload my file"
+                st.session_state["entered"] = True
+                st.rerun()
+            st.download_button(
+                "Download CSV template", template_csv(),
+                file_name="OpsVeyor Task Template.csv", width="stretch",
+            )
+    st.caption("Files are processed in your browser session and are not stored by the app.")
+
+
+def _toolbar() -> None:
+    """Slim top ribbon: full-screen focus toggle and view reset.
+
+    Full screen here is a reliable native focus mode: it hides the sidebar and
+    expands the card workspace to the full browser width on every device,
+    without depending on embedded-script fullscreen permissions.
+    """
+    with st.container(border=True):
+        c1, c2 = st.columns([1.2, 1.2], gap="small")
+        focus = bool(st.session_state.get("focus_mode"))
+        with c1:
+            if st.button("Exit full screen" if focus else "Full screen", width="stretch", key="toggle_focus"):
+                st.session_state["focus_mode"] = not focus
+                st.rerun()
+        with c2:
+            if st.button("Reset view", width="stretch", key="reset_view"):
+                st.query_params.clear()
+                st.session_state["page"] = PAGE_LABELS[0]
+                st.rerun()
 
 
 # --------------------------------------------------------------------------- sections
@@ -194,7 +331,7 @@ def render_dashboard(manager: TaskManager, employees: pd.DataFrame, config: Conf
     _card_table(dept)
 
 
-def render_tasks(manager: TaskManager, employees: pd.DataFrame) -> None:
+def render_tasks(manager: TaskManager, employees: pd.DataFrame, config: Config) -> None:
     live_tasks = manager.tasks
     section_title("Task register")
     with st.container(border=True):
@@ -208,10 +345,88 @@ def render_tasks(manager: TaskManager, employees: pd.DataFrame) -> None:
         view = view[view["department"].isin(dept_filter)]
     if status_filter:
         view = view[view["status"].isin(status_filter)]
-    _card_table(view[[
-        "task_id", "title", "department", "task_type", "assignee", "priority",
-        "status", "due_date", "sla_hours", "is_overdue", "sla_delay_pct", "blocker",
-    ]])
+    section_title("Edit tasks — spreadsheet view")
+    editor_source = view[TASK_COLUMNS].copy()
+    for col in ("created_date", "started_date", "due_date", "completed_date"):
+        editor_source[col] = pd.to_datetime(editor_source[col], errors="coerce").map(
+            lambda v: None if pd.isna(v) else pd.Timestamp(v).date()
+        )
+    assignee_options = sorted(set(employees["name"]) | set(live_tasks["assignee"].dropna().unique()))
+    column_config = {
+        "task_id": st.column_config.TextColumn("Task ID", disabled=True),
+        "title": st.column_config.TextColumn("Title", width="large"),
+        "project": st.column_config.TextColumn("Project"),
+        "department": st.column_config.SelectboxColumn(
+            "Department", options=sorted(live_tasks["department"].dropna().unique()) or ["General"]),
+        "task_type": st.column_config.SelectboxColumn(
+            "Task type", options=sorted(live_tasks["task_type"].dropna().unique()) or ["General"]),
+        "assignee": st.column_config.SelectboxColumn("Assignee", options=assignee_options),
+        "priority": st.column_config.SelectboxColumn("Priority", options=list(VALID_PRIORITIES)),
+        "status": st.column_config.SelectboxColumn("Status", options=list(VALID_STATUSES)),
+        "created_date": st.column_config.DateColumn("Created", format="YYYY-MM-DD"),
+        "started_date": st.column_config.DateColumn("Started", format="YYYY-MM-DD"),
+        "due_date": st.column_config.DateColumn("Due date", format="YYYY-MM-DD"),
+        "completed_date": st.column_config.DateColumn("Completed", format="YYYY-MM-DD"),
+        "sla_hours": st.column_config.NumberColumn("SLA hours", min_value=0, step=1),
+        "estimated_hours": st.column_config.NumberColumn("Est. hours", min_value=0, step=0.5),
+        "actual_hours": st.column_config.NumberColumn("Actual hours", min_value=0, step=0.5),
+        "blocker": st.column_config.TextColumn("Blocker", width="large"),
+    }
+    drop_missing = not dept_filter and not status_filter
+    revision = int(st.session_state.get("manager_revision", 0))
+    version = int(st.session_state.get("data_version", 0))
+    with st.container(border=True):
+        edited = st.data_editor(
+            editor_source,
+            key=f"task_editor_{revision}_{version}_{dept_filter}_{status_filter}",
+            column_config=column_config,
+            hide_index=True,
+            width="stretch",
+            num_rows="dynamic",
+            height=430,
+        )
+    try:
+        merged_download = _merge_task_edits(
+            live_tasks[TASK_COLUMNS], edited, drop_missing=drop_missing)
+    except Exception:  # noqa: BLE001
+        merged_download = None
+
+    with st.container(border=True):
+        b1, b2, b3 = st.columns(3, gap="small")
+        with b1:
+            if st.button("Save edits", type="primary", width="stretch", key="save_task_edits"):
+                try:
+                    merged = _merge_task_edits(
+                        live_tasks[TASK_COLUMNS], edited, drop_missing=drop_missing)
+                    new_manager = TaskManager(merged, employees, config)
+                    next_version = int(st.session_state.get("data_version", 0)) + 1
+                    st.session_state["data_version"] = next_version
+                    st.session_state["manager"] = new_manager
+                    base_signature = st.session_state.get("manager_base_signature", "")
+                    st.session_state["manager_signature"] = f"{base_signature}|v{next_version}"
+                    st.session_state["saved_notice"] = True
+                    st.rerun()
+                except Exception as exc:  # noqa: BLE001
+                    st.error(f"Edits could not be saved: {exc}")
+        with b2:
+            st.download_button(
+                "Download edited CSV",
+                merged_download.to_csv(index=False) if merged_download is not None else "",
+                file_name="OpsVeyor Tasks Edited.csv",
+                disabled=merged_download is None,
+                width="stretch",
+                key="download_edited_tasks",
+            )
+        with b3:
+            if st.button("Reset data", width="stretch", key="reset_task_data"):
+                st.session_state["data_version"] = 0
+                st.session_state.pop("manager_signature", None)
+                st.rerun()
+    st.caption(
+        "Edit cells directly, add rows at the bottom, then Save edits. "
+        "Row deletions apply only when filters are clear. "
+        "Downloads keep your copy; session edits are not stored on the server."
+    )
 
     c1, c2 = st.columns(2, gap="large")
     with c1:
@@ -362,20 +577,73 @@ def render_simulation(manager: TaskManager, employees: pd.DataFrame, config: Con
 
 
 # --------------------------------------------------------------------------- app
-def main() -> None:
+def _entry_active() -> bool:
+    """True once the visitor picks Demo/Upload, or arrives via a ?page= deep link."""
+    if st.session_state.get("entered"):
+        return True
+    try:
+        if st.query_params.get("page"):
+            st.session_state["entered"] = True
+            return True
+    except Exception:  # noqa: BLE001
+        pass
+    return False
+
+
+def _render_sidebar(entered: bool):
+    """Render sidebar controls unless in Focus mode or before the start choice.
+
+    Uploaded bytes are mirrored into session state so Focus mode (which hides
+    the sidebar) never loses the selected file.
+    """
+    focus = bool(st.session_state.get("focus_mode"))
+    source = st.session_state.get("source_choice", "Demo company")
+    uploaded = _stored_upload("uploaded_tasks_name", "uploaded_tasks_data")
+    employees_file = _stored_upload("uploaded_roster_name", "uploaded_roster_data")
+    default_date = DEMO_DATE if source == "Demo company" else date.today()
+    stored_date = st.session_state.get(f"date_{source}", default_date)
+    if isinstance(stored_date, str):
+        try:
+            stored_date = date.fromisoformat(stored_date)
+        except ValueError:
+            stored_date = default_date
+    as_of = stored_date
+    try:
+        due_soon_days = int(st.session_state.get("due_soon_days", 2))
+    except (TypeError, ValueError):
+        due_soon_days = 2
+
+    if focus or not entered:
+        return source, uploaded, employees_file, as_of, due_soon_days
+
     with st.sidebar:
         st.markdown(
             '<div style="font-size:1.28rem;font-weight:700;letter-spacing:-0.02em;margin:2px 0 2px">OpsVeyor</div>',
             unsafe_allow_html=True,
         )
         st.caption("Operations intelligence console")
-        source = st.radio("Data source", ["Demo company", "Upload my file"], label_visibility="collapsed")
+        source = st.radio(
+            "Data source", ["Demo company", "Upload my file"],
+            key="source_choice", label_visibility="collapsed",
+        )
+        uploaded = _stored_upload("uploaded_tasks_name", "uploaded_tasks_data")
+        employees_file = _stored_upload("uploaded_roster_name", "uploaded_roster_data")
         st.divider()
+        section_title("Settings")
 
-        uploaded = employees_file = None
         if source == "Upload my file":
-            uploaded = st.file_uploader("Tasks file — CSV or Excel", type=["csv", "xlsx", "xls"])
-            employees_file = st.file_uploader("Employee roster (optional)", type=["csv", "xlsx", "xls"])
+            uploaded_widget = st.file_uploader("Tasks file — CSV or Excel", type=["csv", "xlsx", "xls"])
+            if uploaded_widget is not None:
+                st.session_state["uploaded_tasks_name"] = uploaded_widget.name
+                st.session_state["uploaded_tasks_data"] = uploaded_widget.getvalue()
+                uploaded = uploaded_widget
+            elif uploaded is not None:
+                st.caption(f"Loaded: {uploaded.name}")
+            roster_widget = st.file_uploader("Employee roster (optional)", type=["csv", "xlsx", "xls"])
+            if roster_widget is not None:
+                st.session_state["uploaded_roster_name"] = roster_widget.name
+                st.session_state["uploaded_roster_data"] = roster_widget.getvalue()
+                employees_file = roster_widget
             st.download_button(
                 "Download CSV template", template_csv(),
                 file_name="OpsVeyor Task Template.csv", width="stretch",
@@ -387,8 +655,19 @@ def main() -> None:
         as_of = st.date_input("Operations reference date", value=default_date, key=f"date_{source}")
         due_soon_days = st.number_input(
             "Due-soon warning window (days)", min_value=1, max_value=14, value=2,
+            key="due_soon_days",
         )
         st.caption("Thresholds and KPI weights live in `src/config.py`.")
+    return source, uploaded, employees_file, as_of, due_soon_days
+
+
+def main() -> None:
+    entered = _entry_active()
+    source, uploaded, employees_file, as_of, due_soon_days = _render_sidebar(entered)
+
+    if not entered:
+        _start_gate()
+        st.stop()
 
     # ---- no upload yet: onboarding screen
     if source == "Upload my file" and uploaded is None:
@@ -433,17 +712,26 @@ def main() -> None:
         source_label, "green" if source == "Demo company" else "accent",
     )
 
-    signature = f"{source_label}|{as_of}|{due_soon_days}"
+    _toolbar()
+
+    data_version = int(st.session_state.get("data_version", 0))
+    base_signature = f"{source_label}|{as_of}|{due_soon_days}"
+    signature = f"{base_signature}|v{data_version}"
+    st.session_state["manager_base_signature"] = base_signature
     if st.session_state.get("manager_signature") != signature:
         st.session_state.manager = TaskManager(raw_tasks, employees, config)
         st.session_state.manager_signature = signature
+        st.session_state["manager_revision"] = int(st.session_state.get("manager_revision", 0)) + 1
     manager: TaskManager = st.session_state.manager
+
+    if st.session_state.pop("saved_notice", False):
+        st.success("Edits saved for this session. Download the edited CSV to keep a copy.")
 
     page = _section_navigation()
     if page == "dashboard":
         render_dashboard(manager, employees, config)
     elif page == "tasks":
-        render_tasks(manager, employees)
+        render_tasks(manager, employees, config)
     elif page == "workforce":
         render_workforce(manager, employees, config)
     elif page == "sla":

@@ -65,7 +65,8 @@ header[data-testid="stHeader"] { background: transparent; }
 
 /* Layout rhythm */
 html, body { overflow-x: hidden; }
-.block-container { padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1320px; min-width: 0; }
+.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: none; min-width: 0;
+  padding-left: clamp(16px, 2vw, 36px); padding-right: clamp(16px, 2vw, 36px); }
 [data-testid="stMainBlockContainer"], [data-testid="stMain"] { min-width: 0; }
 section[data-testid="stSidebar"] {
   border-right: 1px solid var(--ov-border);
@@ -231,8 +232,9 @@ def page_header(title: str, subtitle: str, chip_text: str, chip_tone: str = "acc
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;'
         'gap:16px;flex-wrap:wrap;width:100%;box-sizing:border-box">'
         '<div style="min-width:0;flex:1 1 320px">'
-        f'<h1 style="margin:0;font-size:clamp(1.65rem,3.4vw,2.15rem);font-weight:650;'
-        f'letter-spacing:-0.03em;line-height:1.15;color:{INK}">{html_lib.escape(title)}</h1>'
+        f'<h1 style="margin:0;font-family:Georgia,\'Iowan Old Style\',\'Times New Roman\',serif;'
+        f'font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:650;'
+        f'letter-spacing:-0.02em;line-height:1.12;color:{INK}">{html_lib.escape(title)}</h1>'
         f'<p style="color:{MUTED};font-size:0.98rem;margin:0.4rem 0 0;overflow-wrap:anywhere">'
         f"{html_lib.escape(subtitle)}</p></div>"
         f'<span style="display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;'
@@ -249,7 +251,8 @@ def section_title(text: str) -> None:
     st.markdown(
         '<div style="display:flex;align-items:center;gap:10px;margin:22px 0 12px;width:100%;box-sizing:border-box">'
         f'<span style="width:4px;height:20px;border-radius:3px;background:{ACCENT};flex:none"></span>'
-        f'<span style="font-size:1.06rem;font-weight:650;color:{INK};letter-spacing:-0.01em;'
+        f'<span style="font-family:Georgia,\'Iowan Old Style\',\'Times New Roman\',serif;'
+        f'font-size:1.12rem;font-weight:650;color:{INK};letter-spacing:-0.01em;'
         f'line-height:1.3">{html_lib.escape(text)}</span></div>',
         unsafe_allow_html=True,
     )
@@ -347,7 +350,8 @@ def welcome_panel() -> None:
     st.markdown(
         f'<div class="ov-hero" style="border:1px solid {BORDER};border-radius:18px;'
         f'padding:30px 32px;background:#FFFFFF;margin:8px 0 18px;width:100%;box-sizing:border-box">'
-        f'<h2 style="margin:0 0 8px;font-size:clamp(1.3rem,2.6vw,1.55rem);letter-spacing:-0.025em;color:{INK}">'
+        f'<h2 style="margin:0 0 8px;font-family:Georgia,\'Iowan Old Style\',\'Times New Roman\',serif;'
+        f'font-size:clamp(1.3rem,2.6vw,1.6rem);letter-spacing:-0.02em;color:{INK}">'
         "Turn a task export into an operations control room</h2>"
         f'<p style="color:{MUTED};font-size:.95rem;line-height:1.6;margin:6px 0">'
         "Upload the task list your team already keeps in Google Sheets, Excel, Asana or Jira. "

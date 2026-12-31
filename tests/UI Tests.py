@@ -54,6 +54,33 @@ def test_observation_cards_carry_inline_card_styles(monkeypatch):
     assert "Critical" in html and "OBS-03" in html
 
 
+def test_task_edit_merge_assigns_ids_and_preserves_hidden_rows():
+    from src.dashboard import _merge_task_edits
+
+    base_row = {
+        "task_id": "T-1", "title": "Old title", "project": "P", "department": "Support",
+        "task_type": "Ticket", "assignee": "Saami", "priority": "High", "status": "In Progress",
+        "created_date": "2026-12-20", "started_date": "2026-12-20", "due_date": "2027-01-02",
+        "sla_hours": 72, "estimated_hours": 4, "actual_hours": "", "completed_date": "", "blocker": "",
+    }
+    hidden_row = dict(base_row, task_id="T-2", title="Hidden by filter")
+    base = pd.DataFrame([base_row, hidden_row])
+
+    edited_row = dict(base_row, title="New title")
+    added_row = dict(base_row, task_id="", title="Brand new task")
+    edited = pd.DataFrame([edited_row, added_row])
+
+    merged = _merge_task_edits(base, edited, drop_missing=False)
+    by_title = set(merged["title"])
+    assert "New title" in by_title
+    assert "Hidden by filter" in by_title  # filtered-out rows are never deleted
+    assert "Brand new task" in by_title
+    assert merged["task_id"].is_unique
+
+    pruned = _merge_task_edits(base, edited, drop_missing=True)
+    assert "Hidden by filter" not in set(pruned["title"])
+
+
 def test_dashboard_uses_persisted_button_navigation_and_card_containers():
     source = (ROOT / "src" / "dashboard.py").read_text(encoding="utf-8")
     assert "st.pills(" in source
