@@ -13,7 +13,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebooks-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=black)
 ![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Integration-34A853?style=for-the-badge&logo=google-sheets&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-21%20passing-2ECC71?style=for-the-badge&logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-29%20passing-2ECC71?style=for-the-badge&logo=pytest&logoColor=white)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-222222?style=for-the-badge&logo=mit&logoColor=white)
 
@@ -129,9 +129,14 @@ Every number is calculated with an **explicit, documented formula** — no black
 <img src="docs/images/Workforce%20Tab.jpeg" alt="Workforce tab with utilization metrics and employee load table" width="880"/>
 
 ### <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> What-If Decision Simulation
-<img src="docs/images/Simulation%20Tab.jpeg" alt="Simulation tab with employee unavailable scenario" width="880"/>
+<img src="docs/images/Simulation%20Tab.jpeg" alt="Simulation section with employee unavailable scenario" width="880"/>
+
+### <img src="docs/icons/monitor.svg" width="18" height="18" align="absmiddle" alt=""/> Mobile Layout (automatic)
+<img src="docs/images/Mobile%20Dashboard.jpeg" alt="OpsVeyor dashboard on a phone with two-across KPI cards and pill navigation" width="340"/>
 
 </div>
+
+> **Responsive by design:** KPI cards auto-fit (four across on desktop, three on tablet, two on phones), every chart and table sits in a bordered card, and the seven section pill buttons are bound to the URL (`?page=…`) so refreshing on any device keeps your place and the card layout.
 
 ### <img src="docs/icons/trend-up.svg" width="18" height="18" align="absmiddle" alt=""/> Analytics Charts (auto-generated)
 
@@ -181,7 +186,7 @@ Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **eviden
 | ![Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-4285F4?logo=googleapps&logoColor=white) | Time-driven + on-edit alert automation |
 | ![ReportLab](https://img.shields.io/badge/ReportLab-PDF-CC2222?logo=adobeacrobatreader&logoColor=white) | Executive PDF brief |
 | ![OpenPyXL](https://img.shields.io/badge/OpenPyXL-Excel-217346?logo=microsoft-excel&logoColor=white) | Multi-sheet Excel workbook |
-| ![pytest](https://img.shields.io/badge/pytest-2E9E4B?logo=pytest&logoColor=white) | 21 unit + workflow tests |
+| ![pytest](https://img.shields.io/badge/pytest-2E9E4B?logo=pytest&logoColor=white) | 29 unit + workflow + UI tests |
 | ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white) | Validate → test → report on every push |
 
 ---
@@ -282,7 +287,7 @@ python -m src.cli validate
 python -m pytest
 ```
 
-You should see `Validation passed: 189 tasks, 20 employees` and **21 passed**.
+You should see `Validation passed: 189 tasks, 20 employees` and **29 passed**.
 
 **5. Generate the full report bundle:**
 
@@ -527,8 +532,11 @@ OpsVeyor/
 │   ├── simulation.py             # what-if engine
 │   ├── reporting.py              # all export formats
 │   ├── sheets.py                 # Google Sheets adapter
+│   ├── ingest.py                 # CSV/Excel upload + column mapping
+│   ├── ui_theme.py               # Operations Ledger design system
+│   ├── charts.py                 # dashboard figures
 │   ├── cli.py                    # command-line interface
-│   └── dashboard.py              # Streamlit app
+│   └── dashboard.py              # Streamlit card console
 ├── data/
 │   ├── Sample Data.csv           # 189 tasks
 │   ├── Employees.csv             # 20 employees
@@ -539,15 +547,22 @@ OpsVeyor/
 ├── tests/
 │   ├── conftest.py
 │   ├── Core Tests.py
-│   └── Workflow Tests.py
+│   ├── Workflow Tests.py
+│   ├── Ingest Tests.py
+│   └── UI Tests.py
 ├── docs/
 │   ├── Metrics Dictionary.md     # every formula explained
 │   ├── Architecture.md
 │   ├── User Guide.md
 │   ├── Deployment.md
+│   ├── Production Deployment.md  # publish + office workflow + video script
+│   ├── LinkedIn Update Kit.md
 │   ├── Interview Guide.md
+│   ├── icons/                    # black-and-white SVG icon set
 │   └── images/                   # README screenshots
 ├── .github/workflows/ci.yml
+├── .streamlit/config.toml        # hosted theme (warm ledger)
+├── streamlit_app.py              # Streamlit Cloud entry point
 ├── pyproject.toml
 ├── requirements.txt
 ├── README.md
@@ -564,11 +579,11 @@ python -m pytest
 ```
 
 ```
-.....................   [100%]
-21 passed
+.............................   [100%]
+29 passed
 ```
 
-Tests cover: validation rules, exact KPI formulas on hand-built datasets, escalation thresholds, bottleneck scoring, redistribution constraints, all four simulations, report/PDF/Excel generation and Sheets helpers. CI runs the same checks on every push via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+Tests cover: validation rules, exact KPI formulas on hand-built datasets, escalation thresholds, bottleneck scoring, redistribution constraints, all four simulations, report/PDF/Excel generation, Sheets helpers, CSV/Excel upload mapping, and the permanent card layout + URL-persisted navigation. CI runs the same checks on every push via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ---
 
@@ -577,8 +592,9 @@ Tests cover: validation rules, exact KPI formulas on hand-built datasets, escala
 - <img src="docs/icons/ruler.svg" width="18" height="18" align="absmiddle" alt=""/> [Metrics Dictionary](docs/Metrics%20Dictionary.md) — the exact formula behind every number
 - <img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> [Architecture](docs/Architecture.md) — modules, data contract, deployment stages
 - <img src="docs/icons/compass.svg" width="18" height="18" align="absmiddle" alt=""/> [User Guide](docs/User%20Guide.md) — CLI, Colab, Sheets and Apps Script setup
-- <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> [Deployment](docs/Deployment.md) — Stage 3 production architecture
-- <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> [Production Deployment & Go-Live](docs/Production%20Deployment.md) — publish a free public URL, office workflow, and demo-video script (Cloud Run + PostgreSQL + RBAC)
+- <img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> [Deployment](docs/Deployment.md) — Stage 3 production architecture (Cloud Run + PostgreSQL + RBAC)
+- <img src="docs/icons/cloud.svg" width="18" height="18" align="absmiddle" alt=""/> [Production Deployment & Go-Live](docs/Production%20Deployment.md) — publish a free public URL, office workflow, refresh/reboot troubleshooting, and demo-video script
+- <img src="docs/icons/link.svg" width="18" height="18" align="absmiddle" alt=""/> [LinkedIn Update Kit](docs/LinkedIn%20Update%20Kit.md) — exact project fields, skills, featured items and announcement post
 - <img src="docs/icons/mic.svg" width="18" height="18" align="absmiddle" alt=""/> [Interview Guide](docs/Interview%20Guide.md) — how to defend every decision in an operations interview
 
 ---

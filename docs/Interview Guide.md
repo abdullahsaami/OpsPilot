@@ -13,7 +13,7 @@ decisions with evidence. Every answer below maps to a specific file and formula.
 > overdue tasks, it identifies *why* — for example, that Support has a
 > bottleneck and one employee is at 126% utilization — and recommends specific
 > skill-matched reassignments. I built it in Python with pandas, Google Sheets
-> integration, a Streamlit interface, automated PDF/Excel reports and 21 unit
+> integration, a Streamlit interface, automated PDF/Excel reports and 29 automated
 > tests."
 
 ## Questions you should be able to answer
@@ -32,7 +32,7 @@ decisions with evidence. Every answer below maps to a specific file and formula.
 | Why calendar days instead of business hours? | `docs/Metrics Dictionary.md` §1 | Deliberate, documented simplification for a portfolio dataset. Swapping in a business-day calendar is a local change in `enrich_tasks()`; all downstream modules stay the same. |
 | Why Colab + Sheets and not a production backend? | `docs/Deployment.md` | Colab is for development/demo, not a permanently running backend. Stage 3 would move scheduling to Cloud Run + PostgreSQL + SSO/RBAC while keeping the pure calculation layer. |
 | How do you handle credentials? | `src/sheets.py`, `Apps Script/Code.gs` | Environment variables / Colab Secrets / Secret Manager; no keys in the repo. |
-| How do you know the calculations are correct? | `tests/Core Tests.py`, `tests/Workflow Tests.py` | 21 pytest tests, including exact hand-verified formulas on tiny datasets and invariants on the demo company (189 tasks, 14 overdue, 1 overloaded, 1 underutilized). |
+| How do you know the calculations are correct? | `tests/Core Tests.py`, `tests/Workflow Tests.py`, `tests/Ingest Tests.py`, `tests/UI Tests.py` | 29 pytest tests, including exact hand-verified formulas on tiny datasets, invariants on the demo company (189 tasks, 14 overdue, 1 overloaded, 1 underutilized), upload mapping, and regression tests proving the card layout/navigation survive deployment. |
 
 ## Whiteboard walkthrough (5 minutes)
 

@@ -19,8 +19,14 @@ Python core  (src/)
   |-- simulation.py        4 deterministic what-if scenarios
   |-- reporting.py         Markdown / CSV / Excel / PDF / charts
   |-- sheets.py            optional Google Sheets v4 API adapter
-  |-- dashboard.py         Streamlit UI (Stage 2)
+  |-- ingest.py            CSV/Excel upload + automatic column mapping
+  |-- ui_theme.py          Operations Ledger design system (inline-critical cards)
+  |-- charts.py            compact dashboard figures
+  |-- dashboard.py         Streamlit card console (Stage 2): native bordered
+  |                        containers, auto-fit KPI grid, pill-button navigation
+  |                        bound to the URL (?page=...) so refresh keeps layout
   |-- cli.py               reproducible command-line pipeline
+  |-- streamlit_app.py     Streamlit Community Cloud entry point (repo root)
   v
 Analytics | Alerts | Reports | Recommendations
   v
@@ -42,13 +48,20 @@ GitHub (version-controlled, tested, documented portfolio repository)
 4. **Secrets never in source.** `src/sheets.py` reads credentials from
    environment variables / Colab Secrets; `Apps Script/Code.gs` contains no IDs
    or keys.
+5. **Deployment-proof cards.** Deployed Streamlit can strip injected `<style>`
+   blocks, so KPI/observation cards carry inline layout styles and every table,
+   chart and form group sits in a native bordered container. The KPI grid uses
+   `repeat(auto-fit, minmax(...))`, giving four-across on desktop, three on
+   tablet and two on phones without any media-query dependency. Section
+   navigation uses native pill buttons bound to `?page=...`, so a refresh on
+   any device restores the same section and card layout.
 
 ## Deployment stages
 
 | Stage | Implementation | Status in this repo |
 | --- | --- | --- |
 | 1 | CSV or Google Sheets + 5 Colab notebooks | Implemented (`notebooks/`, `src/sheets.py`, `Apps Script/Code.gs`) |
-| 2 | Streamlit interactive dashboard + automated workflows | Implemented (`src/dashboard.py`, `Apps Script/Code.gs`) |
+| 2 | Streamlit interactive card dashboard + upload/workflows | Implemented (`src/dashboard.py`, `src/ui_theme.py`, `src/charts.py`, `src/ingest.py`, `streamlit_app.py`, `.streamlit/config.toml`, `Apps Script/Code.gs`) |
 | 3 | Production deployment, auth/RBAC, database, scheduled jobs | Documented in `docs/Deployment.md` |
 
 **Important engineering distinction:** Colab is excellent for developing and

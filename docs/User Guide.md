@@ -16,7 +16,18 @@ python -m src.cli dashboard
 The `run` command produces 17 artifacts in `reports/`:
 `Daily Operational Report.md`, `Weekly Management Summary.md`, 9 CSV tables,
 `OpsVeyor Report.xlsx` (9 sheets), `Executive Brief.pdf`, `Snapshot.json`,
-and 3 PNG charts in `reports/charts/`.
+and 3 chart pairs (vector SVG + PNG) in `reports/charts/`.
+
+## Web console (no Python) — for managers
+
+Live app: **https://opsveyor.streamlit.app/** (or run `python -m src.cli dashboard` locally).
+
+1. In the sidebar, keep **Demo company** for the bundled SADA dataset, or choose **Upload my file**.
+2. Upload a CSV/Excel export from Google Sheets, Excel, Asana, Jira or Trello. Columns are mapped automatically; adjust them in the **Column mapping** expander only if needed. Download the **CSV template** from the sidebar to start from scratch.
+3. Optionally upload an employee roster; otherwise one is inferred from the owner column (40 h/week).
+4. Use the seven pill buttons at the top — **01 Dashboard** through **07 Simulation**. The selected section is stored in the URL (`?page=03+Workforce`), so refreshing or reopening the link on any device returns to the same card layout and section.
+5. The layout is card-based at every width: KPI cards auto-fit (desktop / tablet / phone), and every chart, table and form sits in its own bordered card. On phones the sidebar collapses to the `»` button.
+6. Export results from **06 Reports** (Markdown, CSV tables; PDF/Excel via the CLI bundle).
 
 ## Colab quick start
 

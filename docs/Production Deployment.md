@@ -41,6 +41,16 @@ If the deploy fails, open the **Manage app → Logs** panel and paste the error;
 the most common fix is confirming the main file is `streamlit_app.py` at the
 repository root.
 
+**Refresh and layout behavior.** The section pill buttons are bound to the URL
+(`?page=03+Workforce`), so refreshing or reopening a link restores the same
+section. KPI/observation cards use inline styles and every table/chart uses a
+native bordered container, so the card layout survives redeploys and phones
+(two KPI cards per row) instead of collapsing to plain stacked lines.
+
+**If the site still shows the old layout:** redeploys take 2–4 minutes after a
+push. Hard-refresh the browser (`Ctrl + Shift + R`) and wait for the warm ledger
+theme (cream sidebar). If it persists, open **Manage app → ⋮ → Reboot app**.
+
 ### Updating the live site
 
 Every `git push` to `main` automatically redeploys the app. No manual action.
@@ -59,8 +69,8 @@ containerized on Cloud Run / Render — see the architecture notes in
 3. Check the auto column mapping (only needed if a column is not recognized).
 4. Optionally upload the employee roster; otherwise OpsVeyor builds one from the
    assignee column with 40 h/week capacity and inferred skills.
-5. Review the Dashboard, SLA queue, Workforce and Bottlenecks tabs.
-6. In **Reports**, download the Markdown/CSV/Excel outputs; the PDF brief is
+5. Review the Dashboard, SLA queue, Workforce and Bottlenecks sections using the pill buttons at the top.
+6. In **06 Reports**, download the Markdown/CSV outputs; the PDF/Excel bundle is
    generated locally with `python -m src.cli run`.
 7. Use **Simulation** before proposing staffing or deadline changes.
 
