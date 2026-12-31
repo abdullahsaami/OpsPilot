@@ -715,8 +715,22 @@ def _render_sidebar(entered: bool):
     except (TypeError, ValueError):
         due_soon_days = 2
 
+    def _setting(key: str, default: float) -> float:
+        try:
+            return float(st.session_state.get(key, default))
+        except (TypeError, ValueError):
+            return float(default)
+
+    settings = {
+        "due_soon_days": due_soon_days,
+        "sla_compliance_target_pct": _setting("set_sla_target", 90.0),
+        "target_utilization_pct": _setting("set_target_util", 85.0),
+        "target_cycle_days": _setting("set_target_cycle", 5.0),
+        "bottleneck_alert_score": _setting("set_bottleneck_threshold", 35.0),
+    }
+
     if focus or not entered:
-        return source, uploaded, employees_file, as_of, due_soon_days
+        return source, uploaded, employees_file, as_of, due_soon_days, settings
 
     with st.sidebar:
         st.markdown(
@@ -761,13 +775,36 @@ def _render_sidebar(entered: bool):
             "Due-soon warning window (days)", min_value=1, max_value=14, value=2,
             key="due_soon_days",
         )
+        sla_target = st.number_input(
+            "SLA compliance target (%)", min_value=50.0, max_value=100.0, value=90.0, step=1.0,
+            key="set_sla_target",
+        )
+        target_util = st.number_input(
+            "Target utilisation (%)", min_value=50.0, max_value=100.0, value=85.0, step=1.0,
+            key="set_target_util",
+        )
+        bottleneck_threshold = st.number_input(
+            "Bottleneck alert score", min_value=0.0, max_value=100.0, value=35.0, step=1.0,
+            key="set_bottleneck_threshold",
+        )
+        target_cycle = st.number_input(
+            "Target cycle time (days)", min_value=1.0, max_value=30.0, value=5.0, step=0.5,
+            key="set_target_cycle",
+        )
+        settings = {
+            "due_soon_days": int(due_soon_days),
+            "sla_compliance_target_pct": float(sla_target),
+            "target_utilization_pct": float(target_util),
+            "target_cycle_days": float(target_cycle),
+            "bottleneck_alert_score": float(bottleneck_threshold),
+        }
         st.caption("Thresholds and KPI weights live in `src/config.py`.")
-    return source, uploaded, employees_file, as_of, due_soon_days
+    return source, uploaded, employees_file, as_of, due_soon_days, settings
 
 
 def main() -> None:
     entered = _entry_active()
-    source, uploaded, employees_file, as_of, due_soon_days = _render_sidebar(entered)
+    source, uploaded, employees_file, as_of, due_soon_days, settings = _render_sidebar(entered)
 
     if not entered:
         _start_gate()
@@ -803,7 +840,14 @@ def main() -> None:
             config, raw_tasks, employees, source_label = _upload_data(
                 uploaded, employees_file, mapping_overrides, as_of,
             )
-        config = Config(as_of=as_of, due_soon_days=int(due_soon_days))
+        config = Config(
+            as_of=as_of,
+            due_soon_days=int(settings["due_soon_days"]),
+            sla_compliance_target_pct=float(settings["sla_compliance_target_pct"]),
+            target_utilization_pct=float(settings["target_utilization_pct"]),
+            target_cycle_days=float(settings["target_cycle_days"]),
+            bottleneck_alert_score=float(settings["bottleneck_alert_score"]),
+        )
     except Exception as exc:  # noqa: BLE001
         st.error(
             "The file could not be validated against the OpsVeyor schema. "
@@ -821,7 +865,11 @@ def main() -> None:
     _toolbar()
 
     data_version = int(st.session_state.get("data_version", 0))
-    base_signature = f"{source_label}|{as_of}|{due_soon_days}"
+    base_signature = (
+        f"{source_label}|{as_of}|{settings['due_soon_days']}|"
+        f"{settings['sla_compliance_target_pct']}|{settings['target_utilization_pct']}|"
+        f"{settings['target_cycle_days']}|{settings['bottleneck_alert_score']}"
+    )
     signature = f"{base_signature}|v{data_version}"
     st.session_state["manager_base_signature"] = base_signature
     if st.session_state.get("manager_signature") != signature:
