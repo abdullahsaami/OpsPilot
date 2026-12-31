@@ -13,7 +13,7 @@ decisions with evidence. Every answer below maps to a specific file and formula.
 > overdue tasks, it identifies *why* — for example, that Support has a
 > bottleneck and one employee is at 126% utilization — and recommends specific
 > skill-matched reassignments. I built it in Python with pandas, Google Sheets
-> integration, a Streamlit interface, automated PDF/Excel reports and 29 automated
+> integration, a Streamlit interface, automated PDF/Excel reports and 30 automated
 > tests."
 
 ## Questions you should be able to answer

@@ -16,7 +16,7 @@ Repository: https://github.com/abdullahsaami/OpsVeyor
 ## 2. About section — add this paragraph
 
 ```
-I build the operational systems I want to use as a future COO. My flagship project, OpsVeyor, is an operations intelligence console that turns a normal task export (Sheets, Excel, Asana or Jira) into SLA monitoring, workforce capacity analysis, bottleneck detection, automated reports and what-if simulations. It is a real, tested Python + Streamlit application with 29 automated tests, a public live demo, and documentation written so a non-technical manager can use it.
+I build the operational systems I want to use as a future COO. My flagship project, OpsVeyor, is an operations intelligence console that turns a normal task export (Sheets, Excel, Asana or Jira) into SLA monitoring, workforce capacity analysis, bottleneck detection, automated reports and what-if simulations. It is a real, tested Python + Streamlit application with 30 automated tests, a public live demo, and documentation written so a non-technical manager can use it.
 ```
 
 ## 3. LinkedIn "Projects" section — exact fields
@@ -47,7 +47,7 @@ OpsVeyor is a working operations management system, not a dashboard mock-up. A m
 - What-if simulation for staff absence, +30% task volume, deadline changes and added capacity
 - Daily/weekly reports exported as Markdown, CSV, Excel and PDF
 
-Built with Python, Pandas, Streamlit, Matplotlib, ReportLab, openpyxl, Google Sheets/Apps Script, pytest and GitHub Actions. Includes 29 tests, a deterministic sample company (SADA, 20 employees / 5 departments / 189 tasks), five Colab notebooks, and step-by-step guides for non-technical and technical users.
+Built with Python, Pandas, Streamlit, Matplotlib, ReportLab, openpyxl, Google Sheets/Apps Script, pytest and GitHub Actions. Includes 30 tests, a deterministic sample company (SADA, 20 employees / 5 departments / 189 tasks), five Colab notebooks, and step-by-step guides for non-technical and technical users.
 
 Live demo: https://opsveyor.streamlit.app/
 Source code: https://github.com/abdullahsaami/OpsVeyor
@@ -82,7 +82,7 @@ Upload a normal task export from Google Sheets, Excel, Asana or Jira and OpsVeyo
 - what happens if volume rises 30%, someone is absent, or a deadline moves
 - a ready-to-send daily/weekly report in Markdown, Excel or PDF
 
-It started as a portfolio project for my move into operations leadership, but it is a real application: Python + Pandas + Streamlit, 29 passing tests, CI, a public live demo, and guides for non-technical and technical users. The sample data is realistic but clearly labelled as a demo (SADA, a fictional 20-person services business), because every number in an interview should be explainable.
+It started as a portfolio project for my move into operations leadership, but it is a real application: Python + Pandas + Streamlit, 30 passing tests, CI, a public live demo, and guides for non-technical and technical users. The sample data is realistic but clearly labelled as a demo (SADA, a fictional 20-person services business), because every number in an interview should be explainable.
 
 Try it here: https://opsveyor.streamlit.app/
 Code and documentation: https://github.com/abdullahsaami/OpsVeyor

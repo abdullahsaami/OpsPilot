@@ -13,7 +13,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebooks-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=black)
 ![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Integration-34A853?style=for-the-badge&logo=google-sheets&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-29%20passing-2ECC71?style=for-the-badge&logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-30%20passing-2ECC71?style=for-the-badge&logo=pytest&logoColor=white)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-222222?style=for-the-badge&logo=mit&logoColor=white)
 
@@ -34,11 +34,13 @@
 **No installation, no Python — this path is for managers and operations teams.**
 
 1. Open the live app: **[https://opsveyor.streamlit.app/](https://opsveyor.streamlit.app/)**
-2. In the left sidebar keep **Demo company** selected to explore the sample **SADA** dataset, or choose **Upload my file**.
-3. Upload your task export from Google Sheets, Excel, Asana, Jira or Trello (CSV or XLSX). Columns are mapped automatically — adjust them in the mapping expander only if a column is not recognised. Starting from scratch? Download the **CSV template** from the sidebar.
+2. On the start screen, choose **Explore demo company** (sample **SADA** data) or **Upload my file**.
+3. Upload your task export from Google Sheets, Excel, Asana, Jira or Trello (CSV or XLSX). Columns are mapped automatically — adjust them in the mapping expander only if a column is not recognised. Starting from scratch? Download the **CSV template** from the start card or sidebar.
 4. Upload an employee roster if you have one; otherwise OpsVeyor builds a roster from the owner column (department, inferred skills, 40 h/week capacity).
-5. Read the **Dashboard** cards and the management observations, then open **04 SLA & Deadlines**, **03 Workforce** and **05 Bottlenecks**.
-6. Open **07 Simulation** before reassigning work or moving a deadline, then download the report from **06 Reports**.
+5. Use the pill buttons (**01–09**) to move between sections. Read the **Dashboard** cards and management observations, then open **04 SLA & Deadlines**, **03 Workforce**, **05 Bottlenecks**, **08 Approvals** (approve or return reviewed work) and **09 Calendar** (today / next 14 days). Press **Full screen** in the top toolbar to hide the sidebar and use the whole screen.
+6. In **02 Tasks & Workflows**, edit cells directly in the spreadsheet grid, add rows, then **Save edits** or **Download edited CSV**. Open **07 Simulation** before reassigning work or moving a deadline, then download the report from **06 Reports**.
+
+<img src="docs/images/Start Screen.jpeg" width="900" alt="OpsVeyor start screen with demo company and upload choices"/>
 
 <img src="docs/images/Dashboard Hero.jpeg" width="900" alt="OpsVeyor dashboard with KPI cards and management observations"/>
 
@@ -82,7 +84,7 @@
 
 - [<img src="docs/icons/star.svg" width="18" height="18" align="absmiddle" alt=""/> What is OpsVeyor?](#what-is-opsveyor)
 - [<img src="docs/icons/image.svg" width="18" height="18" align="absmiddle" alt=""/> Screenshots & Visuals](#screenshots--visuals)
-- [<img src="docs/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""/> The Seven Modules](#the-seven-modules)
+- [<img src="docs/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""/> The Workspace Sections](#the-workspace-sections)
 - [<img src="docs/icons/wrench.svg" width="18" height="18" align="absmiddle" alt=""/> Technology Stack](#technology-stack)
 - [<img src="docs/icons/building.svg" width="18" height="18" align="absmiddle" alt=""/> Architecture](#architecture)
 - [<img src="docs/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> Quick Start — Step by Step](#quick-start--step-by-step)
@@ -136,7 +138,7 @@ Every number is calculated with an **explicit, documented formula** — no black
 
 </div>
 
-> **Responsive by design:** KPI cards auto-fit (four across on desktop, three on tablet, two on phones), every chart and table sits in a bordered card, and the seven section pill buttons are bound to the URL (`?page=…`) so refreshing on any device keeps your place and the card layout.
+> **Responsive by design:** the workspace fills the browser width (press **Full screen** to hide the sidebar), KPI cards auto-fit (four across on desktop, three on tablet, two on phones), every chart, table, form and the spreadsheet editor sits in a bordered card, and the seven section pill buttons are bound to the URL (`?page=…`) so refreshing on any device keeps your place and the card layout.
 
 ### <img src="docs/icons/trend-up.svg" width="18" height="18" align="absmiddle" alt=""/> Analytics Charts (auto-generated)
 
@@ -150,7 +152,7 @@ Every number is calculated with an **explicit, documented formula** — no black
 
 ---
 
-## <img src="docs/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""/> The Seven Modules
+## <img src="docs/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""/> The Workspace Sections
 
 | # | Module | What it does | Key file |
 | ---: | --- | --- | --- |
@@ -161,6 +163,8 @@ Every number is calculated with an **explicit, documented formula** — no black
 | 05 | <img src="docs/icons/funnel.svg" width="18" height="18" align="absmiddle" alt=""/> **Bottleneck Detection** | Weighted department score, recurring delayed task types, process-cycle efficiency | [`src/bottlenecks.py`](src/bottlenecks.py) |
 | 06 | <img src="docs/icons/report.svg" width="18" height="18" align="absmiddle" alt=""/> **Automated Reporting** | Daily brief, weekly summary, 9 CSVs, 9-sheet Excel, executive PDF, 3 charts | [`src/reporting.py`](src/reporting.py) |
 | 07 | <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> **Decision Support & Simulation** | Employee absence, ±volume, deadline change, added capacity — before/after KPI deltas | [`src/simulation.py`](src/simulation.py) |
+| 08 | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""/> **Approvals Inbox** | Tasks waiting in review with one-click approve or return-to-progress actions | [`src/dashboard.py`](src/dashboard.py) |
+| 09 | <img src="docs/icons/calendar.svg" width="18" height="18" align="absmiddle" alt=""/> **Operating Calendar** | Due-today, next-7-days, next-14-days and overdue-now agenda | [`src/dashboard.py`](src/dashboard.py) |
 
 ### <img src="docs/icons/chip.svg" width="18" height="18" align="absmiddle" alt=""/> The Operational Intelligence engine
 
@@ -180,13 +184,13 @@ Eight rule-based observations (`OBS-01` → `OBS-08`) turn metrics into **eviden
 | ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) | Data loading, validation, aggregation |
 | ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white) | Numerical calculations |
 | ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=matplotlib&logoColor=white) | Bottleneck, workload and escalation charts |
-| ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) | Seven-tab interactive web dashboard |
+| ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) | Responsive card workspace: pill navigation, spreadsheet editor, upload mapping |
 | ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=black) | Five step-by-step notebooks |
 | ![Google Sheets](https://img.shields.io/badge/Google%20Sheets-34A853?logo=google-sheets&logoColor=white) | Optional live operational data source |
 | ![Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-4285F4?logo=googleapps&logoColor=white) | Time-driven + on-edit alert automation |
 | ![ReportLab](https://img.shields.io/badge/ReportLab-PDF-CC2222?logo=adobeacrobatreader&logoColor=white) | Executive PDF brief |
 | ![OpenPyXL](https://img.shields.io/badge/OpenPyXL-Excel-217346?logo=microsoft-excel&logoColor=white) | Multi-sheet Excel workbook |
-| ![pytest](https://img.shields.io/badge/pytest-2E9E4B?logo=pytest&logoColor=white) | 29 unit + workflow + UI tests |
+| ![pytest](https://img.shields.io/badge/pytest-2E9E4B?logo=pytest&logoColor=white) | 30 unit + workflow + UI tests |
 | ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white) | Validate → test → report on every push |
 
 ---
@@ -287,7 +291,7 @@ python -m src.cli validate
 python -m pytest
 ```
 
-You should see `Validation passed: 189 tasks, 20 employees` and **29 passed**.
+You should see `Validation passed: 189 tasks, 20 employees` and **30 passed**.
 
 **5. Generate the full report bundle:**
 
@@ -451,8 +455,8 @@ python -m src.cli dashboard
 
 **Manager's daily loop:**
 
-1. <img src="docs/icons/edit.svg" width="18" height="18" align="absmiddle" alt=""/> Update tasks in the Sheet/CSV (status, dates, blockers).
-2. Run the pipeline (or the Colab notebook).
+1. <img src="docs/icons/edit.svg" width="18" height="18" align="absmiddle" alt=""/> Upload the latest export, then update tasks directly in the **02 Tasks & Workflows** spreadsheet grid (edit cells, add rows) and **Save edits** / **Download edited CSV**.
+2. Run the pipeline (or open the Colab notebook / web console).
 3. <img src="docs/icons/eye.svg" width="18" height="18" align="absmiddle" alt=""/> Read `Daily Operational Report.md` → observations + alert queue.
 4. <img src="docs/icons/repeat.svg" width="18" height="18" align="absmiddle" alt=""/> Open `Redistribution.csv` for safe task moves.
 5. <img src="docs/icons/flask.svg" width="18" height="18" align="absmiddle" alt=""/> Run a simulation before reassigning people or moving deadlines.
@@ -579,8 +583,8 @@ python -m pytest
 ```
 
 ```
-.............................   [100%]
-29 passed
+..............................   [100%]
+30 passed
 ```
 
 Tests cover: validation rules, exact KPI formulas on hand-built datasets, escalation thresholds, bottleneck scoring, redistribution constraints, all four simulations, report/PDF/Excel generation, Sheets helpers, CSV/Excel upload mapping, and the permanent card layout + URL-persisted navigation. CI runs the same checks on every push via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).

@@ -50,11 +50,15 @@ GitHub (version-controlled, tested, documented portfolio repository)
    or keys.
 5. **Deployment-proof cards.** Deployed Streamlit can strip injected `<style>`
    blocks, so KPI/observation cards carry inline layout styles and every table,
-   chart and form group sits in a native bordered container. The KPI grid uses
+   chart, form group and the spreadsheet editor sits in a native bordered
+   container. The workspace is full-width; the KPI grid uses
    `repeat(auto-fit, minmax(...))`, giving four-across on desktop, three on
-   tablet and two on phones without any media-query dependency. Section
-   navigation uses native pill buttons bound to `?page=...`, so a refresh on
-   any device restores the same section and card layout.
+   tablet and two on phones without any media-query dependency. Navigation
+   uses native pill buttons bound to `?page=...`, so a refresh on any device
+   restores the same section and card layout. A start gate offers Demo vs
+   Upload before the dashboard opens, uploaded files are mirrored into session
+   bytes so Focus/full-screen mode never loses them, and task edits are applied
+   through the same validation/engine path before download.
 
 ## Deployment stages
 

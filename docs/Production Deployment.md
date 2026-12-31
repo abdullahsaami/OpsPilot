@@ -65,14 +65,14 @@ containerized on Cloud Run / Render — see the architecture notes in
 ## 3. Using it in a real office (weekly workflow)
 
 1. Export tasks from Sheets / Asana / Jira / Trello to CSV or Excel.
-2. Open the OpsVeyor website → **Upload my file** → drop the export.
+2. Open the OpsVeyor website → **Upload my file** on the start screen → drop the export.
 3. Check the auto column mapping (only needed if a column is not recognized).
 4. Optionally upload the employee roster; otherwise OpsVeyor builds one from the
    assignee column with 40 h/week capacity and inferred skills.
-5. Review the Dashboard, SLA queue, Workforce and Bottlenecks sections using the pill buttons at the top.
-6. In **06 Reports**, download the Markdown/CSV outputs; the PDF/Excel bundle is
-   generated locally with `python -m src.cli run`.
-7. Use **Simulation** before proposing staffing or deadline changes.
+5. Press **Full screen** in the top toolbar for a distraction-free workspace, then review the Dashboard, SLA queue, Workforce, Bottlenecks, Approvals and Calendar sections using the pill buttons.
+6. In **02 Tasks & Workflows**, edit the spreadsheet grid directly and **Save edits** / **Download edited CSV** so you carry a clean copy forward. No file yet? Use **Start from blank template** on the start screen, add rows in the grid, save, and every section updates. Tune targets in sidebar **Settings**.
+7. In **06 Reports**, download Markdown, Excel, PDF and CSV outputs directly in the browser (the CLI also writes the full bundle).
+8. Use **07 Simulation** before proposing staffing or deadline changes.
 
 Data is processed in the app session and is not stored on the server in the
 upload version. For a shared database, login and scheduled email reports, use
