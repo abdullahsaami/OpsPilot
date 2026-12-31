@@ -18,7 +18,9 @@ Launch locally with::
 from __future__ import annotations
 
 import html as html_lib
-from datetime import date
+import io
+import tempfile
+from datetime import date, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -93,6 +95,17 @@ class _BytesUpload:
 
     def getvalue(self) -> bytes:
         return self._data
+
+
+def _log_activity(action: str, detail: str = "") -> None:
+    """Keep a small in-session operations log (latest 50 actions)."""
+    log = st.session_state.setdefault("activity_log", [])
+    log.append({
+        "Time": datetime.now().strftime("%H:%M:%S"),
+        "Action": action,
+        "Detail": detail,
+    })
+    st.session_state["activity_log"] = log[-50:]
 
 
 def _stored_upload(name_key: str, data_key: str) -> _BytesUpload | None:
@@ -253,6 +266,7 @@ def _load_blank_template() -> None:
         st.query_params["page"] = "02 Tasks & Workflows"
     except Exception:  # noqa: BLE001
         pass
+    _log_activity("Blank workspace created", "Started from the OpsVeyor template")
     st.rerun()
 
 
@@ -353,6 +367,13 @@ def render_dashboard(manager: TaskManager, employees: pd.DataFrame, config: Conf
     section_title("Department performance")
     _card_table(dept)
 
+    section_title("Session activity")
+    activity = st.session_state.get("activity_log", [])
+    if activity:
+        _card_table(pd.DataFrame(list(reversed(activity))))
+    else:
+        st.info("Actions you take in this session (create, edit, approve, save) will appear here.")
+
 
 def render_tasks(manager: TaskManager, employees: pd.DataFrame, config: Config) -> None:
     live_tasks = manager.tasks
@@ -428,6 +449,7 @@ def render_tasks(manager: TaskManager, employees: pd.DataFrame, config: Config) 
                     base_signature = st.session_state.get("manager_base_signature", "")
                     st.session_state["manager_signature"] = f"{base_signature}|v{next_version}"
                     st.session_state["saved_notice"] = True
+                    _log_activity("Edits saved", "Task spreadsheet saved for this session")
                     st.rerun()
                 except Exception as exc:  # noqa: BLE001
                     st.error(f"Edits could not be saved: {exc}")
@@ -444,6 +466,7 @@ def render_tasks(manager: TaskManager, employees: pd.DataFrame, config: Config) 
             if st.button("Reset data", width="stretch", key="reset_task_data"):
                 st.session_state["data_version"] = 0
                 st.session_state.pop("manager_signature", None)
+                _log_activity("Data reset", "Returned to the loaded source data")
                 st.rerun()
     st.caption(
         "Edit cells directly, add rows at the bottom, then Save edits. "
@@ -468,6 +491,7 @@ def render_tasks(manager: TaskManager, employees: pd.DataFrame, config: Config) 
                             title=title.strip(), department=dept, task_type=task_type,
                             priority=priority, estimated_hours=estimate, auto_assign=auto,
                         )
+                        _log_activity("Task created", f"{tid} · {title.strip()}")
                         st.success(f"Created {tid}. {reason}")
                     except Exception as exc:  # noqa: BLE001
                         st.error(str(exc))
@@ -478,6 +502,7 @@ def render_tasks(manager: TaskManager, employees: pd.DataFrame, config: Config) 
             new_status = st.selectbox("New status", ["Backlog", "In Progress", "In Review", "Blocked", "Done"])
             if st.button("Apply status change", width="stretch"):
                 manager.tasks = manager.update_status(tid, new_status)
+                _log_activity("Task updated", f"{tid} moved to {new_status}")
                 st.success(f"{tid} moved to {new_status}")
             section_title("Delayed workflows")
             _card_table(delayed_workflows(live_tasks))
@@ -496,7 +521,10 @@ def render_workforce(manager: TaskManager, employees: pd.DataFrame, config: Conf
     section_title("Workload distribution")
     _card_chart(workload_figure(workload))
     section_title("Employee load")
-    _card_table(workload.drop(columns=["skill_set"]))
+    workforce_display = workload.drop(columns=["skill_set"]).copy()
+    workforce_display.insert(
+        4, "Skills", workload["skill_set"].map(lambda s: ", ".join(sorted(s))))
+    _card_table(workforce_display)
     section_title("Skill-aware redistribution recommendations")
     moves = recommend_redistribution(live_tasks, employees, workload, config)
     _card_table(pd.DataFrame(moves) if moves else pd.DataFrame({"status": ["No safe moves available"]}))
@@ -553,10 +581,12 @@ def render_approvals(manager: TaskManager, config: Config) -> None:
             with c1:
                 if st.button("Approve", type="primary", width="stretch", key=f"approve_{task['task_id']}"):
                     manager.tasks = manager.update_status(str(task["task_id"]), "Done")
+                    _log_activity("Task approved", str(task["task_id"]))
                     st.rerun()
             with c2:
                 if st.button("Return to progress", width="stretch", key=f"return_{task['task_id']}"):
                     manager.tasks = manager.update_status(str(task["task_id"]), "In Progress")
+                    _log_activity("Task returned", f"{task['task_id']} sent back to progress")
                     st.rerun()
 
 
@@ -613,8 +643,34 @@ def render_bottlenecks(manager: TaskManager, config: Config) -> None:
     ])
 
 
+def _excel_bytes(artifacts: dict[str, pd.DataFrame]) -> bytes:
+    buffer = io.BytesIO()
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        for name, df in artifacts.items():
+            df.to_excel(writer, sheet_name=name[:31], index=False)
+    return buffer.getvalue()
+
+
+def _pdf_bytes(daily_text: str, artifacts: dict[str, pd.DataFrame], config: Config) -> bytes:
+    from src.reporting import export_pdf
+
+    kpis = artifacts["KPIs"].iloc[0].to_dict()
+    tmp = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
+    tmp.close()
+    path = Path(tmp.name)
+    try:
+        export_pdf(daily_text, kpis, artifacts["Observations"], path, config)
+        return path.read_bytes()
+    finally:
+        try:
+            path.unlink()
+        except OSError:
+            pass
+
+
 def render_reports(manager: TaskManager, employees: pd.DataFrame, config: Config) -> None:
     live_tasks = manager.tasks
+    artifacts = build_artifacts(live_tasks, employees, config)
     section_title("Management report")
     with st.container(border=True):
         report_choice = st.radio(
@@ -623,15 +679,28 @@ def render_reports(manager: TaskManager, employees: pd.DataFrame, config: Config
         text = (generate_daily_report(live_tasks, employees, config)
                 if report_choice.startswith("Daily")
                 else generate_weekly_summary(live_tasks, employees, config))
-        st.download_button(
-            "Download report as Markdown", text, file_name="OpsVeyor Report.md",
-            type="primary", width="stretch",
-        )
+        d1, d2, d3 = st.columns(3, gap="small")
+        with d1:
+            st.download_button(
+                "Download Markdown", text, file_name="OpsVeyor Report.md",
+                type="primary", width="stretch", key="dl_report_md",
+            )
+        with d2:
+            st.download_button(
+                "Download Excel", _excel_bytes(artifacts), file_name="OpsVeyor Report.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                width="stretch", key="dl_report_xlsx",
+            )
+        with d3:
+            st.download_button(
+                "Download PDF brief", _pdf_bytes(text, artifacts, config),
+                file_name="OpsVeyor Executive Brief.pdf", mime="application/pdf",
+                width="stretch", key="dl_report_pdf",
+            )
     with st.container(border=True):
         st.markdown(text)
 
     section_title("Exportable tables")
-    artifacts = build_artifacts(live_tasks, employees, config)
     with st.container(border=True):
         for name, df in artifacts.items():
             st.download_button(
@@ -876,6 +945,7 @@ def main() -> None:
         st.session_state.manager = TaskManager(raw_tasks, employees, config)
         st.session_state.manager_signature = signature
         st.session_state["manager_revision"] = int(st.session_state.get("manager_revision", 0)) + 1
+        _log_activity("Data loaded", source_label)
     manager: TaskManager = st.session_state.manager
 
     if st.session_state.pop("saved_notice", False):
